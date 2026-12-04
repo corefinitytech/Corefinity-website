@@ -12,7 +12,6 @@ import {
   serviceSchema,
   websiteSchema,
 } from "@/lib/schema";
-import { hasCaseStudies } from "@/lib/caseStudies";
 import { openGraphDefaults, site, siteUrl, verification } from "@/lib/site";
 
 import "./globals.css";
@@ -37,15 +36,20 @@ export const metadata: Metadata = {
   creator: site.name,
   publisher: site.name,
   keywords: [
-    "IoT companion app development",
-    "connected device software",
-    "BLE app development",
-    "MQTT backend development",
-    "AWS IoT Core development",
-    "IoT admin dashboard",
-    "IoT fleet management software",
-    "device to cloud pipeline",
-    "hardware startup software partner",
+    "automation experts",
+    "automation company",
+    "Revit automation",
+    "Revit add-in development",
+    "Dynamo scripts",
+    "pyRevit tools",
+    "CAD to BIM",
+    "AutoCAD to Revit",
+    "business process automation",
+    "workflow automation",
+    "Python automation",
+    "Excel automation",
+    "systems integration",
+    "AI automation",
   ],
   category: "technology",
   alternates: { canonical: "/" },
@@ -102,7 +106,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <Navbar showCaseStudies={hasCaseStudies} />
+        <Navbar />
         {children}
         <Footer />
         <CookieConsent />

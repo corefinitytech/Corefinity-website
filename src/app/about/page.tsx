@@ -7,7 +7,7 @@ import { Breadcrumbs, H1Eyebrow } from "@/components/PageHeading";
 import { SocialIcon } from "@/components/SocialIcons";
 import { ArrowRight } from "@/components/icons";
 import { breadcrumbSchema, graph } from "@/lib/schema";
-import { deviceServices } from "@/lib/devices";
+import { services } from "@/lib/services";
 import {
   address,
   founders,
@@ -20,7 +20,7 @@ import {
 
 const title = "About Us: Who We Are and How We Work";
 const description =
-  "CoreFinity Tech is a software company in Islamabad building the app, cloud and admin software for connected devices, working with hardware teams worldwide.";
+  "CoreFinity Tech is a team of automation experts in Islamabad. It builds Revit and BIM automation, plus workflow, Python, Excel, AI and integration automation, for teams worldwide.";
 
 export const metadata: Metadata = {
   title,
@@ -28,8 +28,8 @@ export const metadata: Metadata = {
   keywords: [
     "about CoreFinity Tech",
     "CoreFinity Tech",
-    "software development company Islamabad",
-    "custom software team Pakistan",
+    "automation experts",
+    "BIM software developers Islamabad",
   ],
   alternates: { canonical: "/about" },
   openGraph: {
@@ -48,37 +48,37 @@ export const metadata: Metadata = {
 
 /** The four promises every page on the site makes, in one strip. */
 const facts: [string, string][] = [
-  ["Fixed price", "agreed before any work starts"],
-  ["48 hours", "from brief to a written roadmap"],
-  ["100%", "of the code and the IP is yours"],
+  ["Fixed scope", "or a monthly retainer"],
+  ["100%", "of the code is yours"],
+  ["Support", "after delivery"],
   ["Worldwide", "remote delivery, from Islamabad"],
 ];
 
 const steps: [string, string][] = [
   [
-    "You send a brief",
-    "A few paragraphs is enough. What you are building, who it is for, and when you need it live.",
+    "You describe the task",
+    "A few paragraphs, or a screen recording of you doing it by hand. Tell us the Revit version your team uses.",
   ],
   [
     "We come back with a scope",
-    "A written plan, a timeline and a fixed price inside 48 hours. No hourly meter, no discovery invoice.",
+    "In writing: what we would build, what it would not do, and whether it suits a fixed scope project or a retainer.",
   ],
   [
-    "We build in the open",
-    "Work lands on a staging link you can watch. You see progress weekly rather than at the end.",
+    "We build and test",
+    "We build in stages you can see and test on your own project files.",
   ],
   [
     "You get the keys",
-    "Repositories, design files, environment keys and the database, handed over in your name.",
+    "Source code, installer and user guide, owned by you, with support after delivery.",
   ],
 ];
 
 const principles = [
-  "No page builders or plugin stacks dressed up as a custom build.",
-  "No retainer you have to keep paying just to keep your own software running.",
-  "No accounts in our name. Hosting, domains and services are set up as yours.",
-  "No technology nobody else can maintain, so you are never stuck with us.",
-  "No guesses presented as facts. If something is uncertain, we say so.",
+  "No fixed product that you have to bend your workflow around. We build around yours.",
+  "No code that stays locked to us. You own the source code, the tools and the documentation.",
+  "No guessing at drawings. We model what the drawing shows, and ask where it is unclear.",
+  "No calling unfinished work available. If it is in development, we say so.",
+  "No sharing your projects. Client work is confidential by default, and we sign an NDA on request.",
 ];
 
 /** Monogram tiles, so the team reads as a set without stock photography. */
@@ -112,18 +112,18 @@ export default function AboutPage() {
 
           <div className="mt-8 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
             <h1 className="max-w-3xl text-[clamp(2.25rem,5.6vw,4.25rem)] font-medium leading-[1.02] tracking-[-0.035em] text-ink">
-              <H1Eyebrow>About CoreFinity Tech</H1Eyebrow>A small team building{" "}
+              <H1Eyebrow>About CoreFinity Tech</H1Eyebrow>A small team of automation{" "}
               <span className="bg-gradient-to-r from-deep via-accent to-sky bg-clip-text text-transparent">
-                software worth owning.
+                experts.
               </span>
             </h1>
 
             <div className="w-full max-w-sm shrink-0 lg:pb-3">
               <p className="text-sm leading-relaxed text-ink/65">
-                CoreFinity Tech builds the app, cloud and admin software for
-                connected devices, and the web platforms and dashboards around
-                them. We are based in Islamabad and work remotely with hardware
-                teams across the world.
+                CoreFinity Tech builds automation: Revit and BIM tools as our
+                flagship, and workflow, Python, Excel, AI and integration
+                automation for any team. We are based in Islamabad and work
+                remotely with clients across the world.
               </p>
               <Link
                 href="/contact"
@@ -166,32 +166,28 @@ export default function AboutPage() {
               ( Why we exist )
             </p>
             <h2 className="mt-4 max-w-md text-[clamp(1.75rem,3.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em] text-ink">
-              A working prototype is not{" "}
+              Repetitive work is{" "}
               <span className="bg-gradient-to-r from-deep to-sky bg-clip-text text-transparent">
-                a product yet.
+                work for software.
               </span>
             </h2>
           </div>
 
           <div className="grid gap-5">
             <p className="text-[15px] leading-relaxed text-ink/70">
-              Almost every project we are asked about starts the same way. The
-              device works on the bench, and the hardware team has done the hard
-              part. What is missing is everything around it: the app people pair
-              it with, the cloud that stores what it sends, and the panel that
-              shows a whole fleet at once.
+              Most teams have a handful of tasks that eat time every week and
+              that nobody enjoys: setting up sheets, retyping data between
+              systems, building reports, turning old CAD into a model.
             </p>
             <p className="text-[15px] leading-relaxed text-ink/70">
-              That software decides how the product feels. Connections that
-              drop, readings that go missing and a cloud bill nobody planned for
-              are what customers remember, long after the hardware is forgotten.
-              We build that side properly, beside your hardware team, and with
-              our own firmware engineers when you need them.
+              Those tasks are repetitive in the way software is good at. We
+              write that software, in C# on the Revit API, in Dynamo and
+              pyRevit, in Python and through APIs, so your team spends its
+              hours on the work that needs people.
             </p>
             <p className="text-[15px] leading-relaxed text-ink/70">
-              So we keep the work focused and the price fixed. You should be
-              able to see what you are buying before you commit to it, and own
-              every part of it afterwards.
+              We are a small company and we say so. We keep the scope tight,
+              put it in writing, and hand over everything we build.
             </p>
           </div>
         </div>
@@ -305,8 +301,8 @@ export default function AboutPage() {
               </span>
             </h2>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-ink/65">
-              Most of what goes wrong in this industry comes down to a handful
-              of habits. These are the ones we refuse.
+              These are the habits we refuse, because they are where most
+              software projects go wrong.
             </p>
           </div>
 
@@ -379,15 +375,11 @@ export default function AboutPage() {
                 ( What we build )
               </p>
               <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-                {deviceServices.map((s) => (
-                  <li key={s.name}>
-                    <Link
-                      href={s.href}
-                      className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-[13px] transition hover:border-white/30"
-                    >
-                      {s.name}
-                      <ArrowRight className="ml-auto size-3.5 shrink-0 text-white/50 transition-transform duration-300 group-hover:translate-x-1" />
-                    </Link>
+                {services.map((s) => (
+                  <li key={s.slug}>
+                    <span className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-[13px]">
+                      {s.navLabel}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -402,15 +394,14 @@ export default function AboutPage() {
           <div className="grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
             <div>
               <h2 className="max-w-xl text-[clamp(1.9rem,4.4vw,3rem)] font-medium leading-[1.05] tracking-[-0.03em] text-ink">
-                Tell us what you are{" "}
+                Tell us the task your team{" "}
                 <span className="bg-gradient-to-r from-deep to-sky bg-clip-text text-transparent">
-                  trying to build.
+                  repeats most.
                 </span>
               </h2>
               <p className="mt-5 max-w-md text-sm leading-relaxed text-ink/65">
-                Send a brief and you get a written scope, a timeline and a fixed
-                price back within 48 hours. It costs nothing and commits you to
-                nothing.
+                Describe it and you get a written scope back. It costs nothing and
+                commits you to nothing.
               </p>
             </div>
 

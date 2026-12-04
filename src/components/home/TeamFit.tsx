@@ -1,5 +1,5 @@
 import Check from "../Check";
-import { teamFit } from "@/lib/devices";
+import { teamFit } from "@/lib/revit";
 
 /** Answers the design house reader directly. */
 export default function TeamFit() {
@@ -11,9 +11,9 @@ export default function TeamFit() {
             ( Working with your team )
           </p>
           <h2 className="mt-4 max-w-md text-[clamp(1.75rem,3.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em] text-ink">
-            We fit beside{" "}
+            We work from{" "}
             <span className="bg-gradient-to-r from-deep to-sky bg-clip-text text-transparent">
-              your hardware team.
+              your standards.
             </span>
           </h2>
         </div>

@@ -15,9 +15,9 @@ import {
   MapPin,
 } from "@/components/icons";
 
-const title = "Talk to an Engineer About Your Device";
+const title = "Talk to an Automation Expert";
 const description =
-  "Send CoreFinity Tech your device and plan, with a spec sheet if you have one, and get a written plan, a timeline and a fixed price back within 48 hours.";
+  "Describe the task your team repeats, in Revit or anywhere else, and CoreFinity Tech replies with a written scope.";
 
 export const metadata: Metadata = {
   title,
@@ -37,23 +37,23 @@ const steps = [
   {
     icon: FileLines,
     title: "Submit your brief",
-    detail: "Share the shape of the project and the outcome you need.",
+    detail: "Describe the task, or send the drawings you need modelled.",
     surface: "bg-mist",
     light: true,
   },
   {
     icon: Comments,
     title: "Short discovery call",
-    detail: "We pressure test the requirements and agree what ships first.",
+    detail: "We talk it through and agree what is built first.",
     surface:
       "bg-[radial-gradient(130%_130%_at_18%_12%,#18a8e8_0%,#1880d8_34%,#0f4c93_68%,#0d2c56_100%)]",
     light: false,
   },
   {
     icon: MapPin,
-    title: "Roadmap in 48 hours",
+    title: "A written scope",
     detail:
-      "A written architecture plan, a milestone timeline and a fixed price.",
+      "What we would build, what it would not do, and fixed scope or retainer.",
     surface: "bg-[linear-gradient(140deg,#14161a_0%,#1b2026_55%,#123a6b_100%)]",
     light: false,
   },
@@ -78,13 +78,13 @@ export default function ContactPage() {
               <H1Eyebrow>Talk to an engineer</H1Eyebrow>
               Show us{" "}
               <span className="bg-gradient-to-r from-deep via-accent to-sky bg-clip-text text-transparent">
-                your device.
+                your workflow.
               </span>
             </h1>
 
             <p className="max-w-sm shrink-0 text-sm leading-relaxed text-ink/60 lg:pb-3">
-              Every brief is read by the engineer who would build it, not by a
-              sales desk. You get a straight answer on scope and timeline.
+              Every message is read by an engineer who builds the tools, not by a
+              sales desk. You get a straight answer on whether it can be automated.
             </p>
           </div>
         </div>
@@ -144,11 +144,11 @@ export default function ContactPage() {
               <h2 className="text-[clamp(1.5rem,3vw,2.25rem)] font-medium leading-[1.1] tracking-[-0.03em] text-ink">
                 Send your{" "}
                 <span className="bg-gradient-to-r from-deep to-sky bg-clip-text text-transparent">
-                  project brief
+                  workflow
                 </span>
               </h2>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink/60">
-                The more context you give us, the sharper the roadmap that comes
+                The more context you give us, the sharper the scope that comes
                 back.
               </p>
 

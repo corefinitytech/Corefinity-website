@@ -21,7 +21,7 @@ export default function OpengraphImage() {
         justifyContent: "space-between",
         padding: 80,
         background:
-          "radial-gradient(120% 140% at 12% 8%, #1880d8 0%, #0f4c93 34%, #0d1a33 72%, #05070f 100%)",
+          "#14161a",
         color: "white",
         fontFamily: "sans-serif",
       }}
@@ -59,7 +59,7 @@ export default function OpengraphImage() {
             display: "flex",
           }}
         >
-          From prototype to product.
+          Automation experts.
         </div>
         <div
           style={{
@@ -70,8 +70,7 @@ export default function OpengraphImage() {
             display: "flex",
           }}
         >
-          Firmware, companion apps, cloud and admin panels for connected
-          hardware.
+          Revit and BIM, Python, workflow, AI and integration automation.
         </div>
       </div>
 
@@ -87,7 +86,7 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex" }}>corefinity.tech</div>
-        <div style={{ display: "flex" }}>Fixed scope. You own the code.</div>
+        <div style={{ display: "flex" }}>You own everything we write.</div>
       </div>
     </div>,
     size,

@@ -24,25 +24,13 @@ const links: NavLink[] = [
   // Two home page sections first, as the redesign brief orders them, then the
   // two links with pages of their own. The ids drive the scroll-spy pill.
   { label: "How it works", id: "how-it-works", href: "/#how-it-works" },
-  { label: "What we build", id: "what-we-build", href: "/#what-we-build" },
-  { label: "Work", id: "fuelsec", href: "/case-studies" },
+  { label: "What we automate", id: "what-we-automate", href: "/#what-we-automate" },
+  { label: "Guides", id: "guides", href: "/guides" },
   { label: "About", id: "about", href: "/about" },
 ];
 
-// Without real case studies the page is a 404, so the nav leaves it out.
-// Both arrays are module constants, so the effects below see a stable value.
-const linksWithoutCaseStudies = links.filter((l) => l.href !== "/case-studies");
-
-/**
- * showCaseStudies comes from the server layout, which can read the case study
- * list without shipping that content to the browser in this client bundle.
- */
-export default function Navbar({
-  showCaseStudies,
-}: {
-  showCaseStudies: boolean;
-}) {
-  const navLinks = showCaseStudies ? links : linksWithoutCaseStudies;
+export default function Navbar() {
+  const navLinks = links;
   const pathname = usePathname();
   const isHome = pathname === "/";
 

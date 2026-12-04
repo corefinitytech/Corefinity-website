@@ -1,27 +1,26 @@
 import PipelineFigure from "../hairline/PipelineFigure";
 import { H1Eyebrow } from "../PageHeading";
 import { ArrowRight } from "../icons";
-import { hero } from "@/lib/devices";
+import { hero } from "@/lib/revit";
 
 /**
- * The hero visual: the Hairline figure of a reading travelling from a device
- * to the admin panel, with the four stops listed under it. The figure is
- * drawn in the browser, so the list is what search engines and screen readers
- * get, and it doubles as the figure's caption.
+ * The hero visual: the Hairline figure of a task travelling from your drawings
+ * and data, through your software and our automation, to finished output, with the
+ * four stops listed under it. The figure is drawn in the browser, so the list
+ * is what search engines and screen readers get, and it doubles as the
+ * figure's caption.
  *
  * The drawing leaves the top and bottom of its 5:4 stage empty, so the stage
  * is pulled in with negative margins (percentages of its own width) to let the
  * drawing sit larger. The stage itself keeps its size, which is what the
- * figure measures the pointer against, so the pointer still lines up. Beside
- * the headline the top is pulled in further, which puts the drawing's own
- * middle, not its stage's, level with the middle of the text block.
+ * figure measures the pointer against, so the pointer still lines up.
  */
-function DeviceLine() {
+function FlowLine() {
   return (
     <div className="mx-auto w-full md:max-w-2xl lg:max-w-none min-[1400px]:-mr-12 min-[1400px]:w-[calc(100%+3rem)]">
       <PipelineFigure className="-mb-[8%] -mt-[10%] lg:-mt-[18%]" />
       <ol
-        aria-label="How data travels: device, phone or gateway, cloud, admin panel"
+        aria-label="How a task travels: your drawings and data, your software, our automation, finished output"
         className="relative flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-[11px] text-ink/55"
       >
         {hero.flow.map((stop, i) => (
@@ -68,7 +67,7 @@ export default function HeroDevices() {
           </div>
         </div>
 
-        <DeviceLine />
+        <FlowLine />
       </div>
     </section>
   );

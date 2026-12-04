@@ -1,19 +1,19 @@
 import {
   Database,
-  Receipt,
-  SquaresFour,
-  WifiSlash,
+  FileText,
+  ListChecks,
+  Cube,
 } from "@phosphor-icons/react/dist/ssr";
 import type { Icon } from "@phosphor-icons/react";
 
-import { gap } from "@/lib/devices";
+import { gap } from "@/lib/revit";
 
 /** Phosphor duotone icons, one per gap. */
 const icons: Record<string, Icon> = {
-  signal: WifiSlash,
-  database: Database,
-  fleet: SquaresFour,
-  receipt: Receipt,
+  documentation: FileText,
+  cad: Cube,
+  data: Database,
+  checking: ListChecks,
 };
 
 /** Names the problem better than the visitor can, which is where trust starts. */
@@ -27,39 +27,37 @@ export default function TheGap() {
               ( The gap )
             </p>
             <h2 className="mt-4 max-w-md text-[clamp(1.75rem,3.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em] text-ink">
-              A working prototype is about{" "}
+              The hours go to the work{" "}
               <span className="bg-gradient-to-r from-deep to-sky bg-clip-text text-transparent">
-                a third of a connected product.
+                a tool could do.
               </span>
             </h2>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-ink/65">
-              The rest only shows up once real people carry the device around.
-              These are the four places it usually breaks.
+              Most teams repeat the same few tasks on every project. These are
+              the four we are asked about most, in Revit work and everywhere else.
             </p>
           </div>
 
           <ul className="grid gap-3 sm:grid-cols-2">
-            {gap.blocks.map((b) => (
-              <li
-                key={b.title}
-                className="rounded-[20px] border border-black/[0.06] bg-white p-6"
-              >
-                <span className="grid size-10 place-items-center rounded-xl bg-coral/10 text-coral">
-                  {(() => {
-                    const I = icons[b.icon];
-                    return (
-                      <I weight="duotone" className="size-6" aria-hidden />
-                    );
-                  })()}
-                </span>
-                <h3 className="mt-5 text-lg font-medium tracking-[-0.02em] text-ink">
-                  {b.title}
-                </h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-ink/65">
-                  {b.body}
-                </p>
-              </li>
-            ))}
+            {gap.blocks.map((b) => {
+              const I = icons[b.icon];
+              return (
+                <li
+                  key={b.title}
+                  className="rounded-[20px] border border-black/[0.06] bg-white p-6"
+                >
+                  <span className="grid size-10 place-items-center rounded-xl bg-coral/10 text-coral">
+                    <I weight="duotone" className="size-6" aria-hidden />
+                  </span>
+                  <h3 className="mt-5 text-lg font-medium tracking-[-0.02em] text-ink">
+                    {b.title}
+                  </h3>
+                  <p className="mt-2 text-[13px] leading-relaxed text-ink/65">
+                    {b.body}
+                  </p>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>

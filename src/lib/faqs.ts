@@ -5,53 +5,70 @@
  * Answer engines lift these verbatim, so every answer must stand alone: name
  * the subject, answer in the first sentence, three sentences at most.
  *
- * Questions the redesign brief marks [FILL] carry a `pending` note instead of
- * an answer. The page shows them as "to confirm", and they are kept out of the
- * structured data and llms.txt until a real answer replaces the note.
+ * Tender documentation, MEP and HVAC workflows and clash detection are in
+ * development. No answer here may call them available.
  */
 export type Faq = { q: string; a: string };
-export type HomeFaq = { q: string; a?: string; pending?: string };
 
-export const homeFaqs: HomeFaq[] = [
+export const faqs: Faq[] = [
   {
-    q: "My hardware is not finished. Can CoreFinity Tech start now?",
-    a: "Yes. CoreFinity Tech agrees the data format with your team and builds the app and cloud against a simulated device, so the software is ready when the boards are.",
+    q: "What does CoreFinity Tech do?",
+    a: "CoreFinity Tech is a team of automation experts. It automates business processes, Python and data work, Excel and reporting, integrations, AI workflows and specialist software such as Revit, for teams that want repetitive work done by software.",
   },
   {
-    q: "Does CoreFinity Tech write firmware?",
-    a: "Yes, when you need it. Most projects pair CoreFinity Tech\'s app, cloud and admin work with the client\'s own firmware team, and CoreFinity Tech\'s firmware engineers step in on ESP32, STM32, Nordic nRF and RAKwireless boards when there is no team in place.",
+    q: "Who are automation experts, and how does CoreFinity Tech fit that description?",
+    a: "Automation experts build software that does repetitive work for a team, and CoreFinity Tech does this for business processes, data, spreadsheets, integrations, AI workflows and specialist programs. It scopes each project in writing and hands over the source code.",
   },
   {
-    q: "Which protocols and chips has CoreFinity Tech worked with?",
-    a: "CoreFinity Tech has shipped ESP32 devices with Flutter apps and Python backends, and its firmware engineers also work with STM32, Nordic nRF and RAKwireless modules. Projects connect over WiFi, BLE, MQTT or LoRa.",
+    q: "Which software can CoreFinity Tech automate?",
+    a: "CoreFinity Tech can automate most software that has an API, scripting support or exportable files, including Excel, web services, databases and Revit. Where a task cannot be automated, it says so before any work starts.",
   },
   {
-    q: "Can CoreFinity Tech take over an app or backend another team started?",
-    a: "Yes. CoreFinity Tech reviews the existing code, fixes dropped connections and missing monitoring first, then carries on building from where the previous team stopped.",
+    q: "Does CoreFinity Tech specialise in Revit automation?",
+    a: "Yes. Revit and BIM automation is one of CoreFinity Tech's specialties: add-ins in C# on the Revit API, Dynamo and pyRevit tools, CAD to BIM, documentation automation and model checking.",
   },
   {
-    q: "Who owns the code and the cloud accounts in a CoreFinity Tech project?",
-    a: "The client owns everything CoreFinity Tech builds. Repositories, cloud accounts and keys are set up in the client's name, and nothing stays locked to CoreFinity Tech.",
+    q: "Which tasks other than Revit can CoreFinity Tech automate?",
+    a: "CoreFinity Tech automates business processes, Python scripts and data pipelines, Excel and reporting, integrations between systems, and AI assisted document work. It also builds custom automation around a client's own workflow.",
   },
   {
-    q: "How does CoreFinity Tech handle security and device onboarding?",
-    a: "Each device gets its own X.509 certificate and connects to AWS IoT Core over mutual TLS, with a policy that only lets it use its own topics. Firmware updates are signed and verified on the device before they install, keys are kept in secure storage, and data is encrypted in transit and at rest. A lost or compromised device is cut off by revoking its certificate, with no effect on the rest of the fleet.",
+    q: "Does CoreFinity Tech convert AutoCAD drawings to Revit models?",
+    a: "Yes. CoreFinity Tech builds Revit models from 2D AutoCAD plans, built exactly as drawn. Where the drawings are unclear, it raises a query instead of making an assumption.",
   },
   {
-    q: "Can CoreFinity Tech work under a design house's brand?",
-    a: "Yes. CoreFinity Tech delivers white label work under the design house's brand, signs an NDA before any files change hands, and builds from the hardware team's own specification.",
+    q: "Which Revit documentation tasks can CoreFinity Tech automate?",
+    a: "CoreFinity Tech automates views, sheets, tags, dimensions, schedules and PDF sets. Each tool is built to the client's own standards.",
   },
   {
-    q: "Does CoreFinity Tech stay on after launch?",
-    a: "Yes. CoreFinity Tech prefers to stay on as a monthly technical partner, covering monitoring, early fixes, updates and a monthly review of cloud costs. Single builds are welcome too, with the full code, accounts and documentation handed over at the end.",
+    q: "Are tender documentation, MEP and HVAC workflows and clash detection available from CoreFinity Tech?",
+    a: "No. Tender documentation, MEP and HVAC workflows and clash detection are all in development and are not available yet. CoreFinity Tech will say where each one stands when asked.",
+  },
+  {
+    q: "Can CoreFinity Tech build something that is not on its services list?",
+    a: "Yes. CoreFinity Tech builds custom requests around the client's workflow, not a fixed product, and says plainly if a task cannot be automated.",
+  },
+  {
+    q: "How does a client start an automation project with CoreFinity Tech?",
+    a: "The client describes the task in a few paragraphs, or with a screen recording of it done by hand, using the contact form. CoreFinity Tech replies with a written scope.",
+  },
+  {
+    q: "Who owns the code that CoreFinity Tech writes?",
+    a: "The client owns everything CoreFinity Tech writes: the source code, the tools and the documentation.",
+  },
+  {
+    q: "What does CoreFinity Tech hand over at the end of a project?",
+    a: "CoreFinity Tech hands over the source code, an installer where one applies, a user guide, and support after delivery.",
+  },
+  {
+    q: "Does CoreFinity Tech work on fixed scope projects or a retainer?",
+    a: "Both. CoreFinity Tech works on fixed scope projects or a monthly retainer, and recommends one after reading the request.",
+  },
+  {
+    q: "Is a client's project data kept confidential?",
+    a: "Yes. CoreFinity Tech treats client work as confidential by default, and signs an NDA on request.",
   },
   {
     q: "Where is CoreFinity Tech based, and how quickly does the team reply?",
-    a: "CoreFinity Tech is based in Islamabad, Pakistan, and works remotely with hardware teams worldwide. Messages get a reply within one business day, and calls are booked at a time that suits the client's working day.",
+    a: "CoreFinity Tech is based in Islamabad, Pakistan, and works remotely with teams worldwide. Messages get a reply within one business day.",
   },
 ];
-
-/** Answered questions only: these feed the structured data and llms.txt. */
-export const faqs: Faq[] = homeFaqs.filter(
-  (f): f is Faq => typeof f.a === "string" && !f.pending,
-);

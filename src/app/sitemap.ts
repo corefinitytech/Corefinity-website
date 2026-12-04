@@ -1,8 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { posts } from "@/lib/blog";
-import { caseStudies, hasCaseStudies } from "@/lib/caseStudies";
-import { services } from "@/lib/services";
+import { guides } from "@/lib/guides";
 import { legal, site, siteUrl } from "@/lib/site";
 
 /** Add a route here the moment it ships; nothing crawls itself into this list. */
@@ -20,31 +18,14 @@ const routes: {
 }[] = [
   { path: "/", priority: 1, changeFrequency: "weekly", lastModified: content },
   { path: "/about", priority: 0.8, changeFrequency: "monthly", lastModified: content },
-  { path: "/services", priority: 0.9, changeFrequency: "monthly", lastModified: content },
+  { path: "/guides", priority: 0.8, changeFrequency: "weekly", lastModified: content },
+  ...guides.map((g) => ({
+    path: `/guides/${g.slug}`,
+    priority: 0.7,
+    changeFrequency: "monthly" as const,
+    lastModified: g.datePublished,
+  })),
   { path: "/contact", priority: 0.8, changeFrequency: "monthly", lastModified: content },
-  // Service pages carry the search intent, so they rank above the legal pages.
-  ...services.map((s) => ({
-    path: `/services/${s.slug}`,
-    priority: 0.8,
-    changeFrequency: "monthly" as const,
-    lastModified: content,
-  })),
-  ...(hasCaseStudies
-    ? [{ path: "/case-studies", priority: 0.8, changeFrequency: "monthly", lastModified: content } as const]
-    : []),
-  ...caseStudies.map((c) => ({
-    path: `/case-studies/${c.slug}`,
-    priority: 0.7,
-    changeFrequency: "yearly" as const,
-    lastModified: c.datePublished,
-  })),
-  { path: "/blog", priority: 0.8, changeFrequency: "weekly", lastModified: content },
-  ...posts.map((p) => ({
-    path: `/blog/${p.slug}`,
-    priority: 0.7,
-    changeFrequency: "monthly" as const,
-    lastModified: p.datePublished,
-  })),
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly", lastModified: legalDate },
   { path: "/terms", priority: 0.3, changeFrequency: "yearly", lastModified: legalDate },
   { path: "/cookies", priority: 0.3, changeFrequency: "yearly", lastModified: legalDate },

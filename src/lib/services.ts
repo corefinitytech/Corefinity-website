@@ -1,25 +1,39 @@
+import { generalServices } from "./servicesGeneral";
+
 /**
  * Service page content.
  *
- * Every claim here describes how CoreFinity Tech works, not what it has delivered.
- * No client names, no project counts, no outcome figures, because none of that
- * is published yet and inventing it would poison the structured data these
+ * Every claim here describes how CoreFinity Tech works, not what it has
+ * delivered. No client names, no project counts, no hours saved, because none
+ * of that is published and inventing it would poison the structured data these
  * pages emit. Add proof to a page the day there is real proof to add.
+ *
+ * Status matters: tender documentation, MEP and HVAC workflows and clash
+ * detection are in development. They are described as in development
+ * everywhere and never as available.
  */
 
 export type ServiceFaq = { q: string; a: string };
 
+export type ServiceStatus = "available" | "in development";
+
+/** Revit work is the flagship; everything else is general automation. */
+export type ServiceGroup = "revit" | "general";
+
 export type ServicePage = {
   slug: string;
+  group: ServiceGroup;
   /** Short label for navigation and related links. */
   navLabel: string;
-  /** Full name, used as the H1 tail and in structured data. */
+  /** Full name, used in structured data. */
   name: string;
   /** Metadata title. Written for search intent, not for the brand. */
   title: string;
   description: string;
-  headline: { lead: string; accent: string };
-  /** Sits beside the H1. */
+  status: ServiceStatus;
+  /** The page heading. */
+  headline: string;
+  /** Sits beside the heading, and on the services index. */
   summary: string;
   intro: string[];
   covers: { title: string; body: string }[];
@@ -31,839 +45,537 @@ export type ServicePage = {
   related: string[];
 };
 
+/** What every project ends with. Stated by the company, so it is the same everywhere. */
+const handover = [
+  "The source code, owned by you",
+  "An installer, so rollout does not mean copying files by hand",
+  "A user guide written for the people who will run the tool",
+  "Support after delivery",
+];
+
+const revitSpecific: ServicePage[] = [
+  {
+    slug: "revit-addins",
+    group: "revit",
+    navLabel: "Revit add-ins",
+    name: "Custom Revit Add-in Development",
+    title: "Custom Revit Add-in Development",
+    description:
+      "Custom Revit add-ins written in C# on the Revit API, built around your workflow and handed over with source code, installer and user guide.",
+    status: "available",
+    headline: "Revit add-ins built around how your team works",
+    summary:
+      "C# tools that run inside Revit and do the repetitive parts of a project for you.",
+    intro: [
+      "A Revit add-in is a program that runs inside Revit and works on the model directly. It can read elements and parameters, create and change them, and put a button on the ribbon so anyone on the team can run it.",
+      "We write add-ins in C# on the Revit API. We start from a task your team repeats on every project, build the smallest tool that does it properly, and extend it from there.",
+    ],
+    covers: [
+      {
+        title: "Ribbon commands",
+        body: "One click runs a task that used to need a checklist. Inputs are chosen in a plain dialog, and the tool reports what it changed.",
+      },
+      {
+        title: "Parameter and data handling",
+        body: "Read, fill and correct parameters across a whole model by rule, instead of element by element.",
+      },
+      {
+        title: "Creating and editing elements",
+        body: "Place, move, rename, renumber and retype elements, and keep the model consistent while doing it.",
+      },
+      {
+        title: "Batch work across a model",
+        body: "Run the same operation over every level, view, sheet or linked model, with a log of what was touched.",
+      },
+      {
+        title: "Installer and rollout",
+        body: "A proper installer for the machines in your office, so a new version reaches everyone the same way.",
+      },
+    ],
+    suitedTo: [
+      "A task your team repeats on every project, and each person does it slightly differently",
+      "A Dynamo graph has outgrown Dynamo and should be a proper tool",
+      "You want something the whole team can run without opening a script",
+      "A commercial plug in does most of the job, but not the part you need",
+    ],
+    process: [
+      {
+        title: "Agree the task",
+        detail:
+          "We watch or read how the task is done today, including the exceptions people handle by hand, and write down what the tool will and will not do.",
+      },
+      {
+        title: "Build a first version",
+        detail:
+          "A working version of the core task comes first, so you can run it on a real model early.",
+      },
+      {
+        title: "Test on your models",
+        detail:
+          "We test on your own project files and fix what they turn up. Your models are the real test.",
+      },
+      {
+        title: "Hand over",
+        detail:
+          "Source code, installer and user guide go to you, and we stay available for support after delivery.",
+      },
+    ],
+    handover,
+    stack: ["C#", "Revit API", ".NET"],
+    faqs: [
+      {
+        q: "Does CoreFinity Tech write Revit add-ins in C#?",
+        a: "Yes. CoreFinity Tech writes Revit add-ins in C# on the Revit API, and delivers the source code, an installer and a user guide.",
+      },
+      {
+        q: "Who owns a Revit add-in that CoreFinity Tech builds?",
+        a: "The client owns it. The source code, the tool and the documentation all belong to the client.",
+      },
+      {
+        q: "When should a Revit task be an add-in instead of a Dynamo script?",
+        a: "An add-in suits tasks the whole team runs often, with a proper interface and an installer. A Dynamo script suits tasks that one or two people run, or that are still changing. CoreFinity Tech builds either and says which fits once it has seen the task.",
+      },
+      {
+        q: "What happens after a Revit add-in is delivered?",
+        a: "CoreFinity Tech hands over the source code, installer and user guide, and provides support after delivery. A monthly retainer is available for ongoing changes.",
+      },
+    ],
+    related: ["dynamo-pyrevit", "documentation-automation", "custom-automation"],
+  },
+
+  {
+    slug: "dynamo-pyrevit",
+    group: "revit",
+    navLabel: "Dynamo and pyRevit",
+    name: "Dynamo Scripts and pyRevit Tools",
+    title: "Dynamo Scripts and pyRevit Tools",
+    description:
+      "Dynamo scripts and pyRevit tools that automate repetitive Revit tasks, written clearly so your own team can read and change them.",
+    status: "available",
+    headline: "Dynamo and pyRevit tools your team can read and change",
+    summary:
+      "Lighter than an add-in, quicker to build, and open to your own team to adjust.",
+    intro: [
+      "Dynamo and pyRevit sit between doing a task by hand and commissioning a full add-in. They suit tasks that belong to one project or one team, or that are still changing.",
+      "We build graphs and tools that are tidy enough for someone else to open. Nodes are grouped and named, scripts are commented, and each tool comes with a short guide.",
+    ],
+    covers: [
+      {
+        title: "Dynamo graphs",
+        body: "Custom graphs for parameter work, element creation and data checks, grouped and labelled so they can be read.",
+      },
+      {
+        title: "pyRevit extensions",
+        body: "Python tools with buttons on a ribbon tab of their own, shared across the team.",
+      },
+      {
+        title: "Python scripts",
+        body: "Scripts for jobs that are awkward in a graph: heavy logic, text handling, reading files.",
+      },
+      {
+        title: "Tidying existing scripts",
+        body: "A graph that works but that nobody dares open can be made readable and reliable.",
+      },
+      {
+        title: "Moving up to an add-in",
+        body: "When a script becomes something the whole office depends on, we can rebuild it as a full add-in in C#.",
+      },
+    ],
+    suitedTo: [
+      "You need a tool for one project and a full add-in would be too much",
+      "Your team has Dynamo graphs that only one person understands",
+      "You want your own BIM team to be able to adjust the tool afterwards",
+      "A task is still changing and you are not ready to fix it in code",
+    ],
+    process: [
+      {
+        title: "Agree the task",
+        detail:
+          "We settle what goes in, what comes out and what the tool must never touch.",
+      },
+      {
+        title: "Build and annotate",
+        detail:
+          "The graph or script is built in readable pieces, with names and notes that explain each one.",
+      },
+      {
+        title: "Run on your model",
+        detail:
+          "We run it on your own files, correct what it finds, and write the short guide.",
+      },
+      {
+        title: "Hand over",
+        detail:
+          "You receive the files, the guide and a walkthrough for whoever will maintain it.",
+      },
+    ],
+    handover,
+    stack: ["Dynamo", "Python", "pyRevit", "Revit API"],
+    faqs: [
+      {
+        q: "What is the difference between Dynamo and pyRevit?",
+        a: "Dynamo is a visual programming tool where logic is built from connected nodes. pyRevit is a framework for Python tools that sit on the Revit ribbon. CoreFinity Tech builds both and picks the one that suits the task and the people who will use it.",
+      },
+      {
+        q: "Can a client's own team edit the Dynamo scripts CoreFinity Tech builds?",
+        a: "Yes. CoreFinity Tech builds scripts to be read and changed by the client's own team, with grouped nodes, clear names and a short guide.",
+      },
+      {
+        q: "Does the client own the Dynamo and pyRevit tools CoreFinity Tech builds?",
+        a: "Yes. The graphs, scripts, extensions and documentation all belong to the client.",
+      },
+    ],
+    related: ["revit-addins", "model-checking", "custom-automation"],
+  },
+
+  {
+    slug: "cad-to-bim",
+    group: "revit",
+    navLabel: "CAD to BIM",
+    name: "CAD to BIM Conversion",
+    title: "CAD to BIM Conversion for Revit",
+    description:
+      "CAD to BIM: 2D AutoCAD plans turned into Revit models, built exactly as drawn, for teams that need a model and not a redraw.",
+    status: "available",
+    headline: "AutoCAD plans turned into Revit models, built exactly as drawn",
+    summary:
+      "Your 2D drawings become a Revit model that matches them, without your team redrawing anything.",
+    intro: [
+      "Many projects start as 2D AutoCAD drawings: plans, sections and elevations that are approved and trusted. When the project then needs a Revit model, someone has to rebuild those drawings in 3D.",
+      "We do that rebuild. The model follows the drawing. If the drawing shows it, the model has it, and if the drawing does not show it, we ask instead of guessing.",
+    ],
+    covers: [
+      {
+        title: "Plans to model",
+        body: "Walls, floors, ceilings, doors, windows and roofs modelled from the plans exactly as drawn.",
+      },
+      {
+        title: "Levels, grids and setup",
+        body: "The project is set up with levels and grids that match the drawing set, so the model can be coordinated with others.",
+      },
+      {
+        title: "Drawings kept as reference",
+        body: "The original CAD stays linked while we model, so every element can be checked against its source.",
+      },
+      {
+        title: "A query list, not assumptions",
+        body: "Where drawings disagree or leave something out, we raise a query for you to answer instead of inventing the answer.",
+      },
+      {
+        title: "Scripted repetition",
+        body: "Repetitive setup and element placement is scripted where it helps, so a large drawing set stays consistent.",
+      },
+    ],
+    suitedTo: [
+      "You have approved 2D drawings and now need a Revit model",
+      "A client or authority has started asking for BIM",
+      "You want your team designing, not redrawing",
+      "An older project only exists in CAD and needs updating",
+    ],
+    process: [
+      {
+        title: "Review the drawings",
+        detail:
+          "We read the set, note what is missing or inconsistent, and agree the scope with you in writing.",
+      },
+      {
+        title: "Set up the model",
+        detail:
+          "Levels, grids, naming and your template go in first, with the CAD linked as reference.",
+      },
+      {
+        title: "Model from the drawings",
+        detail:
+          "Elements are built as drawn. Questions go on the query list as they come up.",
+      },
+      {
+        title: "Check and hand over",
+        detail:
+          "The model is checked against the drawings, and the model and query list go to you.",
+      },
+    ],
+    handover: [
+      "The Revit model",
+      "The query list, with how each query was settled",
+      "Notes on how the model was set up: levels, grids and naming",
+      "The source of any tool used to build it, owned by you",
+    ],
+    stack: ["AutoCAD", "Revit", "Dynamo", "Revit API"],
+    faqs: [
+      {
+        q: "Can CoreFinity Tech turn 2D AutoCAD plans into a Revit model?",
+        a: "Yes. CoreFinity Tech builds Revit models from 2D AutoCAD plans, built exactly as drawn.",
+      },
+      {
+        q: "What does built exactly as drawn mean?",
+        a: "CoreFinity Tech models what the drawings show and nothing else. Where the drawings are unclear or contradict each other, CoreFinity Tech raises a query for the client instead of making an assumption.",
+      },
+      {
+        q: "What does a client send for a CAD to BIM project?",
+        a: "The AutoCAD drawings to be modelled, plus any template, naming standard or modelling guide the client wants followed. CoreFinity Tech reviews the set first and confirms the scope in writing before work starts.",
+      },
+    ],
+    related: ["documentation-automation", "model-checking", "revit-addins"],
+  },
+
+  {
+    slug: "documentation-automation",
+    group: "revit",
+    navLabel: "Documentation automation",
+    name: "Revit Documentation Automation",
+    title: "Revit Documentation Automation",
+    description:
+      "Automate Revit documentation: views, sheets, tags, dimensions, schedules and PDF sets, produced by tools built to your standards.",
+    status: "available",
+    headline:
+      "Views, sheets, tags and schedules, produced by a tool instead of by hand",
+    summary:
+      "The documentation steps that fill the last week of every project, automated to your standards.",
+    intro: [
+      "Documentation is the most repetitive part of Revit work. Creating views, placing them on sheets, tagging, dimensioning, building schedules and printing the set follow the same steps on every project.",
+      "We automate those steps to your standards: your view templates, your sheet layouts, your naming. The tool does the setup, and your team reviews and finishes the sheets.",
+    ],
+    covers: [
+      {
+        title: "Views",
+        body: "Create floor plans, sections and other views from levels, rooms or a list, with the right templates applied.",
+      },
+      {
+        title: "Sheets",
+        body: "Create and number sheets, fill the title block, and place views on them in your layout.",
+      },
+      {
+        title: "Tags and dimensions",
+        body: "Tag elements and add dimensions by rule, so the first pass is done before anyone opens the sheet.",
+      },
+      {
+        title: "Schedules",
+        body: "Build and update schedules from your parameter setup, so the same schedule appears the same way on every project.",
+      },
+      {
+        title: "PDF sets",
+        body: "Export a named, ordered PDF set in one run, instead of printing sheet by sheet.",
+      },
+    ],
+    suitedTo: [
+      "Your team spends days at the end of a project producing sheets",
+      "Every project's documentation is set up slightly differently",
+      "You have standards, and they are followed by hand",
+      "Issuing a drawing set is a long checklist that someone can get wrong",
+    ],
+    process: [
+      {
+        title: "Collect your standards",
+        detail:
+          "We gather your view templates, sheet layouts, tag families and naming rules, and note where practice differs from the written standard.",
+      },
+      {
+        title: "Build the tool",
+        detail:
+          "We build the steps one at a time, starting with whichever costs your team the most time.",
+      },
+      {
+        title: "Run it on a live project",
+        detail:
+          "The tool runs on a real project, your team reviews the output, and we adjust.",
+      },
+      {
+        title: "Hand over",
+        detail:
+          "Source code, installer and user guide go to you, with support after delivery.",
+      },
+    ],
+    handover,
+    stack: ["C#", "Revit API", "Dynamo", "pyRevit"],
+    faqs: [
+      {
+        q: "Which parts of Revit documentation can CoreFinity Tech automate?",
+        a: "CoreFinity Tech automates views, sheets, tags, dimensions, schedules and PDF sets. Each tool is built to the client's own standards, such as view templates, sheet layouts and naming rules.",
+      },
+      {
+        q: "Does automated documentation replace review by the team?",
+        a: "No. The tool does the repetitive setup, and the team reviews and finishes the sheets, so responsibility for the drawings stays with the client.",
+      },
+      {
+        q: "Can the documentation tools follow a client's existing standards?",
+        a: "Yes. CoreFinity Tech builds against the client's view templates, sheet layouts, tag families and naming conventions, which are agreed at the start of the project.",
+      },
+    ],
+    related: ["revit-addins", "cad-to-bim", "model-checking"],
+  },
+
+  {
+    slug: "tender-mep-clash-detection",
+    group: "revit",
+    navLabel: "Tender, MEP and clash",
+    name: "Tender Documentation, MEP and HVAC Workflows, and Clash Detection",
+    title: "Tender, MEP and Clash Workflows",
+    description:
+      "Tender documentation, MEP and HVAC workflows and clash detection for Revit. All three are in development and are not yet available.",
+    status: "in development",
+    headline: "Tender, MEP, HVAC and clash detection: in development",
+    summary:
+      "Three areas we are building. None of them is available yet, and we will say so plainly when you ask.",
+    intro: [
+      "These are in development. They are not available yet. We list them here so you can see where our work is heading, not so you can order them today.",
+      "If one of them is on your critical path, talk to us. We will tell you where it stands, and whether a custom build around your workflow can cover the need sooner.",
+    ],
+    covers: [
+      {
+        title: "Tender documentation (in development)",
+        body: "Preparing the Revit side of a tender package: the drawings, schedules and data that go out with it.",
+      },
+      {
+        title: "MEP workflows (in development)",
+        body: "Tools for the repetitive modelling and data work in MEP models.",
+      },
+      {
+        title: "HVAC workflows (in development)",
+        body: "Tools for the repetitive modelling and documentation work in HVAC models.",
+      },
+      {
+        title: "Clash detection (in development)",
+        body: "Finding where model elements collide, and reporting each one in a form a team can act on.",
+      },
+    ],
+    suitedTo: [
+      "You prepare tender packages from Revit models",
+      "Your MEP or HVAC team repeats the same modelling and data tasks",
+      "Clash review takes a manual pass through every view",
+      "You would rather know the real status than be sold something unfinished",
+    ],
+    process: [
+      {
+        title: "Tell us the workflow",
+        detail:
+          "Describe what your team does today and where it costs the most time.",
+      },
+      {
+        title: "We tell you where it stands",
+        detail:
+          "We say plainly what is built, what is in development, and what is not started.",
+      },
+      {
+        title: "Agree what can be built now",
+        detail:
+          "If a custom build can cover your need, we scope it in writing as a custom request.",
+      },
+      {
+        title: "Build and hand over",
+        detail:
+          "Source code, installer and user guide go to you, with support after delivery.",
+      },
+    ],
+    handover,
+    stack: ["C#", "Revit API", "Dynamo"],
+    faqs: [
+      {
+        q: "Is clash detection available from CoreFinity Tech?",
+        a: "No. Clash detection is in development and is not available yet. CoreFinity Tech will say where it stands when asked.",
+      },
+      {
+        q: "Are tender documentation and MEP and HVAC workflows available?",
+        a: "No. Tender documentation and MEP and HVAC workflows are in development and are not available yet.",
+      },
+      {
+        q: "Can CoreFinity Tech build a tender, MEP or clash tool as a custom project now?",
+        a: "Possibly. CoreFinity Tech builds custom Revit automation around a client's workflow, so a need in one of these areas can be scoped as a custom request. The scope is agreed in writing, and anything not yet built is described as in development.",
+      },
+    ],
+    related: ["custom-automation", "documentation-automation", "model-checking"],
+  },
+
+  {
+    slug: "model-checking",
+    group: "revit",
+    navLabel: "Model checking and data",
+    name: "Revit Model Checking and Data",
+    title: "Revit Model Checking and Data",
+    description:
+      "Revit model checking and data tools: QA rules, Excel and database links, and reports, built around your standards.",
+    status: "available",
+    headline:
+      "Checks that run on every model, and data that goes where it should",
+    summary:
+      "QA rules, links to Excel and databases, and reports your team can act on.",
+    intro: [
+      "A model is only as useful as the data in it. Missing parameters, inconsistent names and wrong values are easy to introduce and slow to find by eye.",
+      "We build checks that run on the model and say what is wrong and where. We also link model data to the Excel files and databases your office already uses, so it is not retyped.",
+    ],
+    covers: [
+      {
+        title: "QA rules",
+        body: "Your modelling standards written as rules: required parameters, naming, empty values, wrong categories. The check lists every element that breaks one.",
+      },
+      {
+        title: "Excel links",
+        body: "Move parameter data between Revit and Excel, in whichever direction your workflow needs.",
+      },
+      {
+        title: "Database links",
+        body: "Connect model data to a database, so the model and the system of record are not two copies that drift apart.",
+      },
+      {
+        title: "Reports",
+        body: "Check results as a report that says what failed, where it is and who it concerns, ready to send on.",
+      },
+    ],
+    suitedTo: [
+      "You check models by eye and miss things",
+      "Model data is retyped between Revit and Excel",
+      "Your standards exist as a document that no one can enforce",
+      "A client asks for data in a particular format and you build it by hand",
+    ],
+    process: [
+      {
+        title: "Write the rules down",
+        detail:
+          "We turn your standards into a list of checks, and agree with you which failures matter most.",
+      },
+      {
+        title: "Build the checks and links",
+        detail:
+          "Checks, Excel links and database links are built against your own models.",
+      },
+      {
+        title: "Test on real models",
+        detail:
+          "We run the checks on your project files and tune them until the report is something your team trusts.",
+      },
+      {
+        title: "Hand over",
+        detail:
+          "Source code, installer and user guide go to you, with support after delivery.",
+      },
+    ],
+    handover,
+    stack: ["C#", "Revit API", "Dynamo", "Excel", "Databases"],
+    faqs: [
+      {
+        q: "What can CoreFinity Tech check in a Revit model?",
+        a: "CoreFinity Tech turns the client's modelling standards into QA rules, such as required parameters, naming and empty values. The check reports every element that breaks a rule and where it is.",
+      },
+      {
+        q: "Can CoreFinity Tech link Revit data to Excel or a database?",
+        a: "Yes. CoreFinity Tech builds Excel and database links, so model data moves between Revit and the systems the client already uses without retyping.",
+      },
+      {
+        q: "Does CoreFinity Tech produce reports from model checks?",
+        a: "Yes. Check results come as a report that says what failed, where it is and what needs fixing.",
+      },
+    ],
+    related: ["documentation-automation", "dynamo-pyrevit", "cad-to-bim"],
+  },
+
+];
+
+const [revitHub, ...generalRest] = generalServices;
+
+/** The whole lineup, flagship first: the Revit hub, its specialties, then general automation. */
 export const services: ServicePage[] = [
-  {
-    slug: "web-development",
-    navLabel: "Web development",
-    name: "Web Development",
-    title: "Custom Web Development Services",
-    description:
-      "Custom web development: web applications, SaaS dashboards, customer portals and internal tools built on Next.js and TypeScript, quoted at a fixed price.",
-    headline: { lead: "Web platforms built", accent: "around your business." },
-    summary:
-      "Frontend, backend and everything between, built from scratch rather than assembled from plugins.",
-    intro: [
-      "Most businesses reach a point where the tools stop fitting. The spreadsheet that ran operations becomes the thing everyone complains about. The website builder cannot do the one thing the business actually needs. Four separate subscriptions hold four pieces of the same process, and somebody retypes data between them every morning.",
-      "That is the point where custom software pays for itself. We build web applications that match how a business already works, rather than asking the business to reshape itself around a product someone else designed.",
-    ],
-    covers: [
-      {
-        title: "Web applications",
-        body: "Multi user systems with authentication, permissions and real workflows behind them. Built to handle the awkward cases your business actually has, not just the happy path.",
-      },
-      {
-        title: "SaaS dashboards",
-        body: "Multitenant architecture, role based access, billing and admin tooling. The parts that are tedious to build and expensive to get wrong.",
-      },
-      {
-        title: "Customer portals",
-        body: "Places for your clients to log in, see their own data, submit what you need from them and stop emailing your team for status updates.",
-      },
-      {
-        title: "Internal operations tools",
-        body: "The systems that replace the spreadsheet, the shared inbox and the three subscriptions nobody can quite cancel.",
-      },
-      {
-        title: "Marketing sites that perform",
-        body: "Fast, accessible, properly structured for search. This site scores 100 across every Lighthouse category, which is the standard we build to.",
-      },
-      {
-        title: "Backend and APIs",
-        body: "Databases designed properly, APIs your other systems can talk to, and background jobs that run without anyone watching them.",
-      },
-    ],
-    suitedTo: [
-      "Your team spends hours a week moving data between tools by hand",
-      "An off the shelf product does almost what you need, but not the part that matters",
-      "You are paying for several subscriptions that each solve a slice of one problem",
-      "You need something your competitors cannot simply buy",
-      "A previous build was left half finished and you need someone to take it on",
-    ],
-    process: [
-      {
-        title: "Understand the work",
-        detail:
-          "We learn how the process runs today, including the exceptions people handle manually. Those exceptions are usually where the value is.",
-      },
-      {
-        title: "Design before code",
-        detail:
-          "Screens are agreed in Figma first. Changing a design takes minutes; changing a built feature takes days.",
-      },
-      {
-        title: "Build in visible stages",
-        detail:
-          "Work goes to a live staging URL as it is built, so you see progress continuously rather than at a reveal.",
-      },
-      {
-        title: "Launch and hand over",
-        detail:
-          "Deployment, domains, monitoring, and a walkthrough with whoever will run it.",
-      },
-    ],
-    handover: [
-      "The GitHub repository, with its full commit history",
-      "Figma source files for every screen",
-      "Environment configuration and deployment access",
-      "The database, and documentation for its schema",
-      "A walkthrough recording for whoever maintains it next",
-    ],
-    stack: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Node.js",
-      "PostgreSQL",
-      "Prisma",
-      "Vercel",
-    ],
-    faqs: [
-      {
-        q: "How long does custom web application development take?",
-        a: "CoreFinity Tech typically delivers a focused MVP or marketing site for staging review in 10 to 14 business days. A full web application with authentication, a real data model and an admin side takes 3 to 4 weeks, and larger builds ship in stages.",
-      },
-      {
-        q: "Can CoreFinity Tech take over a web project another developer started?",
-        a: "Yes, in most cases. CoreFinity Tech reviews the existing codebase first and states in writing whether continuing or rebuilding is better value, because a rebuild is sometimes cheaper than untangling poor code.",
-      },
-      {
-        q: "Can CoreFinity Tech build to our existing designs or brand system?",
-        a: "Yes. CoreFinity Tech builds to an existing design team's files or brand system, and designs and agrees the screens first when a client has none.",
-      },
-      {
-        q: "What support does CoreFinity Tech provide after a website launches?",
-        a: "CoreFinity Tech fixes defects in its own work at no charge for the support period stated in the proposal. After that, the client can keep working with CoreFinity Tech or take the code to any team, with no retainer required.",
-      },
-    ],
-    related: ["ui-ux-design", "systems-integration", "cloud-deployment"],
-  },
-
-  {
-    slug: "mobile-app-development",
-    navLabel: "Mobile apps",
-    name: "Mobile App Development",
-    title: "Mobile App Development for iOS and Android",
-    description:
-      "Cross platform mobile app development for iOS and Android, with the APIs, admin tooling and store submission handled. Fixed scope, full code ownership.",
-    headline: { lead: "Apps for iOS and Android,", accent: "one codebase." },
-    summary:
-      "Cross platform apps, plus the backend and admin tooling that has to exist behind them.",
-    intro: [
-      "An app is rarely just an app. Behind the screens people tap there is an API, a database, an admin panel somebody uses to manage content, push notifications, and an account system. Quotes that cover only the screens tend to grow later.",
-      "We build the whole thing, and we build it cross platform, so iOS and Android come from one codebase rather than two teams solving the same problem twice.",
-    ],
-    covers: [
-      {
-        title: "Cross platform builds",
-        body: "One codebase producing both iOS and Android apps. Roughly half the build cost of writing each natively, and one place to fix a bug.",
-      },
-      {
-        title: "The backend behind it",
-        body: "APIs, database, authentication and file storage, designed alongside the app rather than bolted on once the screens are done.",
-      },
-      {
-        title: "Admin tooling",
-        body: "A web dashboard for your team to manage content, users and orders, so changing something in the app does not require a developer.",
-      },
-      {
-        title: "Push notifications",
-        body: "Set up properly, with the permission flows and scheduling that make people keep them switched on.",
-      },
-      {
-        title: "Payments and subscriptions",
-        body: "In app purchases where the stores require them, Stripe where they do not, and the receipt handling both need.",
-      },
-      {
-        title: "Store submission",
-        body: "App Store and Play Store listings, review guidelines, privacy declarations and the resubmissions that usually follow a first rejection.",
-      },
-    ],
-    suitedTo: [
-      "Your customers ask for an app and the mobile website is not enough",
-      "You need features a browser cannot reach, such as offline use or push notifications",
-      "You have a working web product and want a mobile companion to it",
-      "You were quoted separately for iOS and Android and want to understand why",
-    ],
-    process: [
-      {
-        title: "Decide what version one is",
-        detail:
-          "App stores punish abandoned apps. We agree the smallest version worth shipping, then plan what follows it.",
-      },
-      {
-        title: "Design the screens",
-        detail:
-          "Mobile design is its own discipline. Screens are agreed in Figma, including the states people hit when something goes wrong.",
-      },
-      {
-        title: "Build app and backend together",
-        detail:
-          "Both progress side by side, with builds you can install on a real device as they are made.",
-      },
-      {
-        title: "Submit and support",
-        detail:
-          "We handle submission to both stores and the first round of review feedback, which almost always comes.",
-      },
-    ],
-    handover: [
-      "The app repository and the backend repository",
-      "Figma source files",
-      "Signing keys and store listing access, transferred to your accounts",
-      "The database and its documentation",
-      "Build and release instructions any competent developer can follow",
-    ],
-    stack: [
-      "React Native",
-      "Expo",
-      "TypeScript",
-      "Node.js",
-      "PostgreSQL",
-      "Firebase",
-      "Stripe",
-    ],
-    faqs: [
-      {
-        q: "Should a mobile app be cross platform or native?",
-        a: "Cross platform development suits most apps, because one codebase serves both iOS and Android at roughly half the cost of two native apps. Native development is worth the extra cost only when an app depends heavily on device hardware, advanced graphics or platform specific features.",
-      },
-      {
-        q: "Do Apple and Google charge app store fees separately?",
-        a: "Yes. Apple charges an annual developer fee and Google charges a one time registration fee, both separate from CoreFinity Tech's price and paid on the client's own accounts so the app is registered to the client's business.",
-      },
-      {
-        q: "How long does App Store and Google Play approval take?",
-        a: "App store review usually takes a few days per store, and a first submission is often rejected over a minor guideline issue. CoreFinity Tech builds that resubmission round trip into the project timeline.",
-      },
-      {
-        q: "Can a mobile app work offline?",
-        a: "Yes, many mobile apps can work offline, but offline support changes how the data layer is designed. It should be raised in the project brief rather than added after the build has started.",
-      },
-    ],
-    related: ["web-development", "ai-development", "systems-integration"],
-  },
-
-  {
-    slug: "ai-development",
-    navLabel: "AI development",
-    name: "AI & Chatbot Development",
-    title: "AI Chatbot and AI Development Services",
-    description:
-      "AI development, chatbots and assistants that answer from your own documents, plus language model integration into the systems your business already runs.",
-    headline: { lead: "AI wired into", accent: "the work you already do." },
-    summary:
-      "Assistants that answer from your own material, and automation that removes the queries nobody wants to answer twice.",
-    intro: [
-      "Plenty of AI projects fail for the same reason. A model is bolted onto the side of a business, given no access to anything real, and asked to be impressive. It answers confidently, it answers wrongly, and people stop trusting it within a fortnight.",
-      "The useful version is narrower and duller. A model connected to your actual documents, your actual database and your actual rules, doing a specific job with limits you can see. That is what we build.",
-    ],
-    covers: [
-      {
-        title: "Chatbots that answer from your documents",
-        body: "Retrieval over your handbooks, policies, catalogue or knowledge base, so replies come from your material and can be traced back to the source.",
-      },
-      {
-        title: "Customer support assistants",
-        body: "Handling the repetitive questions, passing anything unusual to a person, with the handover built in from the start rather than added after complaints.",
-      },
-      {
-        title: "Document processing",
-        body: "Pulling structured data out of invoices, forms, contracts and scans, and putting it where your systems expect it.",
-      },
-      {
-        title: "Language model integration",
-        body: "Adding drafting, summarising, classifying or extraction inside the software you already run, rather than in a separate tool nobody opens.",
-      },
-      {
-        title: "Internal knowledge assistants",
-        body: "Letting your own team ask questions across scattered internal material instead of interrupting the person who happens to know.",
-      },
-      {
-        title: "Guardrails and evaluation",
-        body: "Tests against real questions, limits on what the system will attempt, and a defined answer for when it does not know.",
-      },
-    ],
-    suitedTo: [
-      "Your support team answers the same questions every day",
-      "Information exists but nobody can find it quickly",
-      "Data arrives as documents and someone retypes it into a system",
-      "You have been sold an AI product that impresses in a demo and fails in practice",
-      "You want to use AI but need to know where it should not be trusted",
-    ],
-    process: [
-      {
-        title: "Pick a job worth doing",
-        detail:
-          "We start from a specific task with a measurable outcome, not from the technology. Some briefs are better solved by ordinary code, and we will say so.",
-      },
-      {
-        title: "Get the data in order",
-        detail:
-          "Quality of answers follows quality of source material. We work out what the system can draw on before choosing a model.",
-      },
-      {
-        title: "Build with limits",
-        detail:
-          "Retrieval so answers are grounded, guardrails on scope, and a clear route to a human when confidence is low.",
-      },
-      {
-        title: "Test against real questions",
-        detail:
-          "We evaluate on questions your business actually receives, not on examples chosen to make the demo look good.",
-      },
-    ],
-    handover: [
-      "The repository, including prompts, retrieval logic and evaluation tests",
-      "API keys held on your own provider accounts, so usage bills go to you",
-      "Documentation of what the system will and will not attempt",
-      "An architecture written so a provider can be swapped later",
-    ],
-    stack: [
-      "Python",
-      "TypeScript",
-      "OpenAI",
-      "Anthropic",
-      "Vector databases",
-      "FastAPI",
-      "PostgreSQL",
-    ],
-    faqs: [
-      {
-        q: "Can an AI chatbot make things up?",
-        a: "Yes. Language models can produce wrong answers, and no provider can remove that risk entirely. CoreFinity Tech reduces it by grounding answers in the client's own documents, limiting what the chatbot will attempt and handing uncertain questions to a person.",
-      },
-      {
-        q: "Is company data used to train AI models?",
-        a: "Not in AI systems built by CoreFinity Tech. CoreFinity Tech uses provider settings that exclude client data from model training, never reuses client material for anyone else, and puts this commitment in its terms.",
-      },
-      {
-        q: "How much does an AI chatbot cost to run?",
-        a: "AI model usage is billed by the provider on the client's own account, so running costs scale with usage and stay under the client's control. CoreFinity Tech estimates the monthly cost during scoping and designs the system to keep it predictable.",
-      },
-      {
-        q: "What happens if an AI provider changes or retires a model?",
-        a: "AI providers change and retire models regularly. CoreFinity Tech builds AI systems so the model provider can be swapped wherever practical, instead of tying the business to one vendor.",
-      },
-    ],
-    related: ["python-automation", "web-development", "systems-integration"],
-  },
-
-  {
-    slug: "python-automation",
-    navLabel: "Python automation",
-    name: "Python Scripting & Automation",
-    title: "Python Automation and Scripting Services",
-    description:
-      "Python automation for data pipelines, web scraping, scheduled reports and repetitive back office work, built to run unattended and alert you on failure.",
-    headline: { lead: "Automate the work", accent: "nobody should be doing." },
-    summary:
-      "Data pipelines, scraping, scheduled jobs and reporting that take repetitive tasks off someone's desk.",
-    intro: [
-      "Most businesses have at least one job that exists only because software does not talk to software. Someone downloads a report every Monday, reformats it, and emails it on. Someone copies orders from one system into another. Someone checks a supplier site for price changes.",
-      "These tasks are small individually and enormous in aggregate. They are also, almost always, automatable in days rather than months.",
-    ],
-    covers: [
-      {
-        title: "Data pipelines",
-        body: "Moving data between systems on a schedule, with the transformations, deduplication and validation that make it trustworthy at the far end.",
-      },
-      {
-        title: "Web scraping",
-        body: "Collecting public data reliably, handling the sites that change their markup and the ones that would rather you did not.",
-      },
-      {
-        title: "Scheduled reporting",
-        body: "Reports built and delivered automatically, to an inbox, a spreadsheet or a dashboard, without anyone remembering to run them.",
-      },
-      {
-        title: "Back office automation",
-        body: "Invoice handling, file processing, bulk updates and the routine tasks that consume mornings.",
-      },
-      {
-        title: "System synchronisation",
-        body: "Keeping two systems that were never designed to talk to each other in agreement.",
-      },
-      {
-        title: "Monitoring and alerts",
-        body: "Automation that stays quiet when it works and tells you clearly when it does not, which is the difference between a tool and a liability.",
-      },
-    ],
-    suitedTo: [
-      "Someone on your team does the same task every week",
-      "Data is copied between two systems by hand",
-      "Reports are assembled manually and are always slightly late",
-      "You need data from sources that publish no API",
-      "A script already exists, written by someone who has left",
-    ],
-    process: [
-      {
-        title: "Watch the task as it is done",
-        detail:
-          "We map the real process, including the judgement calls the person makes without thinking about them.",
-      },
-      {
-        title: "Automate the reliable part",
-        detail:
-          "Not everything should be automated. We separate what a script can own from what still needs a person, and say which is which.",
-      },
-      {
-        title: "Build to fail loudly",
-        detail:
-          "Logging, retries and alerts, so a broken job announces itself instead of quietly producing wrong numbers for a month.",
-      },
-      {
-        title: "Deploy and hand over",
-        detail:
-          "Scheduled on infrastructure you control, with documentation written for whoever inherits it.",
-      },
-    ],
-    handover: [
-      "The repository, with readable code and comments that explain the why",
-      "Deployment and scheduling configuration",
-      "Documentation of every input, output and failure mode",
-      "Alerting wired to wherever your team actually looks",
-    ],
-    stack: [
-      "Python",
-      "Pandas",
-      "Playwright",
-      "FastAPI",
-      "PostgreSQL",
-      "Celery",
-      "Docker",
-    ],
-    faqs: [
-      {
-        q: "How long does a Python automation project take?",
-        a: "A single well defined Python automation job usually takes a few days, and a pipeline spanning several systems with validation and alerting takes one to two weeks. CoreFinity Tech quotes a fixed price once the task is clear.",
-      },
-      {
-        q: "What happens when a scraped website changes its layout?",
-        a: "Scrapers break when a source website changes, so CoreFinity Tech builds them to fail loudly and alert the client instead of silently returning nothing. The code is written so repairs are quick.",
-      },
-      {
-        q: "Is web scraping legal?",
-        a: "Web scraping legality depends on the source website, its terms of service and the type of data collected. CoreFinity Tech checks each source before building and advises against sources that carry legal risk.",
-      },
-      {
-        q: "Can CoreFinity Tech fix an existing Python script?",
-        a: "Usually, yes. CoreFinity Tech reviews the script first and recommends repairing or rewriting it based on value, and for a short script a rewrite is often cheaper.",
-      },
-    ],
-    related: ["ai-development", "systems-integration", "web-development"],
-  },
-
-  {
-    slug: "seo",
-    navLabel: "Technical SEO",
-    name: "Search Engine Optimisation",
-    title: "Technical SEO and Search Performance",
-    description:
-      "Technical SEO, structured data, page speed and site architecture, done by the engineers who build the site. No ranking guarantees, because nobody can give one.",
-    headline: { lead: "SEO done by the people", accent: "who build the site." },
-    summary:
-      "Technical SEO, structured data, speed and architecture. We commit to the work, not to a position.",
-    intro: [
-      "A great deal of SEO advice is guesswork sold with confidence. We do the part that is not guesswork: the technical foundation that determines whether a search engine can crawl your site, understand it, and rank it at all.",
-      "That work is measurable, it is durable, and it is mostly engineering. It is also increasingly what decides whether an AI assistant can find and quote you, which is becoming its own channel.",
-    ],
-    covers: [
-      {
-        title: "Technical audit",
-        body: "Crawlability, indexing, redirects, duplicate content, canonical tags and the structural problems that quietly cap a site's ceiling.",
-      },
-      {
-        title: "Core Web Vitals",
-        body: "Load speed, layout stability and responsiveness, measured properly and fixed at the source rather than patched with a plugin.",
-      },
-      {
-        title: "Structured data",
-        body: "Schema markup so search engines understand what your pages describe. Accurate markup only. Anything invented gets penalised.",
-      },
-      {
-        title: "Site architecture",
-        body: "URL structure, internal linking and page hierarchy, so authority flows to the pages that need to rank.",
-      },
-      {
-        title: "AI and assistant visibility",
-        body: "Bing indexing, IndexNow submission and an llms.txt describing your business accurately, because assistants retrieve from indexes too.",
-      },
-      {
-        title: "Search Console setup",
-        body: "Google and Bing properties verified, sitemaps submitted, and someone explaining what the reports actually mean.",
-      },
-    ],
-    suitedTo: [
-      "Your site does not appear for terms it obviously should",
-      "An agency sends monthly reports that never quite explain anything",
-      "The site is slow and you have been told that is simply how it is",
-      "You are about to rebuild and want to keep the rankings you have",
-      "You want AI assistants to describe your business correctly",
-    ],
-    process: [
-      {
-        title: "Audit and prioritise",
-        detail:
-          "A full technical crawl, and a list ordered by impact rather than by how easy each item is to bill for.",
-      },
-      {
-        title: "Fix the foundation",
-        detail:
-          "Crawl and index problems first, because content work on an unindexable site is wasted effort.",
-      },
-      {
-        title: "Speed and structure",
-        detail:
-          "Core Web Vitals and architecture, fixed in the code rather than masked.",
-      },
-      {
-        title: "Measure and report plainly",
-        detail:
-          "What changed, what it did, and what remains. In language that does not require a glossary.",
-      },
-    ],
-    handover: [
-      "The full audit, with every finding and its reasoning",
-      "Search Console and Bing Webmaster Tools access on your own accounts",
-      "A written record of every change made and why",
-      "A prioritised list of what to do next, whoever does it",
-    ],
-    stack: [
-      "Google Search Console",
-      "Bing Webmaster Tools",
-      "Lighthouse",
-      "Schema.org",
-      "IndexNow",
-      "Plausible",
-    ],
-    faqs: [
-      {
-        q: "Can any agency guarantee first page Google rankings?",
-        a: "No. Nobody controls how search engines rank pages, so any agency guaranteeing first page rankings is overselling. CoreFinity Tech commits to the technical SEO work itself, done properly and documented.",
-      },
-      {
-        q: "How long does SEO take to show results?",
-        a: "Technical SEO fixes such as indexing and page speed can register within weeks, while ranking movement on competitive keywords usually takes several months.",
-      },
-      {
-        q: "Does CoreFinity Tech write SEO content?",
-        a: "CoreFinity Tech handles site structure, technical SEO and content planning, and specifies exactly what each page needs to cover. Copy about a client's own business is usually best written by the client, following that plan.",
-      },
-      {
-        q: "Why does Bing matter for SEO if Google is bigger?",
-        a: "Bing's index is what ChatGPT browsing and Microsoft Copilot retrieve from, so a site Bing has never crawled cannot be cited by those AI assistants, whatever its Google ranking.",
-      },
-    ],
-    related: ["web-development", "cloud-deployment", "ui-ux-design"],
-  },
-
-  {
-    slug: "systems-integration",
-    navLabel: "Systems integration",
-    name: "Systems Integration",
-    title: "API and Systems Integration Services",
-    description:
-      "Two way integrations across payment gateways, CRMs, WhatsApp, calendars and databases, so your systems stop needing a person to copy data between them.",
-    headline: { lead: "Make your systems", accent: "talk to each other." },
-    summary:
-      "Two way connections across payments, CRMs, messaging, calendars and databases.",
-    intro: [
-      "Businesses rarely run on one system. They run on a payment provider, a CRM, an accounting package, a booking calendar and a messaging channel, none of which were designed with the others in mind.",
-      "The gap between them is usually filled by a person with a spreadsheet. Integration work closes that gap, which is both cheaper than the person and considerably less error prone.",
-    ],
-    covers: [
-      {
-        title: "Payment gateways",
-        body: "Stripe and regional providers, including subscriptions, refunds, settlement reconciliation and the webhook handling that keeps records straight.",
-      },
-      {
-        title: "CRM connections",
-        body: "Leads, contacts and deals synchronised automatically, so your sales system reflects reality without anyone updating it.",
-      },
-      {
-        title: "WhatsApp and messaging",
-        body: "Order confirmations, reminders and notifications through the channel your customers actually read.",
-      },
-      {
-        title: "Calendar synchronisation",
-        body: "Two way iCal sync so availability stays correct across every channel you sell through, and double bookings stop happening.",
-      },
-      {
-        title: "Database integration",
-        body: "Connecting systems that hold overlapping data, with a clear decision about which one is the source of truth.",
-      },
-      {
-        title: "Custom API work",
-        body: "Building the API your partners need, or consuming one that is badly documented, which is most of them.",
-      },
-    ],
-    suitedTo: [
-      "The same information is entered into two systems by hand",
-      "Your booking availability is wrong across channels",
-      "Payments reconcile manually at the end of every month",
-      "A supplier or partner has an API and nobody has connected it",
-      "An existing integration breaks regularly and nobody knows why",
-    ],
-    process: [
-      {
-        title: "Map what exists",
-        detail:
-          "Which systems hold what, where they disagree, and which one should win when they do.",
-      },
-      {
-        title: "Design the flow",
-        detail:
-          "Direction, frequency, and what happens on conflict. Two way sync without conflict rules causes more problems than it solves.",
-      },
-      {
-        title: "Build with failure in mind",
-        detail:
-          "Retries, idempotency and alerting, because third party APIs go down and yours should survive it.",
-      },
-      {
-        title: "Verify against real data",
-        detail:
-          "Tested with your actual records, not with clean examples that hide the edge cases.",
-      },
-    ],
-    handover: [
-      "The integration code and its configuration",
-      "Documentation of every flow, including conflict rules",
-      "Credentials held on your own accounts throughout",
-      "Monitoring so a failed sync raises an alert, not a mystery",
-    ],
-    stack: [
-      "Node.js",
-      "Python",
-      "Stripe",
-      "REST and GraphQL",
-      "Webhooks",
-      "iCal",
-      "PostgreSQL",
-      "Redis",
-    ],
-    faqs: [
-      {
-        q: "Can a system with no API still be integrated?",
-        a: "Often, yes. A system without an API can usually be connected through file exports, direct database access or careful automation of its interface, and CoreFinity Tech confirms which route is reliable before quoting.",
-      },
-      {
-        q: "Who pays for third party API costs in an integration project?",
-        a: "The client pays third party API costs directly, billed to the client's own accounts. CoreFinity Tech sets up every service in the client's name so the client controls the keys, the spending and the vendor relationship.",
-      },
-      {
-        q: "What happens when a third party API changes?",
-        a: "API providers deprecate endpoints with varying notice, so CoreFinity Tech builds integrations that detect and report breakage immediately instead of letting data go missing for weeks.",
-      },
-      {
-        q: "Can CoreFinity Tech fix an integration built by someone else?",
-        a: "Usually, yes. CoreFinity Tech diagnoses why the existing integration fails and recommends repairing or replacing it based on value.",
-      },
-    ],
-    related: ["web-development", "python-automation", "cloud-deployment"],
-  },
-
-  {
-    slug: "ui-ux-design",
-    navLabel: "UI and UX design",
-    name: "UI & UX Design",
-    title: "UI and UX Design for Web and Mobile Apps",
-    description:
-      "Interface and experience design for web and mobile products, agreed in Figma before production code is written, so nobody pays to build the same screen twice.",
-    headline: { lead: "Designed first,", accent: "built once." },
-    summary:
-      "Design systems built and agreed in Figma before any production code is written.",
-    intro: [
-      "Changing a design takes minutes. Changing a built feature takes days, and changing a built feature that other features now depend on takes considerably longer than that.",
-      "So we design first. Not as a formality before the real work, but because it is the cheapest place to have the arguments, change the layout and discover that a screen does not make sense.",
-    ],
-    covers: [
-      {
-        title: "Interface design",
-        body: "Every screen your product needs, including the empty ones, the loading ones and the ones people see when something goes wrong.",
-      },
-      {
-        title: "Design systems",
-        body: "Reusable components, type scale, colour and spacing defined once, so the tenth screen takes an hour instead of a day.",
-      },
-      {
-        title: "Interactive prototypes",
-        body: "Clickable flows you can navigate and put in front of people before a line of production code exists.",
-      },
-      {
-        title: "Accessibility built in",
-        body: "Contrast, focus states and keyboard paths designed from the start. Retrofitting accessibility costs several times more than including it.",
-      },
-      {
-        title: "Responsive behaviour",
-        body: "How each layout behaves from phone to desktop, decided in design rather than improvised during the build.",
-      },
-      {
-        title: "Developer ready handover",
-        body: "Files organised so the build is unambiguous, whether we do it or your own team does.",
-      },
-    ],
-    suitedTo: [
-      "You have a product idea and need to see it before committing to a build",
-      "Your existing product works but people find it confusing",
-      "Every new screen looks slightly different from the last",
-      "You need something to show investors or early customers",
-      "Your developers are making design decisions in code by default",
-    ],
-    process: [
-      {
-        title: "Understand the job",
-        detail:
-          "Who uses this, what they are trying to finish, and what currently gets in their way.",
-      },
-      {
-        title: "Structure before surface",
-        detail:
-          "Layout and flow settled first. Colour and polish on top of a structure that already works.",
-      },
-      {
-        title: "Build the system",
-        detail:
-          "Components and tokens defined so the design stays consistent as it grows.",
-      },
-      {
-        title: "Prototype and agree",
-        detail:
-          "A clickable version to review, so approval is based on using it rather than imagining it.",
-      },
-    ],
-    handover: [
-      "Figma source files, organised and named for someone else to work in",
-      "The component library and design tokens",
-      "An interactive prototype anyone can open",
-      "Specifications any developer can build from",
-    ],
-    stack: ["Figma", "Design tokens", "Tailwind CSS", "WCAG 2.2"],
-    faqs: [
-      {
-        q: "Can another development team build from CoreFinity Tech's designs?",
-        a: "Yes. The client owns the Figma files, which CoreFinity Tech organises so any development team can build from them without being locked in.",
-      },
-      {
-        q: "How many design revisions are included?",
-        a: "The number of design revisions is stated in each CoreFinity Tech proposal and set at a realistic level. Because page structure is agreed before visual detail, most later revisions are small.",
-      },
-      {
-        q: "Does CoreFinity Tech do brand and logo design?",
-        a: "CoreFinity Tech designs products within an existing brand and can set a workable visual direction when none exists. A full brand identity is a separate discipline, and CoreFinity Tech says so rather than improvising one.",
-      },
-      {
-        q: "Is UX design worth it for an internal tool?",
-        a: "Yes, often more than for a public website. Staff use internal tools for hours every day, so poor usability costs time on every task rather than just losing a visitor.",
-      },
-    ],
-    related: ["web-development", "mobile-app-development", "seo"],
-  },
-
-  {
-    slug: "cloud-deployment",
-    navLabel: "Cloud deployment",
-    name: "Cloud Deployment & Infrastructure",
-    title: "Cloud Deployment, CI/CD and Infrastructure",
-    description:
-      "Production deployment pipelines, edge hosting, monitoring, backups and security, set up so releases are routine and problems announce themselves.",
-    headline: { lead: "Ship it properly,", accent: "then sleep." },
-    summary:
-      "CI and CD pipelines, edge hosting, monitoring and backups, on infrastructure you own.",
-    intro: [
-      "Software that is not deployed properly behaves like software that does not work. Releases become events people dread, nobody is quite sure what is running in production, and the first sign of a problem is a customer mentioning it.",
-      "Deployment done well is dull, which is the point. Changes ship in minutes, problems are caught before users find them, and restoring from a backup is something that has actually been tested.",
-    ],
-    covers: [
-      {
-        title: "CI and CD pipelines",
-        body: "Automated tests, builds and deployment on every change, so shipping is routine rather than a decision.",
-      },
-      {
-        title: "Edge hosting",
-        body: "Served close to your users, with caching configured so pages are fast wherever people are.",
-      },
-      {
-        title: "Environments",
-        body: "Separate staging and production, with preview deployments per change so work can be reviewed before it is live.",
-      },
-      {
-        title: "Monitoring and alerting",
-        body: "Uptime, errors and performance tracked, with alerts that reach a person before a customer does.",
-      },
-      {
-        title: "Backups and recovery",
-        body: "Automated backups, and a restore that has been rehearsed. An untested backup is a hope, not a plan.",
-      },
-      {
-        title: "Security hardening",
-        body: "HTTPS, security headers, secret management and dependency updates applied as routine rather than after an incident.",
-      },
-    ],
-    suitedTo: [
-      "Deploying means someone copying files onto a server",
-      "There is no staging environment, so changes are tested in production",
-      "You learn about outages from customers",
-      "Nobody is certain whether backups work, because nobody has restored one",
-      "Your infrastructure was set up by someone who has since left",
-    ],
-    process: [
-      {
-        title: "Review what is running",
-        detail:
-          "What exists, what it costs, and where the actual risks are rather than the theoretical ones.",
-      },
-      {
-        title: "Automate the pipeline",
-        detail:
-          "Build, test and deploy on every change, so releasing stops being a manual ritual.",
-      },
-      {
-        title: "Add the safety net",
-        detail:
-          "Monitoring, alerting and backups, with a restore tested rather than assumed.",
-      },
-      {
-        title: "Document and hand over",
-        detail:
-          "Written so someone who did not build it can operate it at short notice.",
-      },
-    ],
-    handover: [
-      "Infrastructure configuration held in your repository",
-      "Every account and service in your organisation's name",
-      "Runbooks for deployment, rollback and recovery",
-      "Monitoring dashboards your team can actually read",
-    ],
-    stack: [
-      "Vercel",
-      "GitHub Actions",
-      "Docker",
-      "PostgreSQL",
-      "Cloudflare",
-      "Sentry",
-    ],
-    faqs: [
-      {
-        q: "Does CoreFinity Tech only deploy to Vercel?",
-        a: "No. CoreFinity Tech defaults to Vercel for Next.js projects but also deploys to AWS, Cloudflare and traditional hosting, choosing based on the client's stack and compliance requirements.",
-      },
-      {
-        q: "Who owns the hosting and cloud accounts?",
-        a: "The client owns every hosting and cloud account, set up in the client's organisation name and billed to the client. CoreFinity Tech is added only as a collaborator, so removing CoreFinity Tech never puts the infrastructure at risk.",
-      },
-      {
-        q: "How much does web application hosting cost?",
-        a: "Hosting cost depends on traffic and what the application does, and most small to medium projects cost in the low tens of US dollars a month. CoreFinity Tech estimates the hosting cost during scoping.",
-      },
-      {
-        q: "Can CoreFinity Tech take over existing cloud infrastructure?",
-        a: "Yes. CoreFinity Tech audits the running infrastructure first, delivers a written risk assessment, and fixes the issues in priority order.",
-      },
-    ],
-    related: ["web-development", "systems-integration", "seo"],
-  },
+  revitHub,
+  ...revitSpecific,
+  ...generalRest,
 ];
 
 export function getService(slug: string) {
@@ -872,6 +584,6 @@ export function getService(slug: string) {
 
 export function relatedTo(service: ServicePage) {
   return service.related
-    .map((slug) => services.find((s) => s.slug === slug))
-    .filter((s): s is ServicePage => Boolean(s));
+    .map((slug) => getService(slug))
+    .filter((s): s is ServicePage => s !== undefined);
 }

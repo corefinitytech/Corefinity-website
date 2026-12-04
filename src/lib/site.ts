@@ -18,23 +18,23 @@ export const site = {
   email: "hello@corefinity.tech",
   founded: "2024",
   /** Used as the default <title> and in structured data. */
-  title: "CoreFinity Tech | Apps and Cloud for Connected Devices",
+  title: "CoreFinity Tech | Automation Experts for Any Software",
   /**
    * Other spellings people search for. The brand is "CoreFinity Tech" (as on
    * the Google Business Profile and social profiles); these variants let
    * search engines connect lower case and short forms to the same entity.
    */
   alternateNames: ["Corefinity Tech", "CoreFinity", "Corefinity"],
-  tagline: "The software that turns a device into a product",
+  tagline: "Automation experts for software, workflows and data",
   description:
-    "CoreFinity Tech builds companion apps, device to cloud pipelines, admin panels and DevOps for connected hardware, over BLE, MQTT and LoRa on AWS IoT Core.",
+    "CoreFinity Tech is a team of automation experts. We automate business processes, Python, Excel, AI, integrations and Revit. You own the code.",
   /** Short form for cards and structured data where long copy gets clipped. */
   shortDescription:
-    "CoreFinity Tech builds the app, cloud and admin software for connected devices, plus firmware when you need it. Fixed scope, full code ownership.",
+    "CoreFinity Tech builds automation: Revit add-ins, Dynamo and pyRevit tools, CAD to BIM, and Python, workflow, AI and integration automation. You own everything we write.",
   locale: "en_US",
   twitter: "@corefinity",
   /** Bump when page content changes; feeds sitemap lastModified. */
-  contentUpdated: "2026-09-22",
+  contentUpdated: "2026-12-04",
 } as const;
 
 /**
@@ -141,59 +141,6 @@ export const verification = {
 export const analytics = {
   gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID,
 } as const;
-
-export type Service = {
-  name: string;
-  description: string;
-};
-
-/**
- * The full service line. Feeds structured data, llms.txt and the legal pages,
- * so it is deliberately broader than the Capabilities cards on the home page,
- * which only feature a subset.
- */
-export const services: Service[] = [
-  {
-    name: "Web development",
-    description:
-      "Frontend, backend and full stack builds. Marketing sites, customer portals, SaaS dashboards and internal operations tools.",
-  },
-  {
-    name: "Mobile app development",
-    description:
-      "Cross platform and native applications, with the APIs and admin tooling that sit behind them.",
-  },
-  {
-    name: "AI development",
-    description:
-      "Chatbots, assistants, document processing and language model integration wired into the systems a business already runs.",
-  },
-  {
-    name: "Python scripting and automation",
-    description:
-      "Data pipelines, scraping, reporting and scheduled jobs that remove repetitive manual work.",
-  },
-  {
-    name: "Search engine optimisation",
-    description:
-      "Technical SEO, structured data, page speed, content structure and ongoing search performance work.",
-  },
-  {
-    name: "Systems integration",
-    description:
-      "Two way integrations across payment gateways, CRMs, messaging platforms, calendars and relational databases.",
-  },
-  {
-    name: "UI and UX design",
-    description:
-      "Design systems built and agreed in Figma before production code is written.",
-  },
-  {
-    name: "Cloud deployment and infrastructure",
-    description:
-      "Production CI and CD pipelines, edge hosting, monitoring and security practices applied on every release.",
-  },
-];
 
 /**
  * Details the legal pages quote. Anything here appears verbatim in a binding

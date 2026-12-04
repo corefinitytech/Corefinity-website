@@ -40,9 +40,8 @@ const csp = [
   `img-src 'self' data: blob: ${gaCollect}`,
   "font-src 'self' data:",
   `connect-src 'self' ${gaCollect}`,
-  // The FuelSec film plays from YouTube's privacy enhanced domain, and only
-  // after a visitor presses play.
-  "frame-src https://www.youtube-nocookie.com",
+  // The demo video is served from this site, so no frame or media host is
+  // needed beyond 'self' (default-src covers media-src).
   "form-action 'self'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
@@ -92,20 +91,33 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        // The fuel monitoring case study was renamed from FuelGuard to FuelSec.
-        source: "/case-studies/fuelguard-iot-fuel-monitoring",
-        destination: "/case-studies/fuelsec-iot-fuel-monitoring",
+        // The site used to cover connected hardware. Those pages are gone, so
+        // their addresses point at the nearest page about what we do now.
+        source: "/case-studies/:path*",
+        destination: "/",
         permanent: true,
       },
       {
-        // The IELTS Counsel case study lives at the address search engines
-        // already have. A second page briefly existed at the short address;
-        // it was merged into the first, so the short address points there.
-        // A plain 301, which is what was asked for and what crawlers expect.
-        source: "/case-studies/ieltscounsel",
-        destination:
-          "/case-studies/ielts-counsel-writing-checker-online-practice",
-        statusCode: 301,
+        // Services are not listed on separate pages. Each request is answered
+        // personally, so these addresses go to the contact page.
+        source: "/services/:path*",
+        destination: "/contact",
+        permanent: true,
+      },
+      {
+        source: "/services",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/work",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/blog/:path*",
+        destination: "/",
+        permanent: true,
       },
     ];
   },

@@ -29,8 +29,8 @@ function post(body: unknown, ip?: string) {
 const valid = {
   name: "Ayesha Khan",
   email: "ayesha@example.com",
-  projectType: "Web Application",
-  overview: "A booking portal for a chain of clinics.",
+  projectType: "CAD to BIM conversion",
+  overview: "Turn a set of AutoCAD plans into a Revit model.",
 };
 
 function configureMailbox() {
@@ -141,7 +141,7 @@ describe("delivery", () => {
   });
 });
 
-describe("spec sheet upload", () => {
+describe("file upload", () => {
   let n = 0;
   function postForm(fields: Record<string, string>, file?: File) {
     n += 1;
@@ -157,18 +157,18 @@ describe("spec sheet upload", () => {
     );
   }
 
-  it("attaches a spec sheet and includes the device answer", async () => {
+  it("attaches a file and includes the software answer", async () => {
     configureMailbox();
     sendMail.mockResolvedValue({});
-    const pdf = new File(["%PDF-1.4 test"], "wristband spec.pdf", {
+    const pdf = new File(["%PDF-1.4 test"], "floor plan.pdf", {
       type: "application/pdf",
     });
-    const res = await postForm({ ...valid, device: "BLE wristband" }, pdf);
+    const res = await postForm({ ...valid, software: "Revit 2024 and Dynamo" }, pdf);
     expect(res.status).toBe(200);
     const sent = sendMail.mock.calls[0][0];
     expect(sent.attachments).toHaveLength(1);
-    expect(sent.attachments[0].filename).toBe("wristband spec.pdf");
-    expect(sent.text).toContain("BLE wristband");
+    expect(sent.attachments[0].filename).toBe("floor plan.pdf");
+    expect(sent.text).toContain("Revit 2024 and Dynamo");
   });
 
   it("rejects a file over 4 MB", async () => {

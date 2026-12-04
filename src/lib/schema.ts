@@ -1,11 +1,11 @@
 import { faqs } from "./faqs";
+import { services } from "./services";
 import {
   address,
   disambiguation,
   founders,
   foundersPublic,
   sameAs,
-  services,
   site,
   siteUrl,
   whatsapp,
@@ -72,17 +72,20 @@ export function organizationSchema() {
       },
     ],
     knowsAbout: [
-      "Web application development",
-      "Mobile app development",
-      "SaaS dashboard development",
-      "AI and chatbot development",
+      "Automation",
+      "Revit automation",
+      "Revit API",
+      "Revit add-in development",
+      "Dynamo",
+      "pyRevit",
+      "CAD to BIM conversion",
+      "BIM model checking",
+      "Business process automation",
       "Python automation",
-      "Search engine optimisation",
-      "Direct booking systems",
-      "API integration",
-      "Next.js",
-      "TypeScript",
-      "Cloud deployment",
+      "Excel and reporting automation",
+      "Systems integration",
+      "AI automation",
+      "C#",
     ],
   };
 }
@@ -102,6 +105,9 @@ export function websiteSchema() {
   };
 }
 
+/** Only what can be ordered today. In development work is not an offer. */
+export const offered = services.filter((s) => s.status === "available");
+
 export function serviceSchema() {
   return {
     "@type": "ProfessionalService",
@@ -115,18 +121,36 @@ export function serviceSchema() {
     provider: { "@id": organizationId },
     // Stated as worldwide because delivery is remote, which is true.
     areaServed: { "@type": "Place", name: "Worldwide" },
-    serviceType: services.map((s) => s.name),
+    serviceType: offered.map((s) => s.name),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Software engineering services",
-      itemListElement: services.map((s) => ({
+      name: "Automation services",
+      itemListElement: offered.map((s) => ({
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
           name: s.name,
-          description: s.description,
+          description: s.summary,
         },
       })),
+    },
+  };
+}
+
+/** The home page itself: what it is about, and which parts to read aloud. */
+export function homePageSchema() {
+  return {
+    "@type": "WebPage",
+    "@id": `${siteUrl}/#webpage`,
+    url: `${siteUrl}/`,
+    name: site.title,
+    description: site.description,
+    isPartOf: { "@id": websiteId },
+    about: { "@id": organizationId },
+    inLanguage: "en",
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "#automation-experts"],
     },
   };
 }
