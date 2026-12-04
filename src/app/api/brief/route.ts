@@ -8,8 +8,8 @@ type Brief = {
   email?: string;
   projectType?: string;
   overview?: string;
-  /** Optional: what the device does and how it connects. */
-  device?: string;
+  /** Optional: the Revit version and other software the task involves. */
+  software?: string;
   /** Honeypot. Anything in here means a bot filled the form. */
   company_website?: string;
 };
@@ -18,10 +18,10 @@ type Brief = {
 const BRIEF_SUBJECT_PREFIX = "[Website Brief]";
 
 const LIMITS = { name: 120, email: 200, projectType: 80, overview: 5000 };
-const DEVICE_LIMIT = 3000;
+const SOFTWARE_LIMIT = 3000;
 
 /**
- * An optional spec sheet, attached to the email. Vercel caps a request body at
+ * An optional file, attached to the email. Vercel caps a request body at
  * 4.5 MB, so 4 MB leaves room for the other fields. PDFs, images and Word
  * documents only, which covers every spec sheet we have been sent.
  */
@@ -102,7 +102,7 @@ export async function POST(request: Request) {
         "email",
         "projectType",
         "overview",
-        "device",
+        "software",
         "company_website",
       ] as const) {
         const v = form.get(key);
@@ -148,10 +148,10 @@ export async function POST(request: Request) {
     );
   }
 
-  const device = body.device?.toString().trim() ?? "";
-  if (device.length > DEVICE_LIMIT) {
+  const software = body.software?.toString().trim() ?? "";
+  if (software.length > SOFTWARE_LIMIT) {
     return NextResponse.json(
-      { error: "Field too long", field: "device" },
+      { error: "Field too long", field: "software" },
       { status: 400 },
     );
   }
@@ -208,12 +208,12 @@ export async function POST(request: Request) {
     <p><strong>Overview:</strong></p>
     <p style="white-space:pre-wrap">${escapeHtml(fields.overview)}</p>
     ${
-      device
-        ? `<p><strong>Device and connectivity:</strong></p>
-    <p style="white-space:pre-wrap">${escapeHtml(device)}</p>`
+      software
+        ? `<p><strong>Revit version and software:</strong></p>
+    <p style="white-space:pre-wrap">${escapeHtml(software)}</p>`
         : ""
     }
-    ${spec ? `<p><strong>Spec sheet:</strong> attached (${escapeHtml(spec.name)})</p>` : ""}
+    ${spec ? `<p><strong>Attachment:</strong> attached (${escapeHtml(spec.name)})</p>` : ""}
   `;
 
   const text = [
@@ -223,8 +223,8 @@ export async function POST(request: Request) {
     `Project type: ${fields.projectType}`,
     "",
     fields.overview,
-    ...(device ? ["", "Device and connectivity:", device] : []),
-    ...(spec ? ["", `Spec sheet attached: ${spec.name}`] : []),
+    ...(software ? ["", "Revit version and software:", software] : []),
+    ...(spec ? ["", `File attached: ${spec.name}`] : []),
   ].join("\n");
 
   // Keep only safe characters in the attachment name the inbox will show.
@@ -233,7 +233,7 @@ export async function POST(request: Request) {
         {
           filename:
             spec.name.replace(/[^A-Za-z0-9._ ]/g, "_").slice(0, 120) ||
-            "spec-sheet",
+            "attachment",
           content: Buffer.from(await spec.arrayBuffer()),
           contentType: spec.type,
         },

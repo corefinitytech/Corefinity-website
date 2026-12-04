@@ -4,6 +4,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { faqs } from "./faqs";
+import { guides } from "./guides";
 import { organizationSchema } from "./schema";
 import { services } from "./services";
 import { address, legal, site } from "./site";
@@ -83,7 +84,7 @@ describe("answer engine FAQs", () => {
   it("follows the house copy rules", () => {
     const prose = all.flatMap((f) => [f.q, f.a]);
     expect(prose.filter((p) => /[–—]/.test(p))).toEqual([]);
-    expect(prose.filter((p) => /[A-Za-z]{2,}-[A-Za-z]{2,}/.test(p))).toEqual([]);
+    expect(prose.filter((p) => /[A-Za-z]{2,}-[A-Za-z]{2,}/.test(p.replace(/add-ins?/gi, "")))).toEqual([]);
   });
 });
 
@@ -117,9 +118,35 @@ describe("llms.txt", () => {
     expect(llms).toContain("not affiliated with corefinity.com");
   });
 
-  it("links every service page", () => {
-    for (const s of services) {
-      expect(llms).toContain(`https://corefinity.tech/services/${s.slug}`);
+  it("names every available service and links no removed pages", () => {
+    for (const s of services.filter((x) => x.status === "available")) {
+      expect(llms).toContain(s.navLabel);
     }
+    expect(llms).not.toContain("/services/");
+    expect(llms).not.toContain("/work");
+  });
+});
+
+describe("guides", () => {
+  it("has unique slugs and a description Google will not truncate", () => {
+    const slugs = guides.map((g) => g.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const g of guides) {
+      expect(g.description.length, g.slug).toBeGreaterThan(70);
+      expect(g.description.length, g.slug).toBeLessThanOrEqual(160);
+    }
+  });
+
+  it("follows the house copy rules", () => {
+    const text = guides.flatMap((g) => [
+      g.title,
+      g.description,
+      g.excerpt,
+      ...g.blocks.flatMap((b) => (b.type === "list" ? b.items : [b.text])),
+    ]);
+    expect(text.filter((t) => /[–—]/.test(t))).toEqual([]);
+    expect(
+      text.filter((t) => /[A-Za-z]{2,}-[A-Za-z]{2,}/.test(t.replace(/add-ins?/gi, ""))),
+    ).toEqual([]);
   });
 });

@@ -1,8 +1,8 @@
 /**
- * Pipeline: an L-shaped bench with four things on it, each on its own pad: a
- * sensor puck (vent slots, antenna stub, LED) at the front left, a phone in a
- * dock, a rack of four blades with handles at the back corner, and the largest,
- * a monitor showing a fleet of dots, at the front right. A rimmed channel bends
+ * Pipeline: an L-shaped bench with four things on it, each on its own pad: an
+ * AutoCAD plan (a drawing board) at the front left, a Revit model (a small
+ * building), a rack of four blades for the automation at the back corner, and
+ * the largest, a monitor showing the issued sheets, at the front right. A rimmed channel bends
  * round the inside of the L, and one capsule, the reading, rides in it with a
  * short trail of dots behind. The pointer's place across the bench sets how far
  * the capsule has travelled; the pad it is at rises and its object takes the
@@ -19,10 +19,10 @@ const {
 } = HL;
 
 const BL = 106, BW = 46, BT = 4, CH = 38, CE = 91, CW = 5.5;
-const PADS = [[4, 74, 30, 98], [4, 40, 30, 64], [4, 4, 30, 30], [56, 4, 104, 30]]; // device, phone, cloud, admin
+const PADS = [[4, 74, 30, 98], [4, 40, 30, 64], [4, 4, 30, 30], [56, 4, 104, 30]]; // plan, model, automation, sheets
 const STOP = [0, 34, 48, 90], REST = [3, 10, 5, 7], ORDER = [2, 1, 3, 0], TOP = [20, 39, 36, 42];
 const FALL = [1, 0.22, 0.06, 0], STAG = 45, HMAX = 18, HOME = 41, TRAIL = [7.5, 13, 18.5];
-const NAMES = ["device", "phone", "cloud", "admin"], DARK = [3, 8, 11], LAND = 8;
+const NAMES = ["plan", "model", "automation", "sheets"], DARK = [3, 8, 11], LAND = 8;
 
 /** An L with equal legs: corner at (a, a), legs out to b, c wide; convex corners rounded by r and the inside one by q. */
 const ell = (a, b, c, r, q) => fillet([[a, a], [b, a], [b, c], [c, c], [c, b], [a, b]], [r, r, r, q, r, r], 6);
@@ -33,23 +33,20 @@ const disc = (x, y, R) => circ(R, 28).map((q) => ({ u: q.u + x, v: q.v + y, nu: 
 /** What stands on pad i: solids back to front, then the lines ([class, path]) and dots ([x, y, z, r, class]) on its faces. */
 function parts(i, { col, box, band, pane, bars, shell, loops }) {
   if (i === 0) return {
-    // the sensor: a low round puck with a lid seam, three vent slots, an antenna stub at the back and an LED on its wall
-    solids: [col(disc(17, 86, 11), disc(17, 86, 9.4), 0, 9), col(disc(11, 80, 1.5), disc(11, 80, 0.8), 9, 20)],
-    lines: [["nf lo", band(disc(17, 86, 11), [6])], ["nf", bars([83.5, 86.5, 89.5].map((y) => [[15, y, 9], [22.5, y, 9]]))]],
-    dots: [[24.8, 93.8, 3, 1.4, "dot m"]],
+    // the AutoCAD plan: a thin drawing board with a plan on it in line, outer walls, a partition and a door gap
+    solids: [box(6, 76, 28, 96, 1.5, 0.6, 0, 3)],
+    lines: [["nf", bars([
+      [[9, 79, 3], [25, 79, 3]], [[25, 79, 3], [25, 93, 3]], [[25, 93, 3], [9, 93, 3]], [[9, 93, 3], [9, 79, 3]],
+      [[17, 79, 3], [17, 87, 3]], [[9, 86, 3], [14, 86, 3]],
+    ])]],
+    dots: [],
   };
-  if (i === 1) {
-    // the phone: a thin slab of 1:2 leaning back 15 degrees on a wire stand behind and a low toe in front, facing the channel;
-    // its screen is one crease inside the body, with a camera pill at the top and three cards stacked under it
-    const sn = Math.sin(rad(15)), cs = Math.cos(rad(15)), W = (a, v, t) => [20 - v * sn - t * cs, a, 1 + v * cs - t * sn];
-    const card = (a0, a1, v0, v1, r, t) => fillet([[a0, v0], [a1, v0], [a1, v1], [a0, v1]], [r, r, r, r]).map((q) => W(q[0], q[1], t));
-    return {
-      solids: [shell(card(43, 61, 0, 36, 3.2, 2).concat(card(43, 61, 0, 36, 3.2, 0)), card(44.5, 59.5, 1.5, 34.5, 2.2, 0)), box(20.6, 46, 23, 58, 1.2, 0.4, 0, 2.2)],
-      lines: [["nf", loops([card(46.5, 57.5, 21, 29.5, 1.6, 0), card(46.5, 57.5, 13.5, 19, 1.6, 0), card(46.5, 57.5, 6, 11.5, 1.6, 0)])],
-        ["nf", bars([[W(50.3, 32.2, 0), W(53.7, 32.2, 0)], [[8.5, 61.5, 0], [13.4, 61.5, 17]]])]],
-      dots: [],
-    };
-  }
+  if (i === 1) return {
+    // the Revit model: a small building, three floors, with the stair lines on its roof
+    solids: [box(8, 44, 26, 60, 1.2, 0.4, 0, 28)],
+    lines: [["nf lo", band(rrect(8, 44, 26, 60, 1.2), [9.5, 19])], ["nf", bars([[[11, 48, 28], [23, 48, 28]], [[11, 52, 28], [23, 52, 28]], [[11, 56, 28], [23, 56, 28]]])]],
+    dots: [],
+  };
   if (i === 2) return {
     // the cloud: a rack of four blades, each front with a handle and a light
     solids: [box(6, 6, 28, 28, 3, 1.2, 0, 36)],
@@ -191,7 +188,7 @@ function mount({ stage, svg, read }, value) {
 
 hairline({
   name: "pipeline",
-  means: "A reading leaves a device, passes a phone and the cloud, and lands on the admin panel's fleet view.",
+  means: "A task leaves an AutoCAD plan, becomes a Revit model, passes through the automation, and lands as a set of sheets.",
   rules: [1, 2, 4, 5, 8],
   range: [4, 10, 18],
   tour: [[88, 211], [143, 165], [200, 136], [302, 171], [88, 211], null],

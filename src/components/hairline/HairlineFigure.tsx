@@ -49,7 +49,7 @@ declare global {
 }
 
 /** Bump when any file in /public/hairline changes, so browsers refetch. */
-const VERSION = "5";
+const VERSION = "6";
 
 /**
  * The theme for the site's white sections: the brand's deep blue for the one highlight, and the

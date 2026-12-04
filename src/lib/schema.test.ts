@@ -12,7 +12,8 @@ import {
   serviceSchema,
   websiteSchema,
 } from "./schema";
-import { services, siteUrl } from "./site";
+import { services } from "./services";
+import { siteUrl } from "./site";
 
 describe("graph", () => {
   it("wraps nodes in a single context", () => {
@@ -43,12 +44,23 @@ describe("faqSchema", () => {
 });
 
 describe("serviceSchema", () => {
-  it("offers every service the site claims to provide", () => {
+  const available = services.filter((s) => s.status === "available");
+
+  it("offers every service that is available", () => {
     const offers = serviceSchema().hasOfferCatalog.itemListElement;
-    expect(offers).toHaveLength(services.length);
+    expect(offers).toHaveLength(available.length);
     expect(offers.map((o) => o.itemOffered.name)).toEqual(
-      services.map((s) => s.name),
+      available.map((s) => s.name),
     );
+  });
+
+  it("never offers work that is still in development", () => {
+    const names = serviceSchema().hasOfferCatalog.itemListElement.map(
+      (o) => o.itemOffered.name,
+    );
+    for (const s of services.filter((s) => s.status === "in development")) {
+      expect(names).not.toContain(s.name);
+    }
   });
 });
 

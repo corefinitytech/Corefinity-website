@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { ArrowRight, Envelope } from "../icons";
-import { closing } from "@/lib/devices";
+import { closing } from "@/lib/revit";
 import { site } from "@/lib/site";
 
 export default function ClosingCta() {

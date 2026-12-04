@@ -3,8 +3,7 @@ import Link from "next/link";
 import Brand from "./Brand";
 import ConsentReset from "./ConsentReset";
 import { SocialIcon } from "./SocialIcons";
-import { hasCaseStudies } from "@/lib/caseStudies";
-import { deviceServices } from "@/lib/devices";
+import { services } from "@/lib/services";
 import { address, site, socialLinks } from "@/lib/site";
 
 /**
@@ -14,11 +13,9 @@ import { address, site, socialLinks } from "@/lib/site";
  */
 const sections = [
   { label: "About us", href: "/about" },
-  { label: "All services", href: "/services" },
   { label: "How it works", href: "/#how-it-works" },
-  { label: "What we build", href: "/#what-we-build" },
-  ...(hasCaseStudies ? [{ label: "Case studies", href: "/case-studies" }] : []),
-  { label: "Blog", href: "/blog" },
+  { label: "What we automate", href: "/#what-we-automate" },
+  { label: "Guides", href: "/guides" },
   { label: "How to start", href: "/#start" },
   { label: "Questions", href: "/#faq" },
 ];
@@ -91,27 +88,14 @@ export default function Footer() {
 
             <div>
               <p className="text-[11px] uppercase tracking-[0.18em] text-ink/60">
-                Services
+                What we automate
               </p>
               <ul className="mt-4 grid gap-2.5">
-                {deviceServices.map((s) => (
-                  <li key={s.name}>
-                    <Link
-                      href={s.href}
-                      className="text-sm text-ink/60 transition hover:text-ink"
-                    >
-                      {s.name}
-                    </Link>
+                {services.map((s) => (
+                  <li key={s.slug}>
+                    <span className="text-sm text-ink/60">{s.navLabel}</span>
                   </li>
                 ))}
-                <li>
-                  <Link
-                    href="/services"
-                    className="text-sm text-ink/60 transition hover:text-ink"
-                  >
-                    Web and other work
-                  </Link>
-                </li>
               </ul>
             </div>
 

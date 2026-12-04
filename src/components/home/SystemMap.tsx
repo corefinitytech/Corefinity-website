@@ -1,6 +1,5 @@
 import Check from "../Check";
-import Fill from "../Fill";
-import { systemMap } from "@/lib/devices";
+import { systemMap } from "@/lib/revit";
 
 /**
  * One picture of everything we build. The device column is the client's, so
@@ -16,7 +15,7 @@ export default function SystemMap() {
           ( What we build )
         </p>
         <h2 className="mt-4 max-w-2xl text-[clamp(1.75rem,3.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em] text-ink">
-          From device to fleet,{" "}
+          From your task to finished output,{" "}
           <span className="bg-gradient-to-r from-deep to-sky bg-clip-text text-transparent">
             in one picture
           </span>
@@ -85,11 +84,6 @@ export default function SystemMap() {
                   {c.runsOn}
                 </span>
               </p>
-              {c.fill && (
-                <div className="mt-4">
-                  <Fill>{c.fill}</Fill>
-                </div>
-              )}
 
               {/* Connector to the next column, desktop only */}
               {i < systemMap.columns.length - 1 && (

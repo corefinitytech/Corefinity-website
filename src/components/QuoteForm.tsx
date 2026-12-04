@@ -10,13 +10,18 @@ import { trackEvent } from "@/lib/analytics";
 import { site } from "@/lib/site";
 
 const projectTypes = [
-  "Full connected product",
-  "Companion app",
-  "Device to cloud",
-  "Admin panel",
-  "Take over an existing app or backend",
-  "Web platform or dashboard",
-  "Other",
+  "Custom Revit add-in",
+  "Dynamo script or pyRevit tool",
+  "CAD to BIM conversion",
+  "Documentation automation",
+  "Model checking and data",
+  "Business process automation",
+  "Python or data automation",
+  "Excel and reporting automation",
+  "Systems integration",
+  "AI automation",
+  "Tender, MEP, HVAC or clash detection (in development)",
+  "Something else",
 ];
 
 /** Mirrors the API limit, so a big file fails here instead of mid upload. */
@@ -87,10 +92,9 @@ export default function QuoteForm() {
           <span className="mx-auto grid size-11 place-items-center rounded-full bg-accent text-white">
             <Check className="size-5" />
           </span>
-          <p className="mt-5 text-lg font-medium text-ink">Brief received.</p>
+          <p className="mt-5 text-lg font-medium text-ink">Message received.</p>
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink/60">
-            We will read your brief and come back with a fixed scope technical
-            roadmap within 48 hours.
+            We will read it and come back with a written scope.
           </p>
         </div>
       </div>
@@ -135,8 +139,8 @@ export default function QuoteForm() {
 
       <Select
         name="projectType"
-        label="Project Type"
-        placeholder="Select a project type"
+        label="What do you need?"
+        placeholder="Choose the closest match"
         options={projectTypes}
         required
         invalid={typeMissing}
@@ -160,38 +164,38 @@ export default function QuoteForm() {
 
       <div>
         <label className={labelClass} htmlFor="overview">
-          Project Overview
+          The task
         </label>
         <textarea
           id="overview"
           name="overview"
           rows={4}
           required
-          placeholder="What are you building, who is it for, and when do you need it live?"
+          placeholder="What does your team do by hand today, how often, and what should happen instead?"
           className={fieldClass + " resize-none"}
         />
         <p className="mt-2 text-[12px] leading-relaxed text-ink/60">
-          Picked &ldquo;Other&rdquo;? Describe it here. We scope budget together
-          once the requirements are clear.
+          Picked &ldquo;Something else&rdquo;? Describe it here. We agree the
+          scope together once the task is clear.
         </p>
       </div>
 
       <div>
-        <label className={labelClass} htmlFor="device">
-          Your device
+        <label className={labelClass} htmlFor="software">
+          Software and tools involved
         </label>
         <textarea
-          id="device"
-          name="device"
+          id="software"
+          name="software"
           rows={3}
-          placeholder="What does your device do and how does it connect? For example BLE to a phone, or LoRa to a gateway."
+          placeholder="For example Revit 2024, Excel, Python, a CRM, an API."
           className={fieldClass + " resize-none"}
         />
       </div>
 
       <div>
         <label className={labelClass} htmlFor="spec">
-          Spec sheet{" "}
+          Sample file{" "}
           <span className="normal-case tracking-normal text-ink/65">
             (optional)
           </span>
@@ -205,8 +209,9 @@ export default function QuoteForm() {
           className="block w-full text-[13px] text-ink/70 file:mr-3 file:rounded-full file:border-0 file:bg-mist file:px-4 file:py-2 file:text-[13px] file:font-medium file:text-ink hover:file:bg-black/[0.06]"
         />
         <p className="mt-2 text-[12px] leading-relaxed text-ink/60">
-          PDF, image or Word file, up to 4 MB. It goes to the engineer who reads
-          your brief, under NDA if you need one.
+          A PDF, image or Word file, up to 4 MB, such as a drawing or a screenshot
+          of the task. For DWG or RVT files, email us. We sign an NDA first if
+          you need one.
         </p>
         {specError && (
           <p role="alert" className="mt-2 text-[12px] text-coral">

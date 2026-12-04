@@ -6,7 +6,7 @@ import { legal, openGraphDefaults, site } from "@/lib/site";
 
 const title = "Terms of Service";
 const description =
-  "The terms that govern using the CoreFinity Tech website and engaging CoreFinity Tech for web, mobile, AI, automation and SEO work.";
+  "The terms that govern using the CoreFinity Tech website and engaging CoreFinity Tech for Revit automation and CAD to BIM work.";
 
 export const metadata: Metadata = {
   title,
@@ -44,25 +44,32 @@ const sections: LegalSection[] = [
     heading: "What we provide",
     body: (
       <>
-        <p>{legal.entity} provides software and digital services, including:</p>
+        <p>
+          {legal.entity} provides Revit automation and related software
+          services, including:
+        </p>
         <ul>
+          <li>Custom Revit add-ins written in C# on the Revit API.</li>
+          <li>Dynamo scripts and pyRevit tools.</li>
           <li>
-            Web development across frontend, backend and full stack, including
-            websites, web applications, dashboards and customer portals.
+            CAD to BIM work: 2D AutoCAD plans turned into Revit models, built
+            as drawn.
           </li>
-          <li>Mobile application development and the APIs behind it.</li>
           <li>
-            AI development, including chatbots, assistants, document processing
-            and language model integration.
+            Documentation automation: views, sheets, tags, dimensions,
+            schedules and PDF sets.
           </li>
-          <li>Python scripting, data pipelines and process automation.</li>
-          <li>Search engine optimisation and technical performance work.</li>
           <li>
-            Systems integration across payment gateways, CRMs, messaging
-            platforms, calendars and databases.
+            Model checking and data tools: QA rules, Excel and database links,
+            and reports.
           </li>
-          <li>UI and UX design, and cloud deployment and infrastructure.</li>
+          <li>Custom automation requests built around your workflow.</li>
         </ul>
+        <p>
+          Tender documentation, MEP and HVAC workflows and clash detection are
+          in development and are not part of what we provide until we say so in
+          writing.
+        </p>
         <p>
           What is included in your project is whatever the signed proposal says,
           and nothing is implied beyond it.
@@ -186,39 +193,24 @@ const sections: LegalSection[] = [
     ),
   },
   {
-    id: "ai-work",
-    heading: "AI and automation work",
+    id: "revit-work",
+    heading: "Revit and third party software",
     body: (
       <>
         <p>
-          Systems built on language models are probabilistic. They can produce
-          output that is wrong, incomplete or unsuitable, and no amount of
-          engineering removes that entirely. Where we build one for you, we will
-          be straight with you about the limits and design sensible guardrails,
-          but you remain responsible for how the system is used in your business
-          and for any human review you decide it needs.
+          Our tools run inside software we do not control. Autodesk sets the
+          terms, versions and programming interface of Revit, and changes them.
+          We build and test against the Revit versions agreed in your proposal.
+          A later version may need the tool to be updated, which we quote
+          separately unless your support period covers it.
         </p>
         <p>
-          Third party model providers set their own terms, pricing and
-          availability, and they change them. We cannot guarantee a provider
-          will keep a model running, keep its behaviour identical, or hold its
-          price. We will build so that swapping a provider is possible wherever
-          it is practical to do so.
+          You need your own licences for Revit and any other software the tool
+          works with. Models and drawings that a tool produces are working
+          material: your team remains responsible for checking them before they
+          are issued or relied on.
         </p>
       </>
-    ),
-  },
-  {
-    id: "seo-note",
-    heading: "A note on SEO work",
-    body: (
-      <p>
-        We do technical and structural SEO properly, and we will tell you
-        exactly what we changed and why. What we will not do is promise you a
-        position in search results. Nobody can control how a search engine ranks
-        a page, and anyone who guarantees a ranking is either guessing or
-        selling you something. We commit to the work, not to a number.
-      </p>
     ),
   },
   {

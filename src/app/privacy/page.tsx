@@ -27,9 +27,9 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          {legal.entity} is a software and digital services studio operating
-          from {legal.country}. We build websites, web applications, mobile
-          apps, AI assistants and automation for clients worldwide, and we run
+          {legal.entity} is a software company operating from {legal.country}.
+          We build Revit automation, including add-ins, Dynamo and pyRevit
+          tools and CAD to BIM conversion, for clients worldwide, and we run
           this website at {site.url}.
         </p>
         <p>
