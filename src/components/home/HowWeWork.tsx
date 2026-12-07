@@ -1,5 +1,5 @@
 import Check from "../Check";
-import { agreements } from "@/lib/revit";
+import { agreements } from "@/lib/home";
 
 /** The commercial terms, stated up front: engagement, ownership, handover. */
 export default function HowWeWork() {

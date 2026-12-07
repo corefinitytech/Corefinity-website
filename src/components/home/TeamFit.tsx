@@ -1,5 +1,5 @@
 import Check from "../Check";
-import { teamFit } from "@/lib/revit";
+import { teamFit } from "@/lib/home";
 
 /** Answers the design house reader directly. */
 export default function TeamFit() {

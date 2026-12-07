@@ -1,13 +1,14 @@
+import Link from "next/link";
+
 import Check from "../Check";
-import { systemMap } from "@/lib/revit";
+import { systemMap } from "@/lib/home";
 
 /**
- * One picture of everything we build. The device column is the client's, so
- * it is drawn dashed and pale (any column marked theirs); the columns we build sit under a
- * bracket under them carries the one line that sums up the offer.
+ * One picture of everything we build, one column per kind of work, with a
+ * bracket under them that carries the one line summing up the offer.
  */
 export default function SystemMap() {
-  const ours = systemMap.columns.filter((c) => !c.theirs).length;
+  const ours = systemMap.columns.length;
   return (
     <section id="what-we-build" className="px-4 pb-20 sm:px-6 sm:pb-24">
       <div className="mx-auto max-w-7xl">
@@ -15,9 +16,9 @@ export default function SystemMap() {
           ( What we build )
         </p>
         <h2 className="mt-4 max-w-2xl text-[clamp(1.75rem,3.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em] text-ink">
-          From your task to finished output,{" "}
+          {systemMap.heading.lead}{" "}
           <span className="bg-gradient-to-r from-deep to-sky bg-clip-text text-transparent">
-            in one picture
+            {systemMap.heading.accent}
           </span>
         </h2>
 
@@ -25,33 +26,29 @@ export default function SystemMap() {
           {systemMap.columns.map((c, i) => (
             <li
               key={c.name}
-              className={`relative flex flex-col rounded-[20px] p-6 ${
-                c.theirs
-                  ? "border border-dashed border-black/20 bg-white"
-                  : "bg-[linear-gradient(160deg,#061426_0%,#0f3a66_52%,#050b14_100%)] text-white"
-              }`}
+              className={`relative flex flex-col rounded-[20px] p-6 bg-[linear-gradient(160deg,#061426_0%,#0f3a66_52%,#050b14_100%)] text-white`}
             >
               <div className="flex items-center justify-between gap-3">
                 <span
-                  className={`text-[11px] font-medium tracking-[0.18em] ${c.theirs ? "text-ink/65" : "text-white/55"}`}
+                  className={`text-[11px] font-medium tracking-[0.18em] text-white/55`}
                 >
                   0{i + 1}
                 </span>
                 <span
-                  className={`rounded-full px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] ${
-                    c.theirs ? "bg-mist text-ink/65" : "bg-sky/20 text-sky"
-                  }`}
+                  className={`rounded-full px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] bg-sky/20 text-sky`}
                 >
-                  {c.theirs ? "Yours" : "We build"}
+                  We build
                 </span>
               </div>
               <h3
-                className={`mt-5 text-2xl font-medium tracking-[-0.02em] ${c.theirs ? "text-ink" : ""}`}
+                className={`mt-5 text-2xl font-medium tracking-[-0.02em] `}
               >
-                {c.name}
+                <Link href={c.href} className="hover:underline underline-offset-4">
+                  {c.name}
+                </Link>
               </h3>
               <p
-                className={`mt-1 text-[13px] ${c.theirs ? "text-ink/60" : "text-white/65"}`}
+                className={`mt-1 text-[13px] text-white/65`}
               >
                 {c.owner}
               </p>
@@ -60,14 +57,10 @@ export default function SystemMap() {
                 {c.items.map((item) => (
                   <li
                     key={item}
-                    className={`flex items-start gap-2 text-[13px] leading-snug ${c.theirs ? "text-ink/70" : "text-white/85"}`}
+                    className={`flex items-start gap-2 text-[13px] leading-snug text-white/85`}
                   >
                     <span
-                      className={`mt-px grid size-4 shrink-0 place-items-center rounded-full ${
-                        c.theirs
-                          ? "bg-black/[0.06] text-ink/55"
-                          : "bg-sky/25 text-sky"
-                      }`}
+                      className={`mt-px grid size-4 shrink-0 place-items-center rounded-full bg-sky/25 text-sky`}
                     >
                       <Check className="size-2.5" />
                     </span>
@@ -77,10 +70,10 @@ export default function SystemMap() {
               </ul>
 
               <p
-                className={`mt-auto pt-6 text-[11px] uppercase tracking-[0.14em] ${c.theirs ? "text-ink/65" : "text-white/60"}`}
+                className={`mt-auto pt-6 text-[11px] uppercase tracking-[0.14em] text-white/60`}
               >
                 Runs on{" "}
-                <span className={c.theirs ? "text-ink/75" : "text-white/85"}>
+                <span className="text-white/85">
                   {c.runsOn}
                 </span>
               </p>
@@ -108,11 +101,8 @@ export default function SystemMap() {
           ))}
         </ol>
 
-        {/* The bracket under our three columns */}
+        {/* The bracket under the columns */}
         <div className="mt-4 grid lg:grid-cols-4">
-          {ours < systemMap.columns.length && (
-            <div className="hidden lg:block" />
-          )}
           <div style={{ gridColumn: `span ${ours} / span ${ours}` }}>
             <div
               aria-hidden

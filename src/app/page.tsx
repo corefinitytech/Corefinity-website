@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
 
 import HeroDevices from "@/components/home/HeroDevices";
-import AutomationExperts from "@/components/home/AutomationExperts";
-import GuidesTeaser from "@/components/home/GuidesTeaser";
 import StackStrip from "@/components/home/StackStrip";
+import HomeServices from "@/components/home/HomeServices";
+import AutomationExperts from "@/components/home/AutomationExperts";
 import TheGap from "@/components/home/TheGap";
 import SystemMap from "@/components/home/SystemMap";
-import WhatSlowsYou from "@/components/home/WhatSlowsYou";
 import BuildSteps from "@/components/home/BuildSteps";
-import WhatWeAutomate from "@/components/home/WhatWeAutomate";
-import InDevelopment from "@/components/home/InDevelopment";
+import FuelSec from "@/components/home/FuelSec";
+import OtherWork from "@/components/home/OtherWork";
 import TeamFit from "@/components/home/TeamFit";
 import HowToStart from "@/components/home/HowToStart";
 import HowWeWork from "@/components/home/HowWeWork";
 import NotOnTheList from "@/components/home/NotOnTheList";
 import ClosingCta from "@/components/home/ClosingCta";
+import BlogTeaser from "@/components/BlogTeaser";
 import Faq from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
 import { faqSchema, graph, homePageSchema } from "@/lib/schema";
@@ -38,18 +38,18 @@ export default function Home() {
     <main id="main">
       <HeroDevices />
       <StackStrip />
+      <HomeServices />
       <AutomationExperts />
       <TheGap />
-      <WhatWeAutomate />
       <SystemMap />
-      <WhatSlowsYou />
       <BuildSteps />
-      <InDevelopment />
+      <FuelSec />
+      <OtherWork />
       <TeamFit />
       <HowToStart />
       <HowWeWork />
       <NotOnTheList />
-      <GuidesTeaser />
+      <BlogTeaser />
       <Faq />
       <ClosingCta />
       <JsonLd schema={graph(homePageSchema(), faqSchema())} />

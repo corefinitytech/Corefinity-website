@@ -11,8 +11,8 @@ export default function NotOnTheList() {
     >
       <div className="mx-auto grid max-w-7xl gap-8 border-y border-black/[0.07] py-8 lg:grid-cols-[1fr_minmax(0,26rem)] lg:items-center lg:gap-12">
         <p className="max-w-md text-sm leading-relaxed text-ink/65">
-          Our list is where we are strongest, not the edge of what we will
-          build. Most useful tools start as one awkward step in a project.
+          Our services are where we are strongest, not the edge of what we
+          will build. If it runs on a screen, a server or a device, ask us.
         </p>
 
         <Link
@@ -23,11 +23,11 @@ export default function NotOnTheList() {
             Custom requests
           </span>
           <span className="mt-3 text-lg font-medium leading-snug tracking-[-0.02em] text-ink">
-            We build around your workflow, not a fixed product.
+            We build around your business, not a fixed product.
           </span>
           <span className="mt-2 text-[13px] leading-relaxed text-ink/65">
-            Describe the task and we reply with a written scope, or tell you
-            plainly that it cannot be automated.
+            Describe what you need and we reply with a written scope, or tell
+            you plainly that we are not the right team.
           </span>
           <span className="mt-5 inline-flex items-center gap-2 text-[13px] font-medium text-ink">
             Contact us

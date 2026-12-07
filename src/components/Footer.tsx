@@ -13,9 +13,11 @@ import { address, site, socialLinks } from "@/lib/site";
  */
 const sections = [
   { label: "About us", href: "/about" },
-  { label: "How it works", href: "/#how-it-works" },
-  { label: "What we automate", href: "/#what-we-automate" },
+  { label: "All services", href: "/services" },
+  { label: "Case studies", href: "/case-studies" },
+  { label: "Blog", href: "/blog" },
   { label: "Guides", href: "/guides" },
+  { label: "How it works", href: "/#how-it-works" },
   { label: "How to start", href: "/#start" },
   { label: "Questions", href: "/#faq" },
 ];
@@ -88,12 +90,17 @@ export default function Footer() {
 
             <div>
               <p className="text-[11px] uppercase tracking-[0.18em] text-ink/60">
-                What we automate
+                Services
               </p>
               <ul className="mt-4 grid gap-2.5">
                 {services.map((s) => (
                   <li key={s.slug}>
-                    <span className="text-sm text-ink/60">{s.navLabel}</span>
+                    <Link
+                      href={`/services/${s.slug}`}
+                      className="text-sm text-ink/60 transition hover:text-ink"
+                    >
+                      {s.navLabel}
+                    </Link>
                   </li>
                 ))}
               </ul>

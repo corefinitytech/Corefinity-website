@@ -28,8 +28,8 @@ const sections: LegalSection[] = [
       <>
         <p>
           {legal.entity} is a software company operating from {legal.country}.
-          We build Revit automation, including add-ins, Dynamo and pyRevit
-          tools and CAD to BIM conversion, for clients worldwide, and we run
+          We build websites, mobile apps, backends, automation and software
+          for connected devices for clients worldwide, and we run
           this website at {site.url}.
         </p>
         <p>

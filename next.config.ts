@@ -40,8 +40,8 @@ const csp = [
   `img-src 'self' data: blob: ${gaCollect}`,
   "font-src 'self' data:",
   `connect-src 'self' ${gaCollect}`,
-  // The demo video is served from this site, so no frame or media host is
-  // needed beyond 'self' (default-src covers media-src).
+  // The FuelSec film plays from YouTube's privacy enhanced domain on click.
+  "frame-src https://www.youtube-nocookie.com",
   "form-action 'self'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
@@ -90,35 +90,17 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
-      {
-        // The site used to cover connected hardware. Those pages are gone, so
-        // their addresses point at the nearest page about what we do now.
-        source: "/case-studies/:path*",
-        destination: "/",
-        permanent: true,
-      },
-      {
-        // Services are not listed on separate pages. Each request is answered
-        // personally, so these addresses go to the contact page.
-        source: "/services/:path*",
-        destination: "/contact",
-        permanent: true,
-      },
-      {
-        source: "/services",
-        destination: "/",
-        permanent: true,
-      },
-      {
-        source: "/work",
-        destination: "/",
-        permanent: true,
-      },
-      {
-        source: "/blog/:path*",
-        destination: "/",
-        permanent: true,
-      },
+      // Service pages from earlier versions of the site, moved to the page
+      // that now covers the same work.
+      { source: "/services/ai-development", destination: "/services/automation", permanent: true },
+      { source: "/services/python-automation", destination: "/services/automation", permanent: true },
+      { source: "/services/systems-integration", destination: "/services/backend-api-development", permanent: true },
+      { source: "/services/cloud-deployment", destination: "/services/backend-api-development", permanent: true },
+      { source: "/services/seo", destination: "/services/web-development", permanent: true },
+      { source: "/services/ui-ux-design", destination: "/services/web-development", permanent: true },
+      { source: "/services/revit-automation", destination: "/services/automation", permanent: true },
+      { source: "/services/:slug(revit-addins|dynamo-pyrevit|cad-to-bim|documentation-automation|model-checking|tender-mep-clash-detection|custom-requests|process-automation|excel-reporting-automation|ai-automation|custom-automation)", destination: "/services/automation", permanent: true },
+      { source: "/work", destination: "/case-studies", permanent: true },
     ];
   },
 

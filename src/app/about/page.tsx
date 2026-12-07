@@ -20,7 +20,7 @@ import {
 
 const title = "About Us: Who We Are and How We Work";
 const description =
-  "CoreFinity Tech is a team of automation experts in Islamabad. It builds Revit and BIM automation, plus workflow, Python, Excel, AI and integration automation, for teams worldwide.";
+  "CoreFinity Tech is a software development company in Islamabad. Its engineers build websites, apps, backends, automation and IoT software for clients worldwide.";
 
 export const metadata: Metadata = {
   title,
@@ -28,8 +28,8 @@ export const metadata: Metadata = {
   keywords: [
     "about CoreFinity Tech",
     "CoreFinity Tech",
-    "automation experts",
-    "BIM software developers Islamabad",
+    "software development company Islamabad",
+    "software engineers Pakistan",
   ],
   alternates: { canonical: "/about" },
   openGraph: {
@@ -56,20 +56,20 @@ const facts: [string, string][] = [
 
 const steps: [string, string][] = [
   [
-    "You describe the task",
-    "A few paragraphs, or a screen recording of you doing it by hand. Tell us the Revit version your team uses.",
+    "You describe the project",
+    "A few paragraphs, a brief or a short call. Tell us who will use it and what it must work with.",
   ],
   [
     "We come back with a scope",
-    "In writing: what we would build, what it would not do, and whether it suits a fixed scope project or a retainer.",
+    "In writing: what we would build, what it would not do, the timeline and a fixed price.",
   ],
   [
     "We build and test",
-    "We build in stages you can see and test on your own project files.",
+    "We design first, then build in stages you can see on a live staging link.",
   ],
   [
     "You get the keys",
-    "Source code, installer and user guide, owned by you, with support after delivery.",
+    "The code, accounts and documentation, owned by you, with support after launch.",
   ],
 ];
 
@@ -112,18 +112,18 @@ export default function AboutPage() {
 
           <div className="mt-8 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
             <h1 className="max-w-3xl text-[clamp(2.25rem,5.6vw,4.25rem)] font-medium leading-[1.02] tracking-[-0.035em] text-ink">
-              <H1Eyebrow>About CoreFinity Tech</H1Eyebrow>A small team of automation{" "}
+              <H1Eyebrow>About CoreFinity Tech</H1Eyebrow>A small team of software{" "}
               <span className="bg-gradient-to-r from-deep via-accent to-sky bg-clip-text text-transparent">
-                experts.
+                engineers.
               </span>
             </h1>
 
             <div className="w-full max-w-sm shrink-0 lg:pb-3">
               <p className="text-sm leading-relaxed text-ink/65">
-                CoreFinity Tech builds automation: Revit and BIM tools as our
-                flagship, and workflow, Python, Excel, AI and integration
-                automation for any team. We are based in Islamabad and work
-                remotely with clients across the world.
+                CoreFinity Tech is a software development company. We build
+                websites, web and mobile apps, backends and APIs, automation
+                and software for connected devices. We are based in Islamabad
+                and work remotely with clients across the world.
               </p>
               <Link
                 href="/contact"
@@ -166,24 +166,25 @@ export default function AboutPage() {
               ( Why we exist )
             </p>
             <h2 className="mt-4 max-w-md text-[clamp(1.75rem,3.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em] text-ink">
-              Repetitive work is{" "}
+              Software that fits{" "}
               <span className="bg-gradient-to-r from-deep to-sky bg-clip-text text-transparent">
-                work for software.
+                how you work.
               </span>
             </h2>
           </div>
 
           <div className="grid gap-5">
             <p className="text-[15px] leading-relaxed text-ink/70">
-              Most teams have a handful of tasks that eat time every week and
-              that nobody enjoys: setting up sheets, retyping data between
-              systems, building reports, turning old CAD into a model.
+              Most businesses reach a point where off the shelf tools stop
+              fitting: the website cannot do what customers need, data is
+              retyped between systems, and the device on the bench has no app
+              or cloud behind it.
             </p>
             <p className="text-[15px] leading-relaxed text-ink/70">
-              Those tasks are repetitive in the way software is good at. We
-              write that software, in C# on the Revit API, in Dynamo and
-              pyRevit, in Python and through APIs, so your team spends its
-              hours on the work that needs people.
+              We build the software that closes those gaps: websites and web
+              apps in Next.js, mobile apps in React Native and Flutter,
+              backends in Node.js and Python, automation, and firmware and
+              apps for connected devices.
             </p>
             <p className="text-[15px] leading-relaxed text-ink/70">
               We are a small company and we say so. We keep the scope tight,
@@ -377,9 +378,13 @@ export default function AboutPage() {
               <ul className="mt-6 grid gap-2 sm:grid-cols-2">
                 {services.map((s) => (
                   <li key={s.slug}>
-                    <span className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-[13px]">
+                    <Link
+                      href={`/services/${s.slug}`}
+                      className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-[13px] transition hover:border-white/30"
+                    >
                       {s.navLabel}
-                    </span>
+                      <ArrowRight className="ml-auto size-3.5 shrink-0 text-white/50 transition-transform duration-300 group-hover:translate-x-1" />
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -394,9 +399,9 @@ export default function AboutPage() {
           <div className="grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
             <div>
               <h2 className="max-w-xl text-[clamp(1.9rem,4.4vw,3rem)] font-medium leading-[1.05] tracking-[-0.03em] text-ink">
-                Tell us the task your team{" "}
+                Tell us what you{" "}
                 <span className="bg-gradient-to-r from-deep to-sky bg-clip-text text-transparent">
-                  repeats most.
+                  want to build.
                 </span>
               </h2>
               <p className="mt-5 max-w-md text-sm leading-relaxed text-ink/65">

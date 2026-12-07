@@ -10,17 +10,13 @@ import { trackEvent } from "@/lib/analytics";
 import { site } from "@/lib/site";
 
 const projectTypes = [
-  "Custom Revit add-in",
-  "Dynamo script or pyRevit tool",
-  "CAD to BIM conversion",
-  "Documentation automation",
-  "Model checking and data",
-  "Business process automation",
-  "Python or data automation",
-  "Excel and reporting automation",
-  "Systems integration",
-  "AI automation",
-  "Tender, MEP, HVAC or clash detection (in development)",
+  "Website",
+  "Web app or portal",
+  "Mobile app",
+  "Backend or API",
+  "Automation",
+  "Revit automation",
+  "IoT or hardware software",
   "Something else",
 ];
 
@@ -164,19 +160,19 @@ export default function QuoteForm() {
 
       <div>
         <label className={labelClass} htmlFor="overview">
-          The task
+          The project
         </label>
         <textarea
           id="overview"
           name="overview"
           rows={4}
           required
-          placeholder="What does your team do by hand today, how often, and what should happen instead?"
+          placeholder="What do you want to build, who will use it, and what should it work with?"
           className={fieldClass + " resize-none"}
         />
         <p className="mt-2 text-[12px] leading-relaxed text-ink/60">
           Picked &ldquo;Something else&rdquo;? Describe it here. We agree the
-          scope together once the task is clear.
+          scope together once the project is clear.
         </p>
       </div>
 
@@ -188,7 +184,7 @@ export default function QuoteForm() {
           id="software"
           name="software"
           rows={3}
-          placeholder="For example Revit 2024, Excel, Python, a CRM, an API."
+          placeholder="For example Shopify, a CRM, Excel, Revit, an ESP32 board."
           className={fieldClass + " resize-none"}
         />
       </div>
@@ -209,8 +205,8 @@ export default function QuoteForm() {
           className="block w-full text-[13px] text-ink/70 file:mr-3 file:rounded-full file:border-0 file:bg-mist file:px-4 file:py-2 file:text-[13px] file:font-medium file:text-ink hover:file:bg-black/[0.06]"
         />
         <p className="mt-2 text-[12px] leading-relaxed text-ink/60">
-          A PDF, image or Word file, up to 4 MB, such as a drawing or a screenshot
-          of the task. For DWG or RVT files, email us. We sign an NDA first if
+          A PDF, image or Word file, up to 4 MB, such as a brief, a sketch or a
+          screenshot. For larger files, email us. We sign an NDA first if
           you need one.
         </p>
         {specError && (

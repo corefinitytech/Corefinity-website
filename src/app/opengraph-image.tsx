@@ -59,7 +59,7 @@ export default function OpengraphImage() {
             display: "flex",
           }}
         >
-          Automation experts.
+          Software engineers.
         </div>
         <div
           style={{
@@ -70,7 +70,7 @@ export default function OpengraphImage() {
             display: "flex",
           }}
         >
-          Revit and BIM, Python, workflow, AI and integration automation.
+          Websites, apps, backends, automation and IoT software.
         </div>
       </div>
 

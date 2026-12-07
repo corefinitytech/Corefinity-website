@@ -13,9 +13,11 @@ export function GET() {
   const L: string[] = [];
   L.push(`# ${site.name}: full text`, "", `> ${site.description}`, "", `Website: ${siteUrl}`, "");
 
-  L.push("## What CoreFinity Tech automates", "");
-  for (const s of services.filter((x) => x.status === "available")) {
-    L.push(`### ${s.name}`, "", s.summary, "");
+  L.push("## Services", "");
+  for (const s of services) {
+    L.push(`### ${s.name}`, "", `Source: ${siteUrl}/services/${s.slug}`, "", s.summary, "", ...s.intro.flatMap((p) => [p, ""]));
+    for (const c of s.covers) L.push(`* ${c.title}: ${c.body}`);
+    L.push("");
     for (const f of s.faqs) L.push(`**${f.q}** ${f.a}`, "");
   }
 

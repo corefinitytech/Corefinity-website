@@ -18,23 +18,23 @@ export const site = {
   email: "hello@corefinity.tech",
   founded: "2024",
   /** Used as the default <title> and in structured data. */
-  title: "CoreFinity Tech | Automation Experts for Any Software",
+  title: "CoreFinity Tech | Software and Automation Experts, Islamabad",
   /**
    * Other spellings people search for. The brand is "CoreFinity Tech" (as on
    * the Google Business Profile and social profiles); these variants let
    * search engines connect lower case and short forms to the same entity.
    */
   alternateNames: ["Corefinity Tech", "CoreFinity", "Corefinity"],
-  tagline: "Automation experts for software, workflows and data",
+  tagline: "Software development and automation experts in Islamabad",
   description:
-    "CoreFinity Tech is a team of automation experts. We automate business processes, Python, Excel, AI, integrations and Revit. You own the code.",
+    "CoreFinity Tech is a software development company and team of automation experts in Islamabad: websites, apps, backends, Revit and BIM automation, and IoT.",
   /** Short form for cards and structured data where long copy gets clipped. */
   shortDescription:
-    "CoreFinity Tech builds automation: Revit add-ins, Dynamo and pyRevit tools, CAD to BIM, and Python, workflow, AI and integration automation. You own everything we write.",
+    "CoreFinity Tech builds websites, web apps, mobile apps, backends and APIs, automation and software for connected devices. You own everything we write.",
   locale: "en_US",
   twitter: "@corefinity",
   /** Bump when page content changes; feeds sitemap lastModified. */
-  contentUpdated: "2026-12-04",
+  contentUpdated: "2026-12-07",
 } as const;
 
 /**

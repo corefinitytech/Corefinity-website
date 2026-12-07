@@ -77,7 +77,8 @@ describe("copy rules", () => {
     s.title,
     s.description,
     s.summary,
-    s.headline,
+    s.headline.lead,
+    s.headline.accent,
     ...s.intro,
     ...s.covers.flatMap((c) => [c.title, c.body]),
     ...s.suitedTo,
@@ -93,35 +94,14 @@ describe("copy rules", () => {
 
   it("contains no hyphenated compounds", () => {
     // Stack entries are excluded: CI/CD tool names are not prose.
-    // "add-in" is the product's own name in Revit, so it is allowed.
-    const offenders = prose.filter((p) =>
-      /[A-Za-z]{2,}-[A-Za-z]{2,}/.test(p.replace(/add-ins?/gi, "")),
-    );
+    const offenders = prose.filter((p) => /[A-Za-z]{2,}-[A-Za-z]{2,}/.test(p.replace(/add-ins?/gi, "")));
     expect(offenders).toEqual([]);
-  });
-});
-
-describe("honest status", () => {
-  const inDevelopment = services.filter((s) => s.status === "in development");
-
-  it("marks tender, MEP and clash detection as in development", () => {
-    expect(inDevelopment.map((s) => s.slug)).toContain(
-      "tender-mep-clash-detection",
-    );
-  });
-
-  it("never calls in development work available", () => {
-    for (const s of inDevelopment) {
-      const text = [s.description, s.summary, ...s.intro].join(" ");
-      expect(text.toLowerCase()).toContain("development");
-      expect(text.toLowerCase()).not.toMatch(/is available|now available/);
-    }
   });
 });
 
 describe("getService", () => {
   it("finds a service by slug", () => {
-    expect(getService("cad-to-bim")?.name).toBe("CAD to BIM Conversion");
+    expect(getService("web-development")?.name).toBe("Web Development");
   });
 
   it("returns undefined for an unknown slug, so the page can 404", () => {

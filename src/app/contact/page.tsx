@@ -15,9 +15,9 @@ import {
   MapPin,
 } from "@/components/icons";
 
-const title = "Talk to an Automation Expert";
+const title = "Talk to a Software Engineer";
 const description =
-  "Describe the task your team repeats, in Revit or anywhere else, and CoreFinity Tech replies with a written scope.";
+  "Describe the website, app, backend, automation or device software you need, and CoreFinity Tech replies with a written scope and a fixed price.";
 
 export const metadata: Metadata = {
   title,
@@ -37,7 +37,7 @@ const steps = [
   {
     icon: FileLines,
     title: "Submit your brief",
-    detail: "Describe the task, or send the drawings you need modelled.",
+    detail: "Describe what you want to build, or attach a brief.",
     surface: "bg-mist",
     light: true,
   },
@@ -78,13 +78,13 @@ export default function ContactPage() {
               <H1Eyebrow>Talk to an engineer</H1Eyebrow>
               Show us{" "}
               <span className="bg-gradient-to-r from-deep via-accent to-sky bg-clip-text text-transparent">
-                your workflow.
+                your project.
               </span>
             </h1>
 
             <p className="max-w-sm shrink-0 text-sm leading-relaxed text-ink/60 lg:pb-3">
-              Every message is read by an engineer who builds the tools, not by a
-              sales desk. You get a straight answer on whether it can be automated.
+              Every message is read by an engineer who builds the software, not by a
+              sales desk. You get a straight answer on whether we are the right team.
             </p>
           </div>
         </div>

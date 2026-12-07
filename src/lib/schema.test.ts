@@ -44,23 +44,14 @@ describe("faqSchema", () => {
 });
 
 describe("serviceSchema", () => {
-  const available = services.filter((s) => s.status === "available");
+  const available = services;
 
-  it("offers every service that is available", () => {
+  it("offers every service", () => {
     const offers = serviceSchema().hasOfferCatalog.itemListElement;
     expect(offers).toHaveLength(available.length);
     expect(offers.map((o) => o.itemOffered.name)).toEqual(
       available.map((s) => s.name),
     );
-  });
-
-  it("never offers work that is still in development", () => {
-    const names = serviceSchema().hasOfferCatalog.itemListElement.map(
-      (o) => o.itemOffered.name,
-    );
-    for (const s of services.filter((s) => s.status === "in development")) {
-      expect(names).not.toContain(s.name);
-    }
   });
 });
 
