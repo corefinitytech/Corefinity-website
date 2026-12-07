@@ -23,9 +23,10 @@ type NavLink = { label: string; id: string; href?: string };
 const links: NavLink[] = [
   // Two home page sections first, as the redesign brief orders them, then the
   // two links with pages of their own. The ids drive the scroll-spy pill.
+  { label: "Services", id: "services", href: "/services" },
   { label: "How it works", id: "how-it-works", href: "/#how-it-works" },
-  { label: "What we automate", id: "what-we-automate", href: "/#what-we-automate" },
-  { label: "Guides", id: "guides", href: "/guides" },
+  { label: "Case studies", id: "case-studies", href: "/case-studies" },
+  { label: "Blog", id: "blog", href: "/blog" },
   { label: "About", id: "about", href: "/about" },
 ];
 

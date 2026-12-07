@@ -1,11 +1,11 @@
 import PipelineFigure from "../hairline/PipelineFigure";
 import { H1Eyebrow } from "../PageHeading";
 import { ArrowRight } from "../icons";
-import { hero } from "@/lib/revit";
+import { hero } from "@/lib/home";
 
 /**
- * The hero visual: the Hairline figure of a task travelling from your drawings
- * and data, through your software and our automation, to finished output, with the
+ * The hero visual: the Hairline figure of a project travelling from an idea,
+ * through design and build, to launch, with the
  * four stops listed under it. The figure is drawn in the browser, so the list
  * is what search engines and screen readers get, and it doubles as the
  * figure's caption.
@@ -20,7 +20,7 @@ function FlowLine() {
     <div className="mx-auto w-full md:max-w-2xl lg:max-w-none min-[1400px]:-mr-12 min-[1400px]:w-[calc(100%+3rem)]">
       <PipelineFigure className="-mb-[8%] -mt-[10%] lg:-mt-[18%]" />
       <ol
-        aria-label="How a task travels: your drawings and data, your software, our automation, finished output"
+        aria-label="How a project travels: your idea, design, build, launch"
         className="relative flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-[11px] text-ink/55"
       >
         {hero.flow.map((stop, i) => (

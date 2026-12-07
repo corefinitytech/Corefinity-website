@@ -72,20 +72,25 @@ export function organizationSchema() {
       },
     ],
     knowsAbout: [
+      "Software development",
+      "Web development",
+      "Next.js",
+      "React",
+      "Mobile app development",
+      "React Native",
+      "Flutter",
+      "Backend development",
+      "API development",
+      "PostgreSQL",
+      "Cloud deployment",
       "Automation",
-      "Revit automation",
-      "Revit API",
-      "Revit add-in development",
-      "Dynamo",
-      "pyRevit",
-      "CAD to BIM conversion",
-      "BIM model checking",
       "Business process automation",
       "Python automation",
-      "Excel and reporting automation",
-      "Systems integration",
-      "AI automation",
-      "C#",
+      "Revit automation",
+      "Internet of Things",
+      "Firmware development",
+      "Bluetooth Low Energy",
+      "MQTT",
     ],
   };
 }
@@ -106,7 +111,7 @@ export function websiteSchema() {
 }
 
 /** Only what can be ordered today. In development work is not an offer. */
-export const offered = services.filter((s) => s.status === "available");
+export const offered = services;
 
 export function serviceSchema() {
   return {
@@ -120,17 +125,23 @@ export function serviceSchema() {
     address: postalAddress(),
     provider: { "@id": organizationId },
     // Stated as worldwide because delivery is remote, which is true.
-    areaServed: { "@type": "Place", name: "Worldwide" },
+    areaServed: [
+      { "@type": "City", name: "Islamabad" },
+      { "@type": "City", name: "Rawalpindi" },
+      { "@type": "Country", name: "Pakistan" },
+      { "@type": "Place", name: "Worldwide" },
+    ],
     serviceType: offered.map((s) => s.name),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Automation services",
+      name: "Software development services",
       itemListElement: offered.map((s) => ({
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
           name: s.name,
           description: s.summary,
+          url: `${siteUrl}/services/${s.slug}`,
         },
       })),
     },

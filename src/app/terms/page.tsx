@@ -6,7 +6,7 @@ import { legal, openGraphDefaults, site } from "@/lib/site";
 
 const title = "Terms of Service";
 const description =
-  "The terms that govern using the CoreFinity Tech website and engaging CoreFinity Tech for Revit automation and CAD to BIM work.";
+  "The terms that govern using the CoreFinity Tech website and engaging CoreFinity Tech for software development, automation and IoT work.";
 
 export const metadata: Metadata = {
   title,
@@ -45,25 +45,20 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          {legal.entity} provides Revit automation and related software
-          services, including:
+          {legal.entity} provides software development services, including:
         </p>
         <ul>
-          <li>Custom Revit add-ins written in C# on the Revit API.</li>
-          <li>Dynamo scripts and pyRevit tools.</li>
+          <li>Websites, web applications, portals and admin dashboards.</li>
+          <li>Mobile apps for iOS and Android.</li>
+          <li>Backends, APIs, databases and cloud deployment.</li>
           <li>
-            CAD to BIM work: 2D AutoCAD plans turned into Revit models, built
-            as drawn.
+            Automation: business process, Python, Excel, integration and AI
+            assisted automation, and Revit add-ins, Dynamo and pyRevit tools.
           </li>
           <li>
-            Documentation automation: views, sheets, tags, dimensions,
-            schedules and PDF sets.
+            Software for connected devices: companion apps, device to cloud
+            pipelines, admin panels and firmware.
           </li>
-          <li>
-            Model checking and data tools: QA rules, Excel and database links,
-            and reports.
-          </li>
-          <li>Custom automation requests built around your workflow.</li>
         </ul>
         <p>
           Tender documentation, MEP and HVAC workflows and clash detection are
@@ -194,21 +189,22 @@ const sections: LegalSection[] = [
   },
   {
     id: "revit-work",
-    heading: "Revit and third party software",
+    heading: "Third party software and hardware",
     body: (
       <>
         <p>
-          Our tools run inside software we do not control. Autodesk sets the
-          terms, versions and programming interface of Revit, and changes them.
-          We build and test against the Revit versions agreed in your proposal.
-          A later version may need the tool to be updated, which we quote
+          Our software often runs on platforms we do not control, such as app
+          stores, cloud providers, third party APIs, device hardware and
+          programs like Revit. Their owners set the terms and versions and
+          change them. We build and test against the versions agreed in your
+          proposal, and later changes may need updates, which we quote
           separately unless your support period covers it.
         </p>
         <p>
-          You need your own licences for Revit and any other software the tool
-          works with. Models and drawings that a tool produces are working
-          material: your team remains responsible for checking them before they
-          are issued or relied on.
+          You need your own licences and accounts for the third party software
+          and services your product uses. Output that an automation produces
+          is working material: your team remains responsible for checking it
+          before it is issued or relied on.
         </p>
       </>
     ),

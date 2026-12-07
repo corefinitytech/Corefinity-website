@@ -1,5 +1,5 @@
 import Check from "../Check";
-import { howToStart } from "@/lib/revit";
+import { howToStart } from "@/lib/home";
 
 /** A low risk first step, replacing the old website pricing blocks. */
 export default function HowToStart() {

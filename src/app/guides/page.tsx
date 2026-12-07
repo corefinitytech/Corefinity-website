@@ -10,7 +10,7 @@ import { openGraphDefaults, site, siteUrl } from "@/lib/site";
 
 const title = "Automation Guides for Revit and Business Workflows";
 const description =
-  "Plain guides from CoreFinity Tech on Revit automation, Dynamo, pyRevit, CAD to BIM, and choosing an automation expert. No jargon, no filler.";
+  "Plain guides from CoreFinity Tech on automation: business processes, Python, Excel, AI, integrations and Revit, and how to choose an automation expert.";
 
 export const metadata: Metadata = {
   title,

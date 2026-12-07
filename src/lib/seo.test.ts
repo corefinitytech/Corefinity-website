@@ -1,10 +1,11 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
 import { faqs } from "./faqs";
+import { buildLlmsTxt } from "./llms";
 import { guides } from "./guides";
+import { posts } from "./blog";
+import { caseStudies } from "./caseStudies";
 import { organizationSchema } from "./schema";
 import { services } from "./services";
 import { address, legal, site } from "./site";
@@ -100,10 +101,7 @@ describe("legal dates", () => {
 });
 
 describe("llms.txt", () => {
-  const llms = readFileSync(
-    path.join(process.cwd(), "public", "llms.txt"),
-    "utf8",
-  );
+  const llms = buildLlmsTxt();
 
   it("carries every homepage FAQ word for word", () => {
     // Assistants that read llms.txt should get the same answer as the page.
@@ -118,12 +116,16 @@ describe("llms.txt", () => {
     expect(llms).toContain("not affiliated with corefinity.com");
   });
 
-  it("names every available service and links no removed pages", () => {
-    for (const s of services.filter((x) => x.status === "available")) {
-      expect(llms).toContain(s.navLabel);
+  it("links every service page, case study and blog post", () => {
+    for (const s of services) {
+      expect(llms).toContain(`https://corefinity.tech/services/${s.slug}`);
     }
-    expect(llms).not.toContain("/services/");
-    expect(llms).not.toContain("/work");
+    for (const c of caseStudies) {
+      expect(llms).toContain(`https://corefinity.tech/case-studies/${c.slug}`);
+    }
+    for (const p of posts) {
+      expect(llms).toContain(`https://corefinity.tech/blog/${p.slug}`);
+    }
   });
 });
 

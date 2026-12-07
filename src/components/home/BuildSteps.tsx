@@ -5,7 +5,7 @@ import Link from "next/link";
 
 import Check from "../Check";
 import { ArrowRight } from "../icons";
-import { buildSteps, type BuildStep } from "@/lib/revit";
+import { buildSteps, type BuildStep } from "@/lib/home";
 
 /**
  * Small, clearly labelled examples of what each step hands over. They are
@@ -36,14 +36,14 @@ function SampleFrame({
 
 function TaskSample() {
   const rows: [string, string][] = [
-    ["Task", "Number every door that has an empty Mark"],
-    ["Runs on", "The active model, every level"],
-    ["Input", "A prefix, chosen in a dialog"],
-    ["Output", "A log of every element it changed"],
-    ["Must not", "Overwrite a Mark that is already filled in"],
+    ["Product", "A booking portal for a clinic"],
+    ["Users", "Patients, staff and one admin"],
+    ["Works with", "Stripe and the clinic calendar"],
+    ["Platforms", "Web, then iOS and Android"],
+    ["Must not", "Store card details on our servers"],
   ];
   return (
-    <SampleFrame label="Task description">
+    <SampleFrame label="Project summary">
       <table className="w-full text-[12px]">
         <tbody>
           {rows.map(([k, v]) => (
@@ -63,15 +63,15 @@ function TaskSample() {
 
 function QuerySample() {
   const queries: [string, string, string][] = [
-    ["Q1", "Plan and section show different door widths", "Open"],
-    ["Q2", "Level 2 slab edge is not dimensioned", "Answered"],
-    ["Q3", "Grid C is missing on the east elevation", "Answered"],
+    ["In", "Online booking with deposits", "Agreed"],
+    ["In", "Staff dashboard and reports", "Agreed"],
+    ["Out", "Video consultations, for a later phase", "Open"],
   ];
   return (
-    <SampleFrame label="Query list · CAD to BIM">
+    <SampleFrame label="Written scope">
       <ul className="grid gap-2">
         {queries.map(([id, text, state]) => (
-          <li key={id} className="flex items-start gap-3 text-[12px]">
+          <li key={text} className="flex items-start gap-3 text-[12px]">
             <span className="font-mono text-accent-ink">{id}</span>
             <span className="flex-1 text-ink/75">{text}</span>
             <span
@@ -90,12 +90,12 @@ function QuerySample() {
 
 function CheckSample() {
   const rules: [string, string, string][] = [
-    ["Mark is not empty", "Doors", "Fails"],
-    ["Fire rating is filled in", "Walls", "Passes"],
-    ["Name follows the standard", "Views", "Fails"],
+    ["Automated tests pass", "API", "Passes"],
+    ["Pages load fast on mobile", "Web", "Passes"],
+    ["Store review notes resolved", "App", "Fails"],
   ];
   return (
-    <SampleFrame label="Model check · Report">
+    <SampleFrame label="Release checklist">
       <ul className="grid gap-1.5">
         {rules.map(([rule, cat, result]) => (
           <li

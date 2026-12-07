@@ -1722,6 +1722,66 @@ export function LatencyPercentilesDiagram() {
   );
 }
 
+/** The same task done by hand, then by a tool with a person reviewing. */
+export function AutomationBeforeAfterDiagram() {
+  return (
+    <Frame
+      title="Before automation a person copies data between systems by hand at every step; after automation a script moves the data and a person only reviews the result"
+      viewBox="0 0 980 330"
+    >
+      <text x={10} y={36} fontSize={14} fontWeight={500} fill={INK}>
+        Before: a person is the connection
+      </text>
+      <Node x={10} y={56} label="Email or file" sub="arrives" />
+      <Arrow from={158} to={206} y={88} tone="strain" />
+      <Node x={206} y={56} label="Person" sub="copies the data" tone="strain" />
+      <Arrow from={354} to={402} y={88} tone="strain" />
+      <Node x={402} y={56} label="Spreadsheet" sub="retyped" />
+      <Arrow from={550} to={598} y={88} tone="strain" />
+      <Node x={598} y={56} label="Person" sub="builds the report" tone="strain" />
+      <Arrow from={746} to={794} y={88} tone="strain" />
+      <Node x={794} y={56} w={176} label="Report" sub="days later" />
+
+      <text x={10} y={206} fontSize={14} fontWeight={500} fill={INK}>
+        After: the software does the steps
+      </text>
+      <Node x={10} y={226} label="Email or file" sub="arrives" />
+      <Arrow from={158} to={206} y={258} />
+      <Node x={206} y={226} label="Automation" sub="reads and checks" tone="accent" />
+      <Arrow from={354} to={402} y={258} />
+      <Node x={402} y={226} label="Your systems" sub="updated" tone="accent" />
+      <Arrow from={550} to={598} y={258} />
+      <Node x={598} y={226} label="Person" sub="reviews exceptions" tone="dark" />
+      <Arrow from={746} to={794} y={258} />
+      <Node x={794} y={226} w={176} label="Report" sub="ready the same day" tone="accent" />
+    </Frame>
+  );
+}
+
+/** How an automation project runs, start to finish. */
+export function AutomationLoopDiagram() {
+  const y = 90;
+  return (
+    <Frame
+      title="An automation project runs in five steps: describe the task, agree a written scope, build, test on real data, and hand over the code"
+      viewBox="0 0 980 200"
+    >
+      <text x={10} y={40} fontSize={14} fontWeight={500} fill={INK}>
+        From one repeated task to a tool you own
+      </text>
+      <Node x={10} y={y} w={160} label="Describe the task" sub="or record it" tone="dark" />
+      <Arrow from={170} to={204} y={y + 32} />
+      <Node x={204} y={y} w={160} label="Written scope" sub="what it will not do" />
+      <Arrow from={364} to={398} y={y + 32} />
+      <Node x={398} y={y} w={160} label="Build" sub="core task first" tone="accent" />
+      <Arrow from={558} to={592} y={y + 32} />
+      <Node x={592} y={y} w={160} label="Test" sub="on your own data" tone="accent" />
+      <Arrow from={752} to={786} y={y + 32} />
+      <Node x={786} y={y} w={184} label="Hand over" sub="code, guide, support" />
+    </Frame>
+  );
+}
+
 export const diagrams = {
   "growth-spike": GrowthSpikeDiagram,
   "signup-flow": SignupFlowDiagram,
@@ -1738,6 +1798,8 @@ export const diagrams = {
   "ble-sync": BleSyncDiagram,
   "latency-hops": LatencyHopsDiagram,
   "latency-percentiles": LatencyPercentilesDiagram,
+  "automation-before-after": AutomationBeforeAfterDiagram,
+  "automation-loop": AutomationLoopDiagram,
 } as const;
 
 export type DiagramKey = keyof typeof diagrams;
