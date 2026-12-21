@@ -20,7 +20,7 @@ export default function NotFound() {
         </p>
         <h1 className="mt-5 text-[clamp(2rem,5vw,3.25rem)] font-medium leading-[1.05] tracking-[-0.03em] text-ink">
           That page{" "}
-          <span className="bg-gradient-to-r from-deep to-sky bg-clip-text text-transparent">
+          <span className="text-copper-ink">
             does not exist.
           </span>
         </h1>
@@ -39,7 +39,7 @@ export default function NotFound() {
             href="/contact"
             className="inline-flex h-12 items-center justify-center rounded-full border border-black/10 px-6 text-[13px] font-medium text-ink/75 transition hover:border-ink hover:text-ink"
           >
-            Talk to an engineer
+            Book a pilot
           </Link>
         </div>
       </div>

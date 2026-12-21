@@ -31,7 +31,7 @@ export default function Error({
         </p>
         <h1 className="mt-5 text-[clamp(2rem,5vw,3.25rem)] font-medium leading-[1.05] tracking-[-0.03em] text-ink">
           That did not{" "}
-          <span className="bg-gradient-to-r from-deep to-sky bg-clip-text text-transparent">
+          <span className="text-copper-ink">
             go to plan.
           </span>
         </h1>

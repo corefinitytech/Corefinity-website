@@ -1,438 +1,117 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
-import Check from "@/components/Check";
+import { pageMetadata } from "@/lib/meta";
+
+import CtaBand from "@/components/CtaBand";
 import JsonLd from "@/components/JsonLd";
-import { Breadcrumbs, H1Eyebrow } from "@/components/PageHeading";
+import PageHero from "@/components/PageHero";
 import { SocialIcon } from "@/components/SocialIcons";
-import { ArrowRight } from "@/components/icons";
 import { breadcrumbSchema, graph } from "@/lib/schema";
-import { services } from "@/lib/services";
 import {
   address,
   founders,
   foundersPublic,
-  openGraphDefaults,
   site,
-  siteUrl,
   socialLinks,
 } from "@/lib/site";
 
-const title = "About Us: Who We Are and How We Work";
+const title = "About us: Revit automation team";
 const description =
-  "CoreFinity Tech is a software development company in Islamabad. Its engineers build websites, apps, backends, automation and IoT software for clients worldwide.";
+  "CoreFinity Tech builds Revit and BIM automation in Islamabad, Pakistan: checked models, built to your own families and standards, and approved by an engineer.";
 
-export const metadata: Metadata = {
-  title,
+export const metadata: Metadata = pageMetadata({
+  title: title,
   description,
-  keywords: [
-    "about CoreFinity Tech",
-    "CoreFinity Tech",
-    "software development company Islamabad",
-    "software engineers Pakistan",
-  ],
-  alternates: { canonical: "/about" },
-  openGraph: {
-    ...openGraphDefaults,
-    title: `${title} | ${site.name}`,
-    description,
-    url: "/about",
-    type: "website",
+  path: "/about",
+  keywords: ["about CoreFinity Tech","BIM company Islamabad","Revit automation company Pakistan"],
+});
+
+const beliefs = [
+  {
+    title: "Deterministic first",
+    body: "Where a rule can do the job, we use a rule. The same drawing gives the same model, and a result can be explained line by line.",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: `${title} | ${site.name}`,
-    description,
+  {
+    title: "Checked, not trusted",
+    body: "Every element is verified against its source, and the check report says what was not. We would rather list a doubt than hide it.",
   },
-};
-
-/** The four promises every page on the site makes, in one strip. */
-const facts: [string, string][] = [
-  ["Fixed scope", "or a monthly retainer"],
-  ["100%", "of the code is yours"],
-  ["Support", "after delivery"],
-  ["Worldwide", "remote delivery, from Islamabad"],
+  {
+    title: "The engineer decides",
+    body: "Automation removes repetition. A person approves the model, because the person is accountable for it.",
+  },
+  {
+    title: "Your standards, not ours",
+    body: "We build to your families, wall types and naming, so the model looks like the rest of your work.",
+  },
 ];
-
-const steps: [string, string][] = [
-  [
-    "You describe the project",
-    "A few paragraphs, a brief or a short call. Tell us who will use it and what it must work with.",
-  ],
-  [
-    "We come back with a scope",
-    "In writing: what we would build, what it would not do, the timeline and a fixed price.",
-  ],
-  [
-    "We build and test",
-    "We design first, then build in stages you can see on a live staging link.",
-  ],
-  [
-    "You get the keys",
-    "The code, accounts and documentation, owned by you, with support after launch.",
-  ],
-];
-
-const principles = [
-  "No fixed product that you have to bend your workflow around. We build around yours.",
-  "No code that stays locked to us. You own the source code, the tools and the documentation.",
-  "No guessing at drawings. We model what the drawing shows, and ask where it is unclear.",
-  "No calling unfinished work available. If it is in development, we say so.",
-  "No sharing your projects. Client work is confidential by default, and we sign an NDA on request.",
-];
-
-/** Monogram tiles, so the team reads as a set without stock photography. */
-const monograms = [
-  "bg-[radial-gradient(120%_120%_at_20%_15%,#1880d8_0%,#0f4c93_38%,#0d1a33_74%,#080b18_100%)]",
-  "bg-[linear-gradient(160deg,#061426_0%,#0f3a66_52%,#050b14_100%)]",
-  "bg-[linear-gradient(140deg,#14161a_0%,#1a1d23_60%,#123a6b_100%)]",
-];
-
-function initials(name: string) {
-  return name
-    .split(" ")
-    .filter((part) => part.length > 1)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join("");
-}
 
 export default function AboutPage() {
   return (
     <main id="main">
-      {/* Header */}
-      <section className="px-4 pt-28 sm:px-6 sm:pt-36">
-        <div className="mx-auto max-w-7xl">
-          <Breadcrumbs
-            trail={[
-              { name: "Home", href: "/" },
-              { name: "About", href: "/about" },
-            ]}
-          />
+      <PageHero
+        trail={[
+          { name: "Home", href: "/" },
+          { name: "About", href: "/about" },
+        ]}
+        eyebrow="About"
+        title="Revit automation, from Islamabad."
+        lead="CoreFinity Tech is a small engineering team that automates the repetitive part of building a Revit model, and leaves the judgement to the engineer."
+      />
 
-          <div className="mt-8 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-            <h1 className="max-w-3xl text-[clamp(2.25rem,5.6vw,4.25rem)] font-medium leading-[1.02] tracking-[-0.035em] text-ink">
-              <H1Eyebrow>About CoreFinity Tech</H1Eyebrow>A small team of software{" "}
-              <span className="bg-gradient-to-r from-deep via-accent to-sky bg-clip-text text-transparent">
-                engineers.
-              </span>
-            </h1>
-
-            <div className="w-full max-w-sm shrink-0 lg:pb-3">
-              <p className="text-sm leading-relaxed text-ink/65">
-                CoreFinity Tech is a software development company. We build
-                websites, web and mobile apps, backends and APIs, automation
-                and software for connected devices. We are based in Islamabad
-                and work remotely with clients across the world.
-              </p>
-              <Link
-                href="/contact"
-                className="group mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-5 text-[13px] font-medium text-white transition hover:bg-ink/85"
-              >
-                Talk to an engineer
-                <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
-            </div>
-          </div>
-        </div>
+      <section className="bg-mist px-5 py-16 sm:px-8 sm:py-24">
+        <ul className="mx-auto grid max-w-[1200px] gap-4 md:grid-cols-2">
+          {beliefs.map((b) => (
+            <li key={b.title} className="rounded-3xl border border-white/70 bg-white/75 p-7 backdrop-blur-xl">
+              <h2 className="font-display text-[1.4rem] font-medium text-ink">{b.title}</h2>
+              <p className="mt-3 text-[15.5px] leading-relaxed text-graphite">{b.body}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* What we promise, every time */}
-      <section className="px-4 pt-14 sm:px-6 sm:pt-16">
-        <div className="mx-auto max-w-7xl">
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[28px] border border-[#e8e9ed] bg-[#e8e9ed] lg:grid-cols-4">
-            {facts.map(([value, label]) => (
-              <div
-                key={label}
-                className="flex flex-col-reverse bg-white p-6 sm:p-7"
-              >
-                <dt className="mt-2 text-[12px] leading-snug text-ink/60">
-                  {label}
-                </dt>
-                <dd className="text-[clamp(1.5rem,2.6vw,2rem)] font-medium tracking-tight text-ink">
-                  {value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* Why we exist */}
-      <section className="px-4 py-20 sm:px-6 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <section className="px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto grid max-w-[1200px] gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <h2 className="font-display text-[clamp(1.6rem,3vw,2.4rem)] font-light tracking-[-0.02em] text-ink">
+            Where to find us
+          </h2>
           <div>
-            <p className="text-[11px] uppercase tracking-[0.2em] text-ink/60">
-              ( Why we exist )
-            </p>
-            <h2 className="mt-4 max-w-md text-[clamp(1.75rem,3.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em] text-ink">
-              Software that fits{" "}
-              <span className="bg-gradient-to-r from-deep to-sky bg-clip-text text-transparent">
-                how you work.
-              </span>
-            </h2>
-          </div>
-
-          <div className="grid gap-5">
-            <p className="text-[15px] leading-relaxed text-ink/70">
-              Most businesses reach a point where off the shelf tools stop
-              fitting: the website cannot do what customers need, data is
-              retyped between systems, and the device on the bench has no app
-              or cloud behind it.
-            </p>
-            <p className="text-[15px] leading-relaxed text-ink/70">
-              We build the software that closes those gaps: websites and web
-              apps in Next.js, mobile apps in React Native and Flutter,
-              backends in Node.js and Python, automation, and firmware and
-              apps for connected devices.
-            </p>
-            <p className="text-[15px] leading-relaxed text-ink/70">
-              We are a small company and we say so. We keep the scope tight,
-              put it in writing, and hand over everything we build.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* The founders. Hidden while the company is in stealth; see
-          foundersPublic in lib/site.ts. */}
-      {foundersPublic && (
-        <section className="px-4 pb-20 sm:px-6 sm:pb-24">
-          <div className="mx-auto max-w-7xl">
-            <p className="text-[11px] uppercase tracking-[0.2em] text-ink/60">
-              ( The team )
-            </p>
-            <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
-              <h2 className="max-w-2xl text-[clamp(1.75rem,3.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em] text-ink">
-                Founded and run by{" "}
-                <span className="bg-gradient-to-r from-deep to-sky bg-clip-text text-transparent">
-                  three people
-                </span>
-              </h2>
-              <p className="max-w-sm text-sm leading-relaxed text-ink/65">
-                You deal with the people who build the work. There is no account
-                manager relaying messages between you and a developer.
-              </p>
-            </div>
-
-            <ul className="mt-10 grid gap-3 md:grid-cols-3">
-              {founders.map((person, i) => (
-                <li
-                  key={person.name}
-                  className="group overflow-hidden rounded-[24px] border border-black/[0.08] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/[0.06]"
-                >
-                  <div
-                    className={`relative grid h-48 place-items-center overflow-hidden ${
-                      monograms[i % monograms.length]
-                    }`}
+            <address className="text-[16px] not-italic leading-relaxed text-ink">
+              {site.name}
+              <br />
+              {address.streetAddress},
+              <br />
+              {address.addressLocality} {address.postalCode}, {address.countryName}
+            </address>
+            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+              {socialLinks.map((l) => (
+                <li key={l.label}>
+                  <a
+                    href={l.href}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-[14.5px] font-medium text-ink/75 hover:text-copper-ink"
                   >
-                    <div
-                      aria-hidden
-                      className="pointer-events-none absolute inset-0 opacity-[0.14] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:36px_36px]"
-                    />
-                    <div
-                      aria-hidden
-                      className="pointer-events-none absolute -right-14 -top-16 size-52 rounded-full bg-sky/25 blur-3xl transition duration-500 group-hover:bg-sky/40"
-                    />
-                    <span
-                      aria-hidden
-                      className="relative text-[clamp(2.5rem,5vw,3.25rem)] font-medium tracking-tight text-white"
-                    >
-                      {initials(person.name)}
-                    </span>
-                  </div>
-                  <div className="p-6">
-                    <p className="text-lg font-medium tracking-[-0.02em] text-ink">
-                      {person.name}
-                    </p>
-                    <p className="mt-1 text-[13px] text-ink/60">Co founder</p>
-                  </div>
+                    <SocialIcon network={l.label} className="size-4" />
+                    {l.label}
+                  </a>
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
-      )}
-
-      {/* How we work */}
-      <section className="px-4 pb-12 sm:px-6">
-        <div className="mx-auto max-w-7xl rounded-[32px] bg-mist px-6 py-16 sm:px-12 sm:py-20">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-ink/60">
-            ( How we work )
-          </p>
-          <h2 className="mt-4 max-w-2xl text-[clamp(1.75rem,3.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em] text-ink">
-            Four steps, and you can stop{" "}
-            <span className="bg-gradient-to-r from-deep to-sky bg-clip-text text-transparent">
-              after any of them.
-            </span>
-          </h2>
-
-          <ol className="mt-10 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-            {steps.map(([heading, detail], i) => (
-              <li
-                key={heading}
-                className="flex flex-col rounded-[20px] bg-white p-6 transition duration-300 hover:-translate-y-0.5"
-              >
-                <span className="text-[11px] font-medium tracking-[0.18em] text-accent-ink">
-                  0{i + 1}
-                </span>
-                <h3 className="mt-5 text-lg font-medium leading-snug tracking-[-0.02em] text-ink">
-                  {heading}
-                </h3>
-                <p className="mt-3 text-[13px] leading-relaxed text-ink/65">
-                  {detail}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* What we will not do */}
-      <section className="px-4 py-20 sm:px-6 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.2em] text-ink/60">
-              ( Where we draw the line )
-            </p>
-            <h2 className="mt-4 max-w-md text-[clamp(1.75rem,3.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em] text-ink">
-              The things we{" "}
-              <span className="bg-gradient-to-r from-deep to-sky bg-clip-text text-transparent">
-                will not do.
-              </span>
-            </h2>
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-ink/65">
-              These are the habits we refuse, because they are where most
-              software projects go wrong.
-            </p>
-          </div>
-
-          <ul className="grid content-start gap-3">
-            {principles.map((item) => (
-              <li
-                key={item}
-                className="flex items-start gap-3 rounded-2xl border border-black/[0.08] bg-white p-5 text-[14px] leading-relaxed text-ink/75"
-              >
-                <span className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-accent-ink text-white">
-                  <Check className="size-3" />
-                </span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Where we are */}
-      <section className="px-4 pb-12 sm:px-6">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-ink px-6 py-16 text-white sm:px-12 sm:py-20">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-[0.1] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:48px_48px]"
-          />
-
-          <div className="relative grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.2em] text-white/50">
-                ( Where we are )
-              </p>
-              <h2 className="mt-5 max-w-md text-[clamp(1.75rem,3.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em]">
-                Islamabad, working{" "}
-                <span className="bg-gradient-to-r from-accent to-sky bg-clip-text text-transparent">
-                  with the world.
-                </span>
-              </h2>
-              <address className="mt-6 text-sm not-italic leading-relaxed text-white/65">
-                {address.streetAddress},
-                <br />
-                {address.addressLocality} {address.postalCode},{" "}
-                {address.countryName}
-              </address>
-              <a
-                href={`mailto:${site.email}`}
-                className="mt-4 inline-block break-words text-sm font-medium text-white transition hover:text-sky"
-              >
-                {site.email}
-              </a>
-              <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2">
-                {socialLinks.map((l) => (
-                  <li key={l.label}>
-                    <a
-                      href={l.href}
-                      target="_blank"
-                      rel="me noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-white/70 transition hover:text-white"
-                    >
-                      <SocialIcon network={l.label} className="size-3.5" />
-                      {l.label}
-                    </a>
-                  </li>
+            {foundersPublic && (
+              <ul className="mt-8 grid gap-1 text-[15px] text-ink">
+                {founders.map((f) => (
+                  <li key={f.name}>{f.name}</li>
                 ))}
               </ul>
-            </div>
-
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.2em] text-white/50">
-                ( What we build )
-              </p>
-              <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-                {services.map((s) => (
-                  <li key={s.slug}>
-                    <Link
-                      href={`/services/${s.slug}`}
-                      className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-[13px] transition hover:border-white/30"
-                    >
-                      {s.navLabel}
-                      <ArrowRight className="ml-auto size-3.5 shrink-0 text-white/50 transition-transform duration-300 group-hover:translate-x-1" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            )}
+            {/* TODO: team photos and short bios, once the team approves them. */}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="px-4 pb-12 sm:px-6">
-        <div className="mx-auto max-w-7xl rounded-[32px] bg-mist px-6 py-16 sm:px-12 sm:py-20">
-          <div className="grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
-            <div>
-              <h2 className="max-w-xl text-[clamp(1.9rem,4.4vw,3rem)] font-medium leading-[1.05] tracking-[-0.03em] text-ink">
-                Tell us what you{" "}
-                <span className="bg-gradient-to-r from-deep to-sky bg-clip-text text-transparent">
-                  want to build.
-                </span>
-              </h2>
-              <p className="mt-5 max-w-md text-sm leading-relaxed text-ink/65">
-                Describe it and you get a written scope back. It costs nothing and
-                commits you to nothing.
-              </p>
-            </div>
-
-            <Link
-              href="/contact"
-              className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-6 text-[13px] font-medium text-white transition hover:bg-ink/85 sm:w-auto sm:justify-self-start lg:justify-self-end"
-            >
-              Talk to an engineer
-              <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
+      <CtaBand name="a product" />
       <JsonLd
         schema={graph(
-          {
-            "@type": "AboutPage",
-            "@id": `${siteUrl}/about#page`,
-            name: `${title} | ${site.name}`,
-            description,
-            url: `${siteUrl}/about`,
-            inLanguage: "en",
-            isPartOf: { "@id": `${siteUrl}/#website` },
-            about: { "@id": `${siteUrl}/#organization` },
-          },
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "About", path: "/about" },

@@ -1,5 +1,5 @@
 import { faqs } from "@/lib/faqs";
-import { guides } from "@/lib/guides";
+import { products, productCta } from "@/lib/products";
 import { services } from "@/lib/services";
 import { site, siteUrl } from "@/lib/site";
 
@@ -13,29 +13,38 @@ export function GET() {
   const L: string[] = [];
   L.push(`# ${site.name}: full text`, "", `> ${site.description}`, "", `Website: ${siteUrl}`, "");
 
+  L.push("## Products", "");
+  for (const p of products) {
+    L.push(
+      `### ${p.name}`,
+      "",
+      `Source: ${siteUrl}/products/${p.slug}`,
+      "",
+      p.lead,
+      "",
+      `Input: ${p.input.items.join(", ")}.`,
+      `Output: ${p.output.items.join(", ")}.`,
+      "",
+      "Steps:",
+      ...p.steps.map((s, i) => `${i + 1}. ${s.title}: ${s.body}`),
+      "",
+      "Limits:",
+      ...p.limits.map((l) => `* ${l}`),
+      "",
+    );
+    for (const f of p.faqs) L.push(`**${f.q}** ${f.a}`, "");
+    L.push(`Call to action: ${productCta}.`, "");
+  }
+
   L.push("## Services", "");
   for (const s of services) {
-    L.push(`### ${s.name}`, "", `Source: ${siteUrl}/services/${s.slug}`, "", s.summary, "", ...s.intro.flatMap((p) => [p, ""]));
-    for (const c of s.covers) L.push(`* ${c.title}: ${c.body}`);
+    L.push(`### ${s.name}`, "", s.body, "");
+    for (const e of s.examples) L.push(`* ${e}`);
     L.push("");
-    for (const f of s.faqs) L.push(`**${f.q}** ${f.a}`, "");
   }
 
   L.push("## Common questions", "");
   for (const f of faqs) L.push(`### ${f.q}`, "", f.a, "");
-
-  L.push("## Guides", "");
-  for (const g of guides) {
-    L.push(`### ${g.title}`, "", `Source: ${siteUrl}/guides/${g.slug}`, "");
-    for (const b of g.blocks) {
-      if (b.type === "p") L.push(b.text, "");
-      else if (b.type === "h2") L.push(`#### ${b.text}`, "");
-      else {
-        b.items.forEach((it, i) => L.push(b.ordered ? `${i + 1}. ${it}` : `* ${it}`));
-        L.push("");
-      }
-    }
-  }
 
   return new Response(L.join("\n"), {
     headers: { "Content-Type": "text/plain; charset=utf-8" },

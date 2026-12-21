@@ -3,8 +3,8 @@ import Link from "next/link";
 import Brand from "./Brand";
 import ConsentReset from "./ConsentReset";
 import { SocialIcon } from "./SocialIcons";
-import { services } from "@/lib/services";
-import { address, site, socialLinks } from "@/lib/site";
+import { products } from "@/lib/products";
+import { address, compatibility, site, socialLinks, whatsapp } from "@/lib/site";
 
 /**
  * Every link here resolves to something that exists. Placeholder hrefs were
@@ -12,14 +12,11 @@ import { address, site, socialLinks } from "@/lib/site";
  * gives crawlers nothing to follow.
  */
 const sections = [
-  { label: "About us", href: "/about" },
-  { label: "All services", href: "/services" },
-  { label: "Case studies", href: "/case-studies" },
-  { label: "Blog", href: "/blog" },
-  { label: "Guides", href: "/guides" },
-  { label: "How it works", href: "/#how-it-works" },
-  { label: "How to start", href: "/#start" },
-  { label: "Questions", href: "/#faq" },
+  { label: "Products", href: "/products" },
+  { label: "Services", href: "/services" },
+  { label: "Process", href: "/process" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const legalLinks = [
@@ -30,7 +27,7 @@ const legalLinks = [
 
 export default function Footer() {
   return (
-    <footer className="mt-8 border-t border-black/5 px-4 py-12 sm:px-6">
+    <footer className="border-t border-rule bg-paper px-4 py-12 sm:px-6">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-sm">
@@ -90,13 +87,13 @@ export default function Footer() {
 
             <div>
               <p className="text-[11px] uppercase tracking-[0.18em] text-ink/60">
-                Services
+                Products
               </p>
               <ul className="mt-4 grid gap-2.5">
-                {services.map((s) => (
+                {products.map((s) => (
                   <li key={s.slug}>
                     <Link
-                      href={`/services/${s.slug}`}
+                      href={`/products/${s.slug}`}
                       className="text-sm text-ink/60 transition hover:text-ink"
                     >
                       {s.navLabel}
@@ -116,8 +113,16 @@ export default function Footer() {
                     href="/contact"
                     className="text-sm text-ink/60 transition hover:text-ink"
                   >
-                    Talk to an engineer
+                    Book a pilot
                   </Link>
+                </li>
+                <li>
+                  <a
+                    href={whatsapp.href}
+                    className="text-sm text-ink/60 transition hover:text-ink"
+                  >
+                    WhatsApp {whatsapp.display}
+                  </a>
                 </li>
                 <li>
                   <a
@@ -161,7 +166,7 @@ export default function Footer() {
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
           <p className="text-xs text-ink/60">
-            You own every line of code we write for you.
+            {compatibility.revit}. {compatibility.support}.
           </p>
         </div>
       </div>

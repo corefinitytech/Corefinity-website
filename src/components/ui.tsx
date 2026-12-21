@@ -2,27 +2,33 @@ import Link from "next/link";
 
 import { ArrowRight } from "./icons";
 
-/** Primary action: the brand blue, square-ish corners, no decoration. */
+/**
+ * Actions. "copper" is the one call to action per view; "dark" and "quiet" are
+ * for light grounds, "glass" for the night hero.
+ */
 export function Button({
   href,
   children,
-  variant = "primary",
+  variant = "copper",
   className = "",
 }: {
   href: string;
   children: React.ReactNode;
-  variant?: "primary" | "quiet";
+  variant?: "copper" | "dark" | "quiet" | "glass";
   className?: string;
 }) {
   const base =
-    "inline-flex h-11 items-center justify-center gap-2 rounded-md px-5 text-[14px] font-medium transition-colors";
-  const styles =
-    variant === "primary"
-      ? "bg-accent-ink text-white hover:bg-deep"
-      : "border border-ink/20 text-ink hover:border-ink";
+    "group inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[14px] font-semibold transition-colors";
+  const styles = {
+    copper: "bg-copper text-night hover:bg-[#f09a5a]",
+    dark: "bg-ink text-white hover:bg-night",
+    quiet: "border border-ink/20 text-ink hover:border-ink",
+    glass: "border border-white/25 bg-white/5 text-white hover:bg-white/10",
+  }[variant];
   return (
     <Link href={href} className={`${base} ${styles} ${className}`}>
       {children}
+      <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
     </Link>
   );
 }
@@ -38,7 +44,7 @@ export function TextLink({
   return (
     <Link
       href={href}
-      className="group inline-flex items-center gap-2 text-[14px] font-medium text-accent-ink underline-offset-4 hover:underline"
+      className="group inline-flex items-center gap-2 text-[14px] font-medium text-copper-ink underline-offset-4 hover:underline"
     >
       {children}
       <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />

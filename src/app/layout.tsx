@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -16,9 +16,21 @@ import { openGraphDefaults, site, siteUrl, verification } from "@/lib/site";
 
 import "./globals.css";
 
-const inter = Inter({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-archivo",
+  display: "swap",
+});
+const plex = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-plex",
+  display: "swap",
+});
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
   display: "swap",
 });
 
@@ -27,7 +39,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: site.title,
-    // Page titles read "Get a Quote | CoreFinity Tech" without repeating the brand.
+    // Page titles read "Contact | CoreFinity Tech" without repeating the brand.
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -36,20 +48,16 @@ export const metadata: Metadata = {
   creator: site.name,
   publisher: site.name,
   keywords: [
-    "software development company",
-    "software engineers",
-    "custom software development",
-    "web development",
-    "web app development",
-    "mobile app development",
-    "backend development",
-    "API development",
-    "automation experts",
-    "business process automation",
     "Revit automation",
-    "IoT development",
-    "firmware development",
-    "software company Pakistan",
+    "BIM automation",
+    "DWG to Revit",
+    "Scan to BIM",
+    "sketch to BIM",
+    "Revit add-ins",
+    "Revit HVAC automation",
+    "Revit family generator",
+    "BIM company Pakistan",
+    "Revit automation Islamabad",
   ],
   category: "technology",
   alternates: { canonical: "/" },
@@ -83,7 +91,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#14161a",
+  themeColor: "#07111d",
   colorScheme: "light",
 };
 
@@ -91,7 +99,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${archivo.variable} ${plex.variable} ${plexMono.variable}`}>
       {/* Browser extensions (ColorZilla, Grammarly, password managers) inject
           attributes onto <body> before React hydrates. suppressHydrationWarning
           applies to this element only, so real mismatches inside the tree still

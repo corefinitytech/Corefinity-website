@@ -1,40 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
-  --color-ink: #14161a;
-  --color-mist: #f1f2f5;
-  /* Sampled from the CoreFinity mark: deep blue -> bright blue ramp. */
-  --color-accent: #1880d8;
-  /* Text safe companion to accent. The brand blue is only 3.67:1 on the mist
-     panels at 11px, so small text and any surface carrying white text uses
-     this one instead. Same hue, darkened until it clears WCAG AA. */
-  --color-accent-ink: #1570bc;
-  --color-deep: #0f5bb5;
-  --color-sky: #18a8e8;
-  --color-coral: #f0503c;
-
-  --animate-marquee: marquee 26s linear infinite;
-  --animate-marquee-reverse: marquee-reverse 26s linear infinite;
-  /* A data packet travelling along one hop of the hero's device line. */
-  --animate-packet: packet 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-
-  @keyframes packet {
-    0% { left: 0%; opacity: 0; }
-    12% { opacity: 1; }
-    88% { opacity: 1; }
-    100% { left: 100%; opacity: 0; }
-  }
-
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-  @keyframes marquee-reverse {
-    from { transform: translateX(-50%); }
-    to { transform: translateX(0); }
-  }
+  --color-ink: #0f1722;
+  /* Cool grey blue section ground. */
+  --color-mist: #eceff3;
+  --color-paper: #f7f8fa;
+  --color-rule: #d5dbe3;
+  --color-graphite: #4a5565;
+  /* Night: the hero and the closing band. */
+  --color-night: #07111d;
+  --color-night-2: #0d1b2c;
+  /* Copper: the outline colour of the model. On light grounds use copper-ink. */
+  --color-copper: #e58a47;
+  --color-copper-ink: #a8561f;
+  /* Brand blue sampled from the CoreFinity mark. */
+  --color-accent: #2f7fd1;
+  --color-accent-ink: #1f63a8;
+  --color-deep: #174f8a;
+  --color-sky: #86c5ea;
+  --color-coral: #c93a26;
 }
 
 html {
@@ -52,6 +40,7 @@ section[id] {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 }
@@ -102,45 +91,33 @@ section[id] {
   }
 }
 
-/* Card 1: scope lines being written, then the agreed stamp. */
-@keyframes gap-write {
-  0%, 8% { transform: scaleX(0); }
-  45%, 100% { transform: scaleX(1); }
+
+/* Hero model: the stage list ticks as layers land. */
+@keyframes stage-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
 }
-@keyframes gap-stamp {
-  0%, 50% { opacity: 0; transform: scale(1.6) rotate(-14deg); }
-  62%, 92% { opacity: 1; transform: scale(1) rotate(-8deg); }
-  100% { opacity: 0; transform: scale(1) rotate(-8deg); }
+
+/* Input to output diagram: a dash travelling along each connector. */
+@keyframes flow {
+  to { stroke-dashoffset: -24; }
 }
-/* Card 2: layers of the stack lighting up in turn. */
-@keyframes gap-layer {
-  0%, 100% { background-color: rgb(255 255 255); border-color: rgb(0 0 0 / 0.08); color: rgb(20 22 26 / 0.55); }
-  15%, 35% { background-color: rgb(24 128 216 / 0.1); border-color: rgb(24 128 216 / 0.5); color: #1570bc; }
+.flow-line {
+  stroke-dasharray: 4 8;
+  animation: flow 1.4s linear infinite;
+  animation-play-state: paused;
 }
-/* Card 3: a record travelling between two systems. */
-@keyframes gap-travel {
-  0% { left: 0%; opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { left: calc(100% - 10px); opacity: 0; }
+.is-visible .flow-line {
+  animation-play-state: running;
 }
-@keyframes gap-ping {
-  0%, 80% { box-shadow: 0 0 0 0 rgb(24 128 216 / 0); }
-  90% { box-shadow: 0 0 0 6px rgb(24 128 216 / 0.18); }
-  100% { box-shadow: 0 0 0 0 rgb(24 128 216 / 0); }
+
+/* Hero progress segments: the stage being built is copper and shimmers. */
+.hero-seg { transition: background-color 0.4s ease; }
+.hero-seg[data-active="true"] {
+  background-image: linear-gradient(90deg, #e58a47, #f3b07f, #e58a47);
+  background-size: 200% 100%;
+  animation: seg-shimmer 1s linear infinite;
 }
-/* Card 4 and the side panel: checks turning green one after another. */
-@keyframes gap-check {
-  0%, 10% { background-color: rgb(0 0 0 / 0.08); transform: scale(0.85); }
-  18%, 88% { background-color: #1880d8; transform: scale(1); }
-  100% { background-color: rgb(0 0 0 / 0.08); transform: scale(0.85); }
-}
-@keyframes gap-progress {
-  0% { transform: scaleX(0); }
-  85%, 100% { transform: scaleX(1); }
-}
-@keyframes gap-row {
-  0%, 10% { opacity: 0.35; }
-  18%, 88% { opacity: 1; }
-  100% { opacity: 0.35; }
+@keyframes seg-shimmer {
+  to { background-position: -200% 0; }
 }

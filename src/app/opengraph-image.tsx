@@ -21,7 +21,7 @@ export default function OpengraphImage() {
         justifyContent: "space-between",
         padding: 80,
         background:
-          "#14161a",
+          "#07111d",
         color: "white",
         fontFamily: "sans-serif",
       }}
@@ -32,7 +32,7 @@ export default function OpengraphImage() {
             width: 44,
             height: 44,
             borderRadius: 12,
-            background: "#18a8e8",
+            background: "#e58a47",
             display: "flex",
           }}
         />
@@ -51,7 +51,7 @@ export default function OpengraphImage() {
       <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
         <div
           style={{
-            fontSize: 84,
+            fontSize: 76,
             fontWeight: 600,
             lineHeight: 1.04,
             letterSpacing: "-0.04em",
@@ -59,7 +59,7 @@ export default function OpengraphImage() {
             display: "flex",
           }}
         >
-          Software engineers.
+          Drawings in. Native Revit models out.
         </div>
         <div
           style={{
@@ -70,7 +70,7 @@ export default function OpengraphImage() {
             display: "flex",
           }}
         >
-          Websites, apps, backends, automation and IoT software.
+          Revit and BIM automation. Checked, and approved by an engineer.
         </div>
       </div>
 
@@ -86,7 +86,7 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex" }}>corefinity.tech</div>
-        <div style={{ display: "flex" }}>You own everything we write.</div>
+        <div style={{ display: "flex" }}>Revit 2024 to 2027</div>
       </div>
     </div>,
     size,

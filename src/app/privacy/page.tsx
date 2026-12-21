@@ -27,10 +27,10 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          {legal.entity} is a software company operating from {legal.country}.
-          We build websites, mobile apps, backends, automation and software
-          for connected devices for clients worldwide, and we run
-          this website at {site.url}.
+          {legal.entity} is a Revit and BIM automation company operating from{" "}
+          {legal.country}. We turn drawings, sketches, scans and design data
+          into Revit models for clients worldwide, and we run this website at{" "}
+          {site.url}.
         </p>
         <p>
           This policy explains what we do with personal information when you use
@@ -52,7 +52,7 @@ const sections: LegalSection[] = [
         <p>
           <strong>When you send a project brief.</strong> The form on our{" "}
           <Link href="/contact">contact page</Link> asks for your name, your
-          email address, the type of project you have in mind, and a description
+          email address, the product or service you are asking about, and a description
           of it. Those four fields are the whole of it. We do not ask for a
           phone number, a company address, or payment details at this stage.
         </p>

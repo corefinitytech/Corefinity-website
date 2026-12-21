@@ -6,7 +6,7 @@ import { legal, openGraphDefaults, site } from "@/lib/site";
 
 const title = "Terms of Service";
 const description =
-  "The terms that govern using the CoreFinity Tech website and engaging CoreFinity Tech for software development, automation and IoT work.";
+  "The terms that govern using the CoreFinity Tech website and engaging CoreFinity Tech for Revit and BIM automation work.";
 
 export const metadata: Metadata = {
   title,
@@ -45,25 +45,24 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          {legal.entity} provides software development services, including:
+          {legal.entity} provides Revit and BIM automation, including:
         </p>
         <ul>
-          <li>Websites, web applications, portals and admin dashboards.</li>
-          <li>Mobile apps for iOS and Android.</li>
-          <li>Backends, APIs, databases and cloud deployment.</li>
           <li>
-            Automation: business process, Python, Excel, integration and AI
-            assisted automation, and Revit add-ins, Dynamo and pyRevit tools.
+            Products that build native Revit models from sketches, DWG plans
+            and point clouds, and HVAC and module automation, each with the
+            status stated on its product page.
           </li>
           <li>
-            Software for connected devices: companion apps, device to cloud
-            pipelines, admin panels and firmware.
+            Custom C# add-ins, Dynamo and pyRevit tools, documentation
+            automation and model checking.
           </li>
+          <li>LOD 300 BIM modelling.</li>
         </ul>
         <p>
-          Tender documentation, MEP and HVAC workflows and clash detection are
-          in development and are not part of what we provide until we say so in
-          writing.
+          Products marked as a pilot or in development are provided as stated
+          on their page, and are not promised to be finished or available
+          until we say so in writing.
         </p>
         <p>
           What is included in your project is whatever the signed proposal says,
@@ -189,13 +188,12 @@ const sections: LegalSection[] = [
   },
   {
     id: "revit-work",
-    heading: "Third party software and hardware",
+    heading: "Third party software",
     body: (
       <>
         <p>
-          Our software often runs on platforms we do not control, such as app
-          stores, cloud providers, third party APIs, device hardware and
-          programs like Revit. Their owners set the terms and versions and
+          Our software often runs on platforms we do not control, such as
+          Revit, AutoCAD and cloud providers. Their owners set the terms and versions and
           change them. We build and test against the versions agreed in your
           proposal, and later changes may need updates, which we quote
           separately unless your support period covers it.
@@ -203,8 +201,8 @@ const sections: LegalSection[] = [
         <p>
           You need your own licences and accounts for the third party software
           and services your product uses. Output that an automation produces
-          is working material: your team remains responsible for checking it
-          before it is issued or relied on.
+          is working material. An engineer approves it with you, and your team
+          remains responsible for checking it before it is issued or relied on.
         </p>
       </>
     ),
