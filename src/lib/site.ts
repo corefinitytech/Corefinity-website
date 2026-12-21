@@ -18,23 +18,23 @@ export const site = {
   email: "hello@corefinity.tech",
   founded: "2024",
   /** Used as the default <title> and in structured data. */
-  title: "CoreFinity Tech | Software and Automation Experts, Islamabad",
+  title: "CoreFinity Tech | Revit and BIM Automation, Islamabad",
   /**
    * Other spellings people search for. The brand is "CoreFinity Tech" (as on
    * the Google Business Profile and social profiles); these variants let
    * search engines connect lower case and short forms to the same entity.
    */
   alternateNames: ["Corefinity Tech", "CoreFinity", "Corefinity"],
-  tagline: "Software development and automation experts in Islamabad",
+  tagline: "Revit and BIM automation, checked and engineer approved",
   description:
-    "CoreFinity Tech is a software development company and team of automation experts in Islamabad: websites, apps, backends, Revit and BIM automation, and IoT.",
+    "CoreFinity Tech in Islamabad builds Revit and BIM automation: drawings, sketches and scans become native Revit models, checked and engineer approved.",
   /** Short form for cards and structured data where long copy gets clipped. */
   shortDescription:
-    "CoreFinity Tech builds websites, web apps, mobile apps, backends and APIs, automation and software for connected devices. You own everything we write.",
+    "CoreFinity Tech builds Revit and BIM automation: sketch, DWG and scan to BIM, HVAC and module tools. Deterministic, verified, engineer approved.",
   locale: "en_US",
   twitter: "@corefinity",
   /** Bump when page content changes; feeds sitemap lastModified. */
-  contentUpdated: "2026-12-07",
+  contentUpdated: "2026-12-21",
 } as const;
 
 /**
@@ -116,7 +116,7 @@ export const address = {
  * stop merging the two businesses.
  */
 export const disambiguation =
-  "CoreFinity Tech at corefinity.tech is a software development company based in Islamabad, Pakistan. It is not affiliated with corefinity.com, a UK cloud hosting company.";
+  "CoreFinity Tech at corefinity.tech is a Revit and BIM automation company based in Islamabad, Pakistan. It is not affiliated with corefinity.com, a UK cloud hosting company.";
 
 /**
  * Search engine ownership tokens. Set these in the environment once each
@@ -138,6 +138,12 @@ export const verification = {
  * it is gated behind the analytics consent category and named explicitly on
  * the cookie policy. Changing this tool means changing that page too.
  */
+export const compatibility = {
+  revit: "Revit 2024 to 2027",
+  support: "30 days of support",
+  cta: "Run a pilot on one of your drawings",
+} as const;
+
 export const analytics = {
   gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID,
 } as const;
@@ -153,9 +159,9 @@ export const legal = {
   governingLaw: "the laws of the Islamic Republic of Pakistan",
   courts: "the courts of Pakistan",
   /** Update when a page is materially changed. */
-  effectiveDate: "19 September 2026",
+  effectiveDate: "21 December 2026",
   /** Same date, machine readable, for the sitemap. Keep the two in step. */
-  effectiveDateIso: "2026-09-19",
+  effectiveDateIso: "2026-12-21",
   /** Days a client has to raise an invoice dispute. */
   paymentTermDays: 14,
 } as const;

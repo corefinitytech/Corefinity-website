@@ -12,6 +12,7 @@ import {
   serviceSchema,
   websiteSchema,
 } from "./schema";
+import { products } from "./products";
 import { services } from "./services";
 import { siteUrl } from "./site";
 
@@ -44,7 +45,7 @@ describe("faqSchema", () => {
 });
 
 describe("serviceSchema", () => {
-  const available = services;
+  const available = [...products, ...services];
 
   it("offers every service", () => {
     const offers = serviceSchema().hasOfferCatalog.itemListElement;

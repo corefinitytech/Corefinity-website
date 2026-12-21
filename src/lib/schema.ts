@@ -1,4 +1,5 @@
 import { faqs } from "./faqs";
+import { products } from "./products";
 import { services } from "./services";
 import {
   address,
@@ -72,25 +73,19 @@ export function organizationSchema() {
       },
     ],
     knowsAbout: [
-      "Software development",
-      "Web development",
-      "Next.js",
-      "React",
-      "Mobile app development",
-      "React Native",
-      "Flutter",
-      "Backend development",
-      "API development",
-      "PostgreSQL",
-      "Cloud deployment",
-      "Automation",
-      "Business process automation",
-      "Python automation",
       "Revit automation",
-      "Internet of Things",
-      "Firmware development",
-      "Bluetooth Low Energy",
-      "MQTT",
+      "BIM automation",
+      "Autodesk Revit",
+      "Building information modelling",
+      "DWG to Revit conversion",
+      "Scan to BIM",
+      "Point cloud modelling",
+      "HVAC design automation",
+      "ASHRAE 62.1",
+      "Revit API",
+      "Dynamo",
+      "pyRevit",
+      "Revit families",
     ],
   };
 }
@@ -110,8 +105,8 @@ export function websiteSchema() {
   };
 }
 
-/** Only what can be ordered today. In development work is not an offer. */
-export const offered = services;
+/** Products listed with their honest status; the page says what is in development. */
+export const offered = products;
 
 export function serviceSchema() {
   return {
@@ -131,19 +126,33 @@ export function serviceSchema() {
       { "@type": "Country", name: "Pakistan" },
       { "@type": "Place", name: "Worldwide" },
     ],
-    serviceType: offered.map((s) => s.name),
+    serviceType: [
+      ...offered.map((p) => p.name),
+      ...services.map((s) => s.name),
+    ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Software development services",
-      itemListElement: offered.map((s) => ({
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: s.name,
-          description: s.summary,
-          url: `${siteUrl}/services/${s.slug}`,
-        },
-      })),
+      name: "Revit and BIM automation",
+      itemListElement: [
+        ...offered.map((p) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: p.name,
+            description: p.summary,
+            url: `${siteUrl}/products/${p.slug}`,
+          },
+        })),
+        ...services.map((s) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: s.name,
+            description: s.summary,
+            url: `${siteUrl}/services#${s.slug}`,
+          },
+        })),
+      ],
     },
   };
 }
@@ -161,7 +170,7 @@ export function homePageSchema() {
     inLanguage: "en",
     speakable: {
       "@type": "SpeakableSpecification",
-      cssSelector: ["h1", "#automation-experts"],
+      cssSelector: ["h1", "#what-we-do"],
     },
   };
 }

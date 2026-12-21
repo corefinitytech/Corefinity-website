@@ -3,16 +3,14 @@ import { describe, expect, it } from "vitest";
 
 import { faqs } from "./faqs";
 import { buildLlmsTxt } from "./llms";
-import { guides } from "./guides";
-import { posts } from "./blog";
-import { caseStudies } from "./caseStudies";
+import { products } from "./products";
 import { organizationSchema } from "./schema";
-import { services } from "./services";
+import { servicesFaqs } from "./services";
 import { address, legal, site } from "./site";
 
 /**
  * Search and answer engine rules that span the whole site. The per page rules
- * for services and case studies live next to their data.
+ * for products live in products.test.ts.
  */
 
 describe("homepage metadata", () => {
@@ -58,7 +56,7 @@ describe("brand entity", () => {
 describe("answer engine FAQs", () => {
   // Every FAQ on the site, homepage and service pages. Answer engines lift
   // these one at a time, so each has to make sense with nothing around it.
-  const all = [...faqs, ...services.flatMap((s) => s.faqs)];
+  const all = [...faqs, ...servicesFaqs, ...products.flatMap((p) => p.faqs)];
 
   it("phrases every question as a complete question", () => {
     for (const f of all) expect(f.q.endsWith("?"), f.q).toBe(true);
@@ -116,39 +114,9 @@ describe("llms.txt", () => {
     expect(llms).toContain("not affiliated with corefinity.com");
   });
 
-  it("links every service page, case study and blog post", () => {
-    for (const s of services) {
-      expect(llms).toContain(`https://corefinity.tech/services/${s.slug}`);
+  it("links every product page", () => {
+    for (const p of products) {
+      expect(llms).toContain(`https://corefinity.tech/products/${p.slug}`);
     }
-    for (const c of caseStudies) {
-      expect(llms).toContain(`https://corefinity.tech/case-studies/${c.slug}`);
-    }
-    for (const p of posts) {
-      expect(llms).toContain(`https://corefinity.tech/blog/${p.slug}`);
-    }
-  });
-});
-
-describe("guides", () => {
-  it("has unique slugs and a description Google will not truncate", () => {
-    const slugs = guides.map((g) => g.slug);
-    expect(new Set(slugs).size).toBe(slugs.length);
-    for (const g of guides) {
-      expect(g.description.length, g.slug).toBeGreaterThan(70);
-      expect(g.description.length, g.slug).toBeLessThanOrEqual(160);
-    }
-  });
-
-  it("follows the house copy rules", () => {
-    const text = guides.flatMap((g) => [
-      g.title,
-      g.description,
-      g.excerpt,
-      ...g.blocks.flatMap((b) => (b.type === "list" ? b.items : [b.text])),
-    ]);
-    expect(text.filter((t) => /[–—]/.test(t))).toEqual([]);
-    expect(
-      text.filter((t) => /[A-Za-z]{2,}-[A-Za-z]{2,}/.test(t.replace(/add-ins?/gi, ""))),
-    ).toEqual([]);
   });
 });

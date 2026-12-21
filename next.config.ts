@@ -40,8 +40,7 @@ const csp = [
   `img-src 'self' data: blob: ${gaCollect}`,
   "font-src 'self' data:",
   `connect-src 'self' ${gaCollect}`,
-  // The FuelSec film plays from YouTube's privacy enhanced domain on click.
-  "frame-src https://www.youtube-nocookie.com",
+  "frame-src 'none'",
   "form-action 'self'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
@@ -89,18 +88,19 @@ const nextConfig: NextConfig = {
   },
 
   async redirects() {
+    // The site was rebuilt around Revit and BIM automation. Every URL from the
+    // earlier software and hardware versions is sent to its nearest new page.
     return [
-      // Service pages from earlier versions of the site, moved to the page
-      // that now covers the same work.
-      { source: "/services/ai-development", destination: "/services/automation", permanent: true },
-      { source: "/services/python-automation", destination: "/services/automation", permanent: true },
-      { source: "/services/systems-integration", destination: "/services/backend-api-development", permanent: true },
-      { source: "/services/cloud-deployment", destination: "/services/backend-api-development", permanent: true },
-      { source: "/services/seo", destination: "/services/web-development", permanent: true },
-      { source: "/services/ui-ux-design", destination: "/services/web-development", permanent: true },
-      { source: "/services/revit-automation", destination: "/services/automation", permanent: true },
-      { source: "/services/:slug(revit-addins|dynamo-pyrevit|cad-to-bim|documentation-automation|model-checking|tender-mep-clash-detection|custom-requests|process-automation|excel-reporting-automation|ai-automation|custom-automation)", destination: "/services/automation", permanent: true },
-      { source: "/work", destination: "/case-studies", permanent: true },
+      { source: "/services/:slug(revit-automation|revit-addins|dynamo-pyrevit|cad-to-bim|documentation-automation|model-checking|tender-mep-clash-detection|custom-requests)", destination: "/services", permanent: true },
+      { source: "/services/:slug(automation|python-automation|ai-development|process-automation|excel-reporting-automation|ai-automation|custom-automation)", destination: "/services", permanent: true },
+      { source: "/services/:slug(web-development|mobile-app-development|backend-api-development|iot-hardware-development|systems-integration|cloud-deployment|seo|ui-ux-design)", destination: "/", permanent: true },
+      { source: "/case-studies", destination: "/", permanent: true },
+      { source: "/case-studies/:slug*", destination: "/", permanent: true },
+      { source: "/work", destination: "/", permanent: true },
+      { source: "/blog", destination: "/", permanent: true },
+      { source: "/blog/:slug*", destination: "/", permanent: true },
+      { source: "/guides", destination: "/", permanent: true },
+      { source: "/guides/:slug*", destination: "/", permanent: true },
     ];
   },
 

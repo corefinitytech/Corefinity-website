@@ -7,16 +7,13 @@ import Check from "./Check";
 import Select from "./Select";
 import { ArrowRight } from "./icons";
 import { trackEvent } from "@/lib/analytics";
+import { products } from "@/lib/products";
 import { site } from "@/lib/site";
 
 const projectTypes = [
-  "Website",
-  "Web app or portal",
-  "Mobile app",
-  "Backend or API",
-  "Automation",
-  "Revit automation",
-  "IoT or hardware software",
+  ...products.map((p) => p.name),
+  "Custom add-in or script",
+  "LOD 300 BIM modelling",
   "Something else",
 ];
 
@@ -24,7 +21,7 @@ const projectTypes = [
 const MAX_SPEC_BYTES = 4 * 1024 * 1024;
 
 const fieldClass =
-  "w-full rounded-2xl border border-black/10 bg-white px-4 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink/60 focus:border-accent focus:ring-2 focus:ring-accent/15";
+  "w-full rounded-2xl border border-black/10 bg-white px-4 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink/60 focus:border-copper-ink focus:ring-2 focus:ring-copper/25";
 
 const labelClass =
   "mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-ink/60";
@@ -83,14 +80,14 @@ export default function QuoteForm() {
 
   if (status === "sent") {
     return (
-      <div className="grid place-items-center rounded-3xl border border-black/[0.08] bg-white p-10 text-center">
+      <div className="grid place-items-center rounded-3xl border border-white/70 bg-white/80 backdrop-blur-xl p-10 text-center">
         <div>
-          <span className="mx-auto grid size-11 place-items-center rounded-full bg-accent text-white">
+          <span className="mx-auto grid size-11 place-items-center rounded-full bg-copper text-night">
             <Check className="size-5" />
           </span>
           <p className="mt-5 text-lg font-medium text-ink">Message received.</p>
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink/60">
-            We will read it and come back with a written scope.
+            We will read it and reply with how a pilot on your drawing would run.
           </p>
         </div>
       </div>
@@ -103,7 +100,7 @@ export default function QuoteForm() {
       /* content-start stops the grid stretching its rows when the column
          beside it runs taller, which is what opened the gaps between fields. */
       noValidate={false}
-      className="relative grid content-start gap-4 rounded-3xl border border-black/[0.08] bg-white p-6 sm:p-7"
+      className="relative grid content-start gap-4 rounded-3xl border border-white/70 bg-white/80 backdrop-blur-xl p-6 sm:p-7"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
@@ -135,7 +132,7 @@ export default function QuoteForm() {
 
       <Select
         name="projectType"
-        label="What do you need?"
+        label="Which product or service?"
         placeholder="Choose the closest match"
         options={projectTypes}
         required
@@ -167,31 +164,31 @@ export default function QuoteForm() {
           name="overview"
           rows={4}
           required
-          placeholder="What do you want to build, who will use it, and what should it work with?"
+          placeholder="What drawing or data do you have, and what should the Revit model contain?"
           className={fieldClass + " resize-none"}
         />
         <p className="mt-2 text-[12px] leading-relaxed text-ink/60">
-          Picked &ldquo;Something else&rdquo;? Describe it here. We agree the
-          scope together once the project is clear.
+          Picked &ldquo;Something else&rdquo;? Describe it here. We will say
+          whether it is something we can do.
         </p>
       </div>
 
       <div>
         <label className={labelClass} htmlFor="software">
-          Software and tools involved
+          Revit version and other software
         </label>
         <textarea
           id="software"
           name="software"
           rows={3}
-          placeholder="For example Shopify, a CRM, Excel, Revit, an ESP32 board."
+          placeholder="Revit 2024 to 2027, AutoCAD, a point cloud format."
           className={fieldClass + " resize-none"}
         />
       </div>
 
       <div>
         <label className={labelClass} htmlFor="spec">
-          Sample file{" "}
+          Drawing or sample file{" "}
           <span className="normal-case tracking-normal text-ink/65">
             (optional)
           </span>
@@ -205,7 +202,7 @@ export default function QuoteForm() {
           className="block w-full text-[13px] text-ink/70 file:mr-3 file:rounded-full file:border-0 file:bg-mist file:px-4 file:py-2 file:text-[13px] file:font-medium file:text-ink hover:file:bg-black/[0.06]"
         />
         <p className="mt-2 text-[12px] leading-relaxed text-ink/60">
-          A PDF, image or Word file, up to 4 MB, such as a brief, a sketch or a
+          A PDF, image or Word file, up to 4 MB, such as a sketch, a plan or a
           screenshot. For larger files, email us. We sign an NDA first if
           you need one.
         </p>
@@ -232,9 +229,9 @@ export default function QuoteForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="group mt-1 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ink px-7 text-[13px] font-medium text-white transition hover:bg-ink/85 disabled:opacity-60 sm:w-auto sm:justify-self-start"
+        className="group mt-1 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-copper px-7 text-[14px] font-semibold text-night transition hover:bg-[#f09a5a] disabled:opacity-60 sm:w-auto sm:justify-self-start"
       >
-        {status === "sending" ? "Sending…" : "Send to an engineer"}
+        {status === "sending" ? "Sending…" : "Send, and book a pilot"}
         <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
       </button>
     </form>
