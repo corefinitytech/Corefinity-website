@@ -3,7 +3,7 @@ import Link from "next/link";
 import Brand from "./Brand";
 import ConsentReset from "./ConsentReset";
 import { SocialIcon } from "./SocialIcons";
-import { products } from "@/lib/products";
+import { productsByPriority } from "@/lib/products";
 import { address, compatibility, site, socialLinks, whatsapp } from "@/lib/site";
 
 /**
@@ -12,9 +12,10 @@ import { address, compatibility, site, socialLinks, whatsapp } from "@/lib/site"
  * gives crawlers nothing to follow.
  */
 const sections = [
-  { label: "Products", href: "/products" },
-  { label: "Services", href: "/services" },
-  { label: "Process", href: "/process" },
+  { label: "Solutions", href: "/products" },
+  { label: "Demonstrations", href: "/demonstrations" },
+  { label: "How it works", href: "/process" },
+  { label: "Custom services", href: "/services" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -87,10 +88,10 @@ export default function Footer() {
 
             <div>
               <p className="text-[11px] uppercase tracking-[0.18em] text-ink/60">
-                Products
+                Solutions
               </p>
               <ul className="mt-4 grid gap-2.5">
-                {products.map((s) => (
+                {productsByPriority.map((s) => (
                   <li key={s.slug}>
                     <Link
                       href={`/products/${s.slug}`}
@@ -113,7 +114,7 @@ export default function Footer() {
                     href="/contact"
                     className="text-sm text-ink/60 transition hover:text-ink"
                   >
-                    Book a pilot
+                    Book an Assessment
                   </Link>
                 </li>
                 <li>

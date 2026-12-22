@@ -46,6 +46,7 @@ export default async function ProductPage({
     .map((s) => products.find((p) => p.slug === s))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
+  const roadmap = (product.capabilities ?? []).filter((c) => c.state === "planned");
   const url = `${siteUrl}/products/${product.slug}`;
   const schema = graph(
     {
@@ -68,7 +69,7 @@ export default async function ProductPage({
     },
     breadcrumbSchema([
       { name: "Home", path: "/" },
-      { name: "Products", path: "/products" },
+      { name: "Solutions", path: "/products" },
       { name: product.name, path: `/products/${product.slug}` },
     ]),
     {
@@ -87,13 +88,15 @@ export default async function ProductPage({
       <PageHero
         trail={[
           { name: "Home", href: "/" },
-          { name: "Products", href: "/products" },
+          { name: "Solutions", href: "/products" },
           { name: product.name, href: `/products/${product.slug}` },
         ]}
-        eyebrow="Product"
+        eyebrow="Solution"
         title={product.name}
         lead={product.lead}
-      />
+      >
+        <p className="mt-6 text-[14px] text-white/65">{product.revitVersions}</p>
+      </PageHero>
 
       <section className="px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-[1200px]">
@@ -151,12 +154,35 @@ export default async function ProductPage({
         </div>
       </section>
 
-      <Faq items={product.faqs} tone="mist" />
+      {roadmap.length > 0 && (
+        <section className="px-5 py-16 sm:px-8 sm:py-24">
+          <div className="mx-auto grid max-w-[1200px] gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <div>
+              <h2 className="font-display text-[clamp(2rem,3.6vw,2.9rem)] font-semibold tracking-[-0.02em] text-ink">
+                On the roadmap
+              </h2>
+              <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-graphite">
+                Being built and tested for {product.name}. Not part of what
+                is delivered today, and listed here only so you can plan.
+              </p>
+            </div>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {roadmap.map((c) => (
+                <li key={c.label} className="rounded-[24px] bg-mist p-5 text-[15px] leading-relaxed text-ink">
+                  {c.label}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      <Faq items={product.faqs} tone={roadmap.length > 0 ? "white" : "mist"} />
 
       <section className="px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-[1200px]">
           <h2 className="font-display text-[clamp(2rem,3.6vw,2.9rem)] font-semibold tracking-[-0.02em] text-ink">
-            Related products
+            Related solutions
           </h2>
           <Reveal className="mt-8 grid gap-6 sm:grid-cols-2">
             {related.map((p) => (
@@ -166,7 +192,7 @@ export default async function ProductPage({
         </div>
       </section>
 
-      <CtaBand name={product.name} />
+      <CtaBand name={product.name} solution={product.slug} />
       <JsonLd schema={schema} />
     </main>
   );

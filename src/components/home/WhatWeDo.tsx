@@ -14,7 +14,7 @@ const pillars = [
   },
   {
     title: "The engineer approves",
-    body: "Nothing leaves our hands until an engineer has reviewed it. The tool does the repetition, the person decides.",
+    body: "Every output is reviewable and exceptions are flagged. The tool does the repetition, and your engineers keep the approval.",
   },
 ];
 

@@ -10,13 +10,13 @@ import { processSteps, supportTerms } from "@/lib/process";
 import { breadcrumbSchema, graph } from "@/lib/schema";
 
 const description =
-  "How a CoreFinity Tech project runs: a pilot on one of your drawings, a measurement against your own way of working, and a rollout only if it earns one.";
+  "How CoreFinity Tech works: a free assessment, a scoped pilot on your own sample, validation against your current process, then deployment and ongoing improvement.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Revit automation process: pilot to rollout",
+  title: "How it works: assessment to deployment",
   description,
   path: "/process",
-  keywords: ["Revit automation pilot","BIM automation rollout"],
+  keywords: ["BIM automation assessment","Revit automation pilot","BIM automation subscription"],
 });
 
 export default function ProcessPage() {
@@ -25,11 +25,11 @@ export default function ProcessPage() {
       <PageHero
         trail={[
           { name: "Home", href: "/" },
-          { name: "Process", href: "/process" },
+          { name: "How it works", href: "/process" },
         ]}
-        eyebrow="Process"
-        title="Pilot, measure, rollout."
-        lead="You never buy on a promise. We run the product on one of your drawings, you measure it yourself, and a rollout happens only if it earned one."
+        eyebrow="How it works"
+        title="Measure before you commit."
+        lead="An assessment first, then a scoped pilot on your own sample, validated against how your team works today. A rollout happens only if the numbers earn one."
       />
 
       <section className="px-5 py-16 sm:px-8 sm:py-24">
@@ -66,12 +66,12 @@ export default function ProcessPage() {
         </p>
       </section>
 
-      <CtaBand name="the product you need" />
+      <CtaBand />
       <JsonLd
         schema={graph(
           breadcrumbSchema([
             { name: "Home", path: "/" },
-            { name: "Process", path: "/process" },
+            { name: "How it works", path: "/process" },
           ]),
         )}
       />

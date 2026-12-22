@@ -24,6 +24,7 @@ const routes: {
     changeFrequency: "monthly" as const,
     lastModified: content,
   })),
+  { path: "/demonstrations", priority: 0.7, changeFrequency: "monthly", lastModified: content },
   { path: "/services", priority: 0.8, changeFrequency: "monthly", lastModified: content },
   { path: "/process", priority: 0.7, changeFrequency: "monthly", lastModified: content },
   { path: "/about", priority: 0.7, changeFrequency: "monthly", lastModified: content },

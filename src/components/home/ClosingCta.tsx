@@ -11,11 +11,11 @@ export default function ClosingCta() {
         />
         <div className="relative">
           <h2 className="max-w-3xl font-display text-[clamp(2.4rem,5vw,4.2rem)] font-semibold leading-[1.04]">
-            Send one drawing. <em className="text-sky">See it built in Revit.</em>
+            Find out what your team can <em className="text-sky">stop repeating.</em>
           </h2>
           <p className="mt-6 max-w-xl text-[16.5px] leading-relaxed text-white/75">
-            A pilot runs on a real drawing of yours, in your template, with an
-            engineer. You measure it, then decide. {compatibility.revit},{" "}
+            Start with a free assessment, then a scoped pilot on your own
+            sample. You measure it, then decide. {compatibility.revit}.{" "}
             {compatibility.support}.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">

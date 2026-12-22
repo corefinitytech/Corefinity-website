@@ -209,7 +209,7 @@ function Dwg() {
   );
 }
 
-function Hvac() {
+function Hvac({ label = "ASHRAE 62.1 · RTS" }: { label?: string | null } = {}) {
   const p = iso(130, 124, 15);
   const shell = room(6, 4, 2.7, 0).slice(0, 3);
   const duct = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number): BoxSpec => ({ x0, y0, z0, x1, y1, z1, c: TONE.duct, stroke: "#a8622a", sw: 0.8 });
@@ -238,7 +238,47 @@ function Hvac() {
         const a = p(x, 1.25, 2.28);
         return <path key={x} d={`M${a[0] - 3} ${a[1] - 2}l4 2l-4 2`} stroke="#fff" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />;
       })}
-      <text x="36" y="228" fontSize="8.5" fill={B} className="font-mono">ASHRAE 62.1 · RTS</text>
+      {label && (
+        <text x="36" y="228" fontSize="8.5" fill={B} className="font-mono">{label}</text>
+      )}
+    </>
+  );
+}
+
+/**
+ * The HVAC model under review: the same scene, with issue pins on the
+ * elements that failed a check and a short issue list beside it.
+ */
+function HvacQa() {
+  const p = iso(130, 124, 15);
+  const pins: [number, number, number][] = [
+    [3.2, 3.45, 1.7],
+    [4.7, 1.25, 2.3],
+    [6.8, 1.3, 2.6],
+  ];
+  return (
+    <>
+      <Hvac label={null} />
+      {pins.map(([x, y, z], i) => {
+        const [sx, sy] = p(x, y, z);
+        return (
+          <g key={i}>
+            <line x1={sx} y1={sy} x2={sx} y2={sy - 14} stroke={C} strokeWidth="1" />
+            <circle cx={sx} cy={sy - 19} r="6" fill="#fff" stroke={C} strokeWidth="1.2" />
+            <text x={sx} y={sy - 16.2} fontSize="8" textAnchor="middle" fill={C} className="font-mono">{i + 1}</text>
+          </g>
+        );
+      })}
+      <g transform="translate(206 76)">
+        <rect width="78" height="52" rx="6" fill="#fff" stroke={INK} strokeOpacity="0.12" />
+        {[0, 1, 2].map((i) => (
+          <g key={i} transform={`translate(8 ${10 + i * 14})`}>
+            <circle cx="3" cy="0" r="3" fill="none" stroke={C} strokeWidth="1" />
+            <rect x="11" y="-2" width={i === 1 ? 40 : 52} height="4" rx="2" fill={INK} fillOpacity="0.14" />
+          </g>
+        ))}
+      </g>
+      <text x="36" y="228" fontSize="8.5" fill={C} className="font-mono">3 issues · by element</text>
     </>
   );
 }
@@ -392,6 +432,7 @@ const art: Record<string, () => JSX.Element> = {
   "sketch-to-bim": Sketch,
   "dwg-to-revit": Dwg,
   "hvac-builder": Hvac,
+  "hvac-qa-qc": HvacQa,
   "scan-to-bim": Scan,
   "family-generator": Family,
   "module-automation": Module,

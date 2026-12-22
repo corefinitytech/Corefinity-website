@@ -18,23 +18,23 @@ export const site = {
   email: "hello@corefinity.tech",
   founded: "2024",
   /** Used as the default <title> and in structured data. */
-  title: "CoreFinity Tech | Revit and BIM Automation, Islamabad",
+  title: "CoreFinity Tech | BIM & Revit Automation Partner for AEC Firms",
   /**
    * Other spellings people search for. The brand is "CoreFinity Tech" (as on
    * the Google Business Profile and social profiles); these variants let
    * search engines connect lower case and short forms to the same entity.
    */
   alternateNames: ["Corefinity Tech", "CoreFinity", "Corefinity"],
-  tagline: "Revit and BIM automation, checked and engineer approved",
+  tagline: "Your dedicated BIM automation partner",
   description:
-    "CoreFinity Tech in Islamabad builds Revit and BIM automation: drawings, sketches and scans become native Revit models, checked and engineer approved.",
+    "CoreFinity Tech is a BIM automation partner for AEC firms worldwide: Revit automation for modelling, documentation and QA, built around your own standards.",
   /** Short form for cards and structured data where long copy gets clipped. */
   shortDescription:
-    "CoreFinity Tech builds Revit and BIM automation: sketch, DWG and scan to BIM, HVAC and module tools. Deterministic, verified, engineer approved.",
+    "CoreFinity Tech is a dedicated BIM automation partner. Revit automation for repetitive modelling, documentation and QA, maintained and improved by subscription.",
   locale: "en_US",
   twitter: "@corefinity",
   /** Bump when page content changes; feeds sitemap lastModified. */
-  contentUpdated: "2026-12-21",
+  contentUpdated: "2026-12-22",
 } as const;
 
 /**
@@ -133,17 +133,20 @@ export const verification = {
   indexNowKey: process.env.INDEXNOW_KEY,
 } as const;
 
+/** Compatibility and commercial facts quoted across the site. */
+export const compatibility = {
+  /** Default range. Each product states its own in products.ts. */
+  revit: "Revit 2024 to 2027",
+  /** The commercial model: an ongoing subscription, not a support window. */
+  support: "Maintained and improved under a subscription",
+  cta: "Book an Assessment",
+} as const;
+
 /**
  * Analytics. Google Analytics 4 sets cookies and processes personal data, so
  * it is gated behind the analytics consent category and named explicitly on
  * the cookie policy. Changing this tool means changing that page too.
  */
-export const compatibility = {
-  revit: "Revit 2024 to 2027",
-  support: "30 days of support",
-  cta: "Run a pilot on one of your drawings",
-} as const;
-
 export const analytics = {
   gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID,
 } as const;

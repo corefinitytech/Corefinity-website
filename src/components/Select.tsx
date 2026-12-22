@@ -23,6 +23,7 @@ export default function Select({
   required = false,
   invalid = false,
   buttonRef,
+  defaultValue = "",
 }: {
   name: string;
   label: string;
@@ -32,9 +33,11 @@ export default function Select({
   /** Set by the form when it has been submitted with this field empty. */
   invalid?: boolean;
   buttonRef?: React.Ref<HTMLButtonElement>;
+  /** Preselected option. Remount with a new key to change it later. */
+  defaultValue?: string;
 }) {
   const [open, setOpen] = useState(false);
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState(defaultValue);
   const [activeIndex, setActiveIndex] = useState(0);
   const rootRef = useRef<HTMLDivElement | null>(null);
   const listRef = useRef<HTMLUListElement | null>(null);

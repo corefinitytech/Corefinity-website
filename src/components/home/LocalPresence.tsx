@@ -14,7 +14,7 @@ export default function LocalPresence() {
             {site.name} is an engineering team in F-8 Markaz, Islamabad. We work
             with architecture, engineering and BIM firms in Islamabad and
             Rawalpindi, across Pakistan and worldwide. Files travel securely
-            and a pilot runs the same way wherever you are.
+            and an assessment runs the same way wherever you are.
           </p>
         </div>
         <address className="rounded-[28px] bg-mist p-8 not-italic">

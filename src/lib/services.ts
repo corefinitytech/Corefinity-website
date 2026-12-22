@@ -1,7 +1,8 @@
 import type { Faq } from "./faqs";
 
 /**
- * Custom work CoreFinity Tech does for BIM teams, apart from the six products.
+ * Custom work CoreFinity Tech does for BIM teams, scoped and priced apart
+ * from the subscribed products.
  * Used by the services page, structured data, the sitemap and llms.txt.
  */
 export type Service = {
@@ -17,7 +18,7 @@ export const services: Service[] = [
     slug: "custom-csharp-add-ins",
     name: "Custom C# add-ins",
     summary: "Revit add-ins written in C# on the Revit API, built around how your office works.",
-    body: "When a task is repeated across every project, an add-in puts it behind a ribbon button. We write it in C# on the Revit API, test it on your own template and hand over the source.",
+    body: "When a task is repeated across every project, an add-in puts it behind a ribbon button. We write it in C# on the Revit API and test it on your own template. Whether the source code transfers to you is agreed in the contract for that work.",
     examples: [
       "Batch place, rename or renumber elements",
       "Parameter and schedule tools",
@@ -77,6 +78,6 @@ export const servicesFaqs: Faq[] = [
   },
   {
     q: "Can CoreFinity Tech build a Revit add-in for our own workflow?",
-    a: "Yes. CoreFinity Tech writes C# add-ins on the Revit API for a specific office workflow, tests them on your template and hands over the source.",
+    a: "Yes. CoreFinity Tech writes C# add-ins on the Revit API for a specific office workflow and tests them on your template. Any transfer of source code is agreed in a separate contract for that commissioned work.",
   },
 ];

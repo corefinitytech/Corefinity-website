@@ -10,7 +10,6 @@ import { Button } from "@/components/ui";
 import { servicesFaqs } from "@/lib/services";
 import { services } from "@/lib/services";
 import { breadcrumbSchema, graph } from "@/lib/schema";
-import { compatibility } from "@/lib/site";
 
 const description =
   "Custom Revit work: C# add-ins, Dynamo and pyRevit tools, documentation automation, model checking and LOD 300 BIM modelling, by engineers in Islamabad.";
@@ -31,8 +30,8 @@ export default function ServicesPage() {
           { name: "Services", href: "/services" },
         ]}
         eyebrow="Services"
-        title="Custom Revit work, when a product does not fit."
-        lead="Some tasks are particular to one office. We write the tool, the script or the check for it, or we model the building ourselves."
+        title="Custom automation, scoped separately."
+        lead="Some tasks are particular to one firm. We write the tool, the script or the check for it, or we model the building ourselves. Each piece of custom work is assessed and priced on its own."
       />
 
       <section className="px-5 py-16 sm:px-8 sm:py-24">
@@ -60,9 +59,10 @@ export default function ServicesPage() {
           ))}
           <li className="reveal-item flex flex-col justify-between rounded-3xl bg-navy p-7 text-white" style={{ "--i": 5 } as React.CSSProperties}>
             <p className="text-[16px] leading-relaxed text-white/80">
-              {compatibility.revit}. {compatibility.support} after delivery.
-              Tell us the task and we will say whether it is a product, a
-              custom tool or not something we can do.
+              Custom work is scoped and priced on its own, apart from any
+              subscription. Tell us the task and we will say whether a
+              subscribed product covers it, it needs a custom tool, or it is
+              not something we can do.
             </p>
             <div className="mt-8">
               <Button href="/contact" variant="light">Describe the task</Button>

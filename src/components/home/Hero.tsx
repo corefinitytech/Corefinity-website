@@ -26,14 +26,14 @@ export default function Hero() {
               Turn your drawings into <em className="text-sky">native Revit models.</em>
             </h1>
             <p className="mt-7 max-w-lg text-[16.5px] leading-relaxed text-white/75">
-              We turn a firm&rsquo;s drawings, sketches, scans and design data into
-              Revit models built to its own families and standards.
-              Deterministic and checked: every element is verified, and the
-              engineer approves.
+              A dedicated BIM automation partner for AEC firms. We turn
+              drawings, sketches, scans and design data into Revit models
+              built to your own families and standards, then maintain and
+              improve the automation as your work changes.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button href="/contact" variant="light">{compatibility.cta}</Button>
-              <Button href="/products" variant="glass">See the products</Button>
+              <Button href="/products" variant="glass">See the solutions</Button>
             </div>
           </div>
 

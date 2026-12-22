@@ -82,11 +82,65 @@ section[id] {
 .is-visible .gap-anim {
   animation-play-state: running;
 }
+/* A rule that draws itself across when its row is revealed. */
+.reveal-rule {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+.is-visible .reveal-rule {
+  transform: none;
+}
 @media (prefers-reduced-motion: reduce) {
-  .reveal-item {
+  .reveal-item,
+  .reveal-rule {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+/* Without script the observer never runs, so nothing may stay hidden. */
+@media (scripting: none) {
+  .reveal-item,
+  .reveal-rule {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Plan drawing (About). Each stroke has pathLength="1", so one keyframe drafts
+   any line. Labels and room fills fade in after their lines. Runs once, on
+   load, with no script; reduced motion shows the finished plan.
+--------------------------------------------------------------------------- */
+@keyframes plan-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes plan-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.plan-stage path,
+.plan-stage circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: plan-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0s) forwards;
+}
+.plan-fade {
+  opacity: 0;
+  animation: plan-fade 0.7s ease-out var(--d, 0s) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .plan-stage path,
+  .plan-stage circle {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .plan-fade {
+    animation: none;
+    opacity: 1;
   }
 }
 

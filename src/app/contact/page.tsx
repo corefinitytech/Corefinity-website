@@ -13,15 +13,15 @@ import {
   whatsapp,
 } from "@/lib/site";
 
-const title = "Contact: book a Revit automation pilot";
+const title = "Book a BIM automation assessment";
 const description =
-  "Send CoreFinity Tech one drawing and we run a pilot on it. Email, WhatsApp or the form. Revit 2024 to 2027, with 30 days of support.";
+  "Book a free BIM automation assessment with CoreFinity Tech. Tell us your Revit workflow and we will show what can be automated. Email, WhatsApp or the form.";
 
 export const metadata: Metadata = pageMetadata({
   title: title,
   description,
   path: "/contact",
-  keywords: ["book a Revit pilot","contact BIM automation","Revit automation quote"],
+  keywords: ["BIM automation assessment","contact BIM automation","Revit automation consultation"],
 });
 
 export default function ContactPage() {
@@ -33,8 +33,8 @@ export default function ContactPage() {
           { name: "Contact", href: "/contact" },
         ]}
         eyebrow="Contact"
-        title={compatibility.cta + "."}
-        lead="Tell us what you have and which product fits. We reply within one business day with how the pilot would run."
+        title="Book an Assessment."
+        lead="Tell us about your team and the work that repeats. We reply within one business day with how an assessment, and then a scoped pilot, would run."
       />
 
       <section className="px-5 py-16 sm:px-8 sm:py-24">
@@ -77,7 +77,7 @@ export default function ContactPage() {
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-royal">What to expect</p>
               <ul className="mt-4 grid gap-3 text-[14.5px] leading-relaxed text-white/80">
                 <li>{compatibility.revit}.</li>
-                <li>{compatibility.support} after delivery.</li>
+                <li>{compatibility.support}.</li>
                 <li>Your drawings stay confidential. We sign an NDA first if you ask.</li>
               </ul>
             </div>

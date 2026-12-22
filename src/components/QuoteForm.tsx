@@ -1,13 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 
 import Check from "./Check";
 
 import Select from "./Select";
 import { ArrowRight } from "./icons";
 import { trackEvent } from "@/lib/analytics";
-import { products } from "@/lib/products";
+import { getProduct, products } from "@/lib/products";
 import { site } from "@/lib/site";
 
 const projectTypes = [
@@ -28,11 +28,29 @@ const labelClass =
 
 type Status = "idle" | "sending" | "sent" | "error";
 
+/**
+ * The query string, read without a Suspense boundary so the contact page can
+ * stay statically prerendered. Empty on the server, real after hydration.
+ */
+const noSubscribe = () => () => {};
+function useSearch() {
+  return useSyncExternalStore(
+    noSubscribe,
+    () => window.location.search,
+    () => "",
+  );
+}
+
 export default function QuoteForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [typeMissing, setTypeMissing] = useState(false);
   const typeRef = useRef<HTMLButtonElement | null>(null);
   const [specError, setSpecError] = useState<string | null>(null);
+  // A product page links here as /contact?solution=<slug>, so the visitor
+  // does not have to pick again the product they were just reading about.
+  const search = useSearch();
+  const preselected =
+    getProduct(new URLSearchParams(search).get("solution") ?? "")?.name ?? "";
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -87,7 +105,7 @@ export default function QuoteForm() {
           </span>
           <p className="mt-5 text-lg font-medium text-ink">Message received.</p>
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink/60">
-            We will read it and reply with how a pilot on your drawing would run.
+            We will read it and reply within one business day about your assessment.
           </p>
         </div>
       </div>
@@ -131,6 +149,8 @@ export default function QuoteForm() {
       </div>
 
       <Select
+        key={preselected}
+        defaultValue={preselected}
         name="projectType"
         label="Which product or service?"
         placeholder="Choose the closest match"
@@ -231,7 +251,7 @@ export default function QuoteForm() {
         disabled={status === "sending"}
         className="group mt-1 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-royal px-7 text-[14px] font-semibold text-navy transition hover:bg-[#f09a5a] disabled:opacity-60 sm:w-auto sm:justify-self-start"
       >
-        {status === "sending" ? "Sending…" : "Send, and book a pilot"}
+        {status === "sending" ? "Sending…" : "Send, and book an assessment"}
         <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
       </button>
     </form>

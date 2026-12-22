@@ -1,29 +1,48 @@
 import type { Faq } from "./faqs";
 
 /**
- * The six CoreFinity Tech products. One source for the product pages, the
- * home page, the sitemap, structured data and llms.txt, so they cannot drift.
+ * The CoreFinity Tech automation catalog. One source for the product pages,
+ * the home page, the sitemap, structured data and llms.txt, so they cannot
+ * drift.
  *
- * Status is the honest state of each product today:
- *   available      : delivered to clients now
- *   pilot          : works on real drawings, run as a supervised pilot
- *   in-development : being built, not yet offered as a finished product
- * Change a status here and every surface follows. Never raise one to flatter
- * the page.
+ * Readiness is the state of each product, and only the owner can raise it:
+ *   available        : ready to deploy for a client
+ *   pilot-available  : runs on real drawings as a scoped pilot
+ *   private-beta     : offered to invited firms only, limits disclosed
+ *   in-development   : being built, not offered yet
+ *   assisted-service : delivered by our team, with automation inside
+ * Every product carries who approved its status and when. Change a status
+ * here and every surface follows. Never raise one to flatter the page.
  */
-export type ProductStatus = "available" | "pilot" | "in-development";
+export type ProductStatus =
+  | "available"
+  | "pilot-available"
+  | "private-beta"
+  | "in-development"
+  | "assisted-service";
 
 export const statusLabel: Record<ProductStatus, string> = {
   available: "Available",
-  pilot: "Pilot",
+  "pilot-available": "Pilot available",
+  "private-beta": "Private beta",
   "in-development": "In development",
+  "assisted-service": "Available as a service",
 };
 
 export const statusNote: Record<ProductStatus, string> = {
-  available: "Delivered to clients today.",
-  pilot: "Runs on real drawings as a supervised pilot with an engineer.",
+  available: "Ready to deploy. Rolled out after an assessment and a scoped pilot.",
+  "pilot-available": "Runs on real drawings as a scoped pilot before any rollout.",
+  "private-beta": "Offered to invited firms, with its limits stated up front.",
   "in-development": "Being built. Not yet offered as a finished product.",
+  "assisted-service":
+    "Delivered by our team, with automation doing the repetitive work.",
 };
+
+/**
+ * A capability is either validated (shown as what the product does) or
+ * planned (shown on the roadmap). Promoting one is a one word change.
+ */
+export type Capability = { label: string; state: "validated" | "planned" };
 
 export type Product = {
   slug: string;
@@ -31,6 +50,17 @@ export type Product = {
   /** Short label for the navigation. */
   navLabel: string;
   status: ProductStatus;
+  /** Who raised the status to what it is, and when. Owner only. */
+  statusApproved: { by: string; on: string };
+  /**
+   * Position among the homepage flagships, lowest first. Products without
+   * one are listed on the solutions overview only.
+   */
+  featured?: number;
+  /** Revit versions confirmed for this product, written as a range. */
+  revitVersions: string;
+  /** Roadmap items, shown apart from what the product does today. */
+  capabilities?: Capability[];
   /** Page title, 42 characters or fewer, the site name is appended. */
   title: string;
   /** Meta description, 70 to 160 characters. */
@@ -47,14 +77,16 @@ export type Product = {
   related: string[];
 };
 
-export const productCta = "Run a pilot on one of your drawings";
+export const productCta = "Book an Assessment";
 
 export const products: Product[] = [
   {
     slug: "sketch-to-bim",
     name: "Sketch to BIM",
     navLabel: "Sketch to BIM",
-    status: "pilot",
+    status: "available",
+    statusApproved: { by: "Owner", on: "2026-12-22" },
+    revitVersions: "Revit 2024 to 2027",
     title: "Sketch to BIM: sketches to Revit models",
     description:
       "Turn a hand sketch, photo or PDF plan into native Revit walls, doors, windows and rooms, checked and approved by an engineer.",
@@ -91,7 +123,7 @@ export const products: Product[] = [
       "The result is only as clear as the drawing. Faint pencil lines or heavy shadows in a photo need correcting in the editor.",
       "It builds architectural elements. Structure, services and furniture are not part of it.",
       "Dimensions need one confirmed reference. A sketch with no scale cannot be built to size.",
-      "Every model is approved by an engineer before it leaves our hands.",
+      "Your engineer reviews and approves every model before it is issued.",
     ],
     faqs: [
       {
@@ -118,6 +150,22 @@ export const products: Product[] = [
     name: "DWG to Revit Converter",
     navLabel: "DWG to Revit",
     status: "available",
+    statusApproved: { by: "Owner", on: "2026-12-22" },
+    revitVersions: "Revit 2024 to 2027",
+    featured: 1,
+    // The V2 multi view upgrade. These stay planned until the owner supplies
+    // test evidence; "Plan drawings only" stays in the limits until then.
+    capabilities: [
+      { label: "Several CAD files and several drawings in one file", state: "planned" },
+      { label: "Elevation and section recognition", state: "planned" },
+      { label: "Roof and reflected ceiling plan recognition", state: "planned" },
+      { label: "Shared levels and grids across drawings", state: "planned" },
+      { label: "Optional BIM Execution Plan and project defaults", state: "planned" },
+      { label: "CAD layer and block mapping to your own families", state: "planned" },
+      { label: "Variable height walls and non rectangular wall profiles", state: "planned" },
+      { label: "Roofs, floors and slabs", state: "planned" },
+      { label: "Source to model validation with exception led review", state: "planned" },
+    ],
     title: "DWG to Revit Converter for plans",
     description:
       "Convert a plan DWG into native Revit grids, levels, walls, columns, doors, windows, slabs and rooms, with a layer map and a QA check report.",
@@ -177,7 +225,7 @@ export const products: Product[] = [
       },
       {
         q: "Which Revit versions does the DWG to Revit Converter support?",
-        a: "The DWG to Revit Converter supports Revit 2024 to 2027. Support is included for 30 days after delivery.",
+        a: "The DWG to Revit Converter supports Revit 2024 to 2027. Maintenance and compatible updates are included with a subscription.",
       },
     ],
     related: ["sketch-to-bim", "scan-to-bim"],
@@ -186,7 +234,10 @@ export const products: Product[] = [
     slug: "hvac-builder",
     name: "HVAC Builder",
     navLabel: "HVAC Builder",
-    status: "in-development",
+    status: "available",
+    statusApproved: { by: "Owner", on: "2026-12-22" },
+    revitVersions: "Revit 2024 to 2027",
+    featured: 2,
     title: "HVAC Builder for Revit",
     description:
       "Build ASHRAE 62.1 ventilation, RTS cooling loads, terminals, AHUs and equal friction sized ducts in Revit from an architect's model and a design basis.",
@@ -231,8 +282,8 @@ export const products: Product[] = [
     ],
     faqs: [
       {
-        q: "What will HVAC Builder produce?",
-        a: "HVAC Builder will produce ASHRAE 62.1 ventilation, RTS cooling loads, terminals, air handling units and equal friction sized ducts, built in the Revit model.",
+        q: "What does HVAC Builder produce?",
+        a: "HVAC Builder produces ASHRAE 62.1 ventilation, RTS cooling loads, terminals, air handling units and equal friction sized ducts, built in the Revit model.",
       },
       {
         q: "What does HVAC Builder need as input?",
@@ -247,13 +298,77 @@ export const products: Product[] = [
         a: "No. HVAC Builder does the repetitive calculation and modelling, and the engineer reviews and approves the design.",
       },
     ],
-    related: ["dwg-to-revit", "module-automation"],
+    related: ["hvac-qa-qc", "dwg-to-revit"],
+  },
+  {
+    slug: "hvac-qa-qc",
+    name: "HVAC QA/QC",
+    navLabel: "HVAC QA/QC",
+    status: "available",
+    statusApproved: { by: "Owner", on: "2026-12-22" },
+    revitVersions: "Revit 2024 to 2027",
+    featured: 3,
+    title: "HVAC QA/QC: Revit model checking",
+    description:
+      "Review an existing HVAC Revit model against agreed rules and your project checklist, with every issue listed by element and location for the engineer.",
+    summary:
+      "An existing HVAC model is checked against agreed rules and your project checklist, and every issue is listed by element.",
+    lead: "HVAC QA/QC reviews an HVAC model that already exists in Revit. It runs the rules agreed for your project and your own checklist over the model, and lists every issue with the element and where it is, so the engineer spends review time on decisions rather than on searching.",
+    input: {
+      title: "What goes in",
+      items: ["HVAC Revit model", "Agreed rule set", "Your project checklist"],
+    },
+    output: {
+      title: "What comes out",
+      items: ["Issue list by element", "Location of each issue", "Review summary"],
+    },
+    steps: [
+      {
+        title: "Agree the rules",
+        body: "We set up the checks for your project with you: the rule set that applies and the items on your own checklist.",
+      },
+      {
+        title: "Run the review",
+        body: "The checks run over the HVAC model and each element is tested against the rules that apply to it.",
+      },
+      {
+        title: "Read the issue list",
+        body: "Each issue is listed with the element, the rule it failed and where it is in the model, so it can be found in one click.",
+      },
+      {
+        title: "Engineer decides",
+        body: "The engineer reviews each issue, fixes what needs fixing and signs off the model under their own responsibility.",
+      },
+    ],
+    limits: [
+      "It checks the rules agreed for your project. A check that was not set up is not run.",
+      "Regional codes and standards are applied only where they have been configured and verified for your project.",
+      "It supports the engineer's review. It does not replace their judgement or their sign off.",
+      "Results follow the model. Missing parameters or unconnected elements are reported, not guessed.",
+    ],
+    faqs: [
+      {
+        q: "What does HVAC QA/QC check?",
+        a: "HVAC QA/QC checks an existing HVAC Revit model against the rule set agreed for the project and the firm's own checklist. Each issue is listed with the element and its location.",
+      },
+      {
+        q: "Can HVAC QA/QC use our own project checklist?",
+        a: "Yes. HVAC QA/QC is set up with the firm's own checklist alongside the agreed rule set, so the review matches how the firm already checks its models.",
+      },
+      {
+        q: "Does HVAC QA/QC certify compliance with a building code?",
+        a: "No. HVAC QA/QC flags issues against the rules that were configured, and a qualified engineer remains responsible for compliance and sign off.",
+      },
+    ],
+    related: ["hvac-builder", "dwg-to-revit"],
   },
   {
     slug: "scan-to-bim",
     name: "Scan to BIM",
     navLabel: "Scan to BIM",
-    status: "available",
+    status: "assisted-service",
+    statusApproved: { by: "Owner", on: "2026-12-22" },
+    revitVersions: "Revit 2024 to 2027",
     title: "Scan to BIM: point cloud to Revit model",
     description:
       "As built Revit models from point cloud scans at LOD 200 to 400, delivered as a service. A pipe finder automation is in development.",
@@ -320,7 +435,9 @@ export const products: Product[] = [
     slug: "family-generator",
     name: "Image to Revit Family Generator",
     navLabel: "Family Generator",
-    status: "in-development",
+    status: "available",
+    statusApproved: { by: "Owner", on: "2026-12-22" },
+    revitVersions: "Revit 2024 to 2027",
     title: "Image to Revit Family Generator",
     description:
       "Generate a parametric Revit family (.rfa) from an image of a product or fixture, so a library object does not have to be modelled by hand.",
@@ -369,13 +486,14 @@ export const products: Product[] = [
       },
     ],
     related: ["scan-to-bim", "module-automation"],
-    // TODO: product description pending from the team. Copy is minimal until it arrives.
   },
   {
     slug: "module-automation",
     name: "Module Automation",
     navLabel: "Module automation",
-    status: "pilot",
+    status: "available",
+    statusApproved: { by: "Owner", on: "2026-12-22" },
+    revitVersions: "Revit 2024 to 2027",
     title: "Module Automation for Revit",
     description:
       "Place a standard room, such as a toilet, in Revit with its fixtures and sheets in one click, built to your own families and standards.",
@@ -430,6 +548,11 @@ export const products: Product[] = [
     related: ["sketch-to-bim", "hvac-builder"],
   },
 ];
+
+/** Flagships first, in their set order, then the rest as listed. */
+export const productsByPriority = [...products].sort(
+  (a, b) => (a.featured ?? 99) - (b.featured ?? 99),
+);
 
 export function getProduct(slug: string) {
   return products.find((p) => p.slug === slug);

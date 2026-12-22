@@ -1,5 +1,5 @@
 import { faqs } from "@/lib/faqs";
-import { products, productCta } from "@/lib/products";
+import { products, productCta, statusLabel, statusNote } from "@/lib/products";
 import { services } from "@/lib/services";
 import { site, siteUrl } from "@/lib/site";
 
@@ -13,7 +13,7 @@ export function GET() {
   const L: string[] = [];
   L.push(`# ${site.name}: full text`, "", `> ${site.description}`, "", `Website: ${siteUrl}`, "");
 
-  L.push("## Products", "");
+  L.push("## Solutions", "");
   for (const p of products) {
     L.push(
       `### ${p.name}`,
@@ -21,6 +21,9 @@ export function GET() {
       `Source: ${siteUrl}/products/${p.slug}`,
       "",
       p.lead,
+      "",
+      `Status: ${statusLabel[p.status]}. ${statusNote[p.status]}`,
+      `Revit: ${p.revitVersions}.`,
       "",
       `Input: ${p.input.items.join(", ")}.`,
       `Output: ${p.output.items.join(", ")}.`,

@@ -10,16 +10,16 @@ export default function ProcessStrip() {
         <div className="flex flex-col justify-between">
           <div>
             <h2 className="font-display text-[clamp(2.2rem,4vw,3.3rem)] font-semibold leading-[1.06]">
-              Our <em className="text-sky">process</em>
+              How it <em className="text-sky">works</em>
             </h2>
             <p className="mt-5 max-w-sm text-[15.5px] leading-relaxed text-white/75">
-              You never buy on a promise. We run a product on one of your
-              drawings, you measure it, and a rollout happens only if it
-              earned one.
+              Measure before you commit. We start with an assessment, run a
+              scoped pilot on your own sample, and validate it against how
+              your team works today.
             </p>
           </div>
           <div className="mt-8">
-            <Button href="/process" variant="light">How a pilot runs</Button>
+            <Button href="/process" variant="light">How it works</Button>
           </div>
         </div>
 
