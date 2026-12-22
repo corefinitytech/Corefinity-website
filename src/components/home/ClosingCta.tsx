@@ -3,28 +3,30 @@ import { compatibility, site, whatsapp } from "@/lib/site";
 
 export default function ClosingCta() {
   return (
-    <section className="relative overflow-hidden bg-night px-5 py-24 text-white sm:px-8 sm:py-32">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_90%_at_50%_120%,rgba(229,138,71,0.3),transparent_70%)]"
-      />
-      <div className="relative mx-auto max-w-[1200px]">
-        <h2 className="max-w-3xl font-display text-[clamp(2rem,4.6vw,3.8rem)] font-light leading-[1.04] tracking-[-0.025em]">
-          Send one drawing. See it built in Revit.
-        </h2>
-        <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/70">
-          A pilot runs on a real drawing of yours, in your template, with an
-          engineer. You measure it, then decide. {compatibility.revit}.{" "}
-          {compatibility.support}.
-        </p>
-        <div className="mt-9 flex flex-wrap items-center gap-4">
-          <Button href="/contact">{compatibility.cta}</Button>
-          <a href={`mailto:${site.email}`} className="text-[15px] text-white/80 underline-offset-4 hover:text-white hover:underline">
-            {site.email}
-          </a>
-          <a href={whatsapp.href} className="text-[15px] text-white/80 underline-offset-4 hover:text-white hover:underline">
-            WhatsApp {whatsapp.display}
-          </a>
+    <section className="px-3 pb-6 pt-6 sm:px-6">
+      <div className="relative mx-auto max-w-[1240px] overflow-hidden rounded-[32px] bg-[linear-gradient(120deg,#0a2140_0%,#0d2b4e_50%,#1d5b99_100%)] px-6 py-16 text-white sm:rounded-[44px] sm:px-14 sm:py-20">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -bottom-40 -right-24 size-[520px] rounded-full bg-[radial-gradient(circle,rgba(142,193,238,0.3),transparent_70%)]"
+        />
+        <div className="relative">
+          <h2 className="max-w-3xl font-display text-[clamp(2.4rem,5vw,4.2rem)] font-semibold leading-[1.04]">
+            Find out what your team can <em className="text-sky">stop repeating.</em>
+          </h2>
+          <p className="mt-6 max-w-xl text-[16.5px] leading-relaxed text-white/75">
+            Start with a free assessment, then a scoped pilot on your own
+            sample. You measure it, then decide. {compatibility.revit}.{" "}
+            {compatibility.support}.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Button href="/contact" variant="light">{compatibility.cta}</Button>
+            <a href={`mailto:${site.email}`} className="text-[15px] text-white/80 underline-offset-4 hover:text-white hover:underline">
+              {site.email}
+            </a>
+            <a href={whatsapp.href} className="text-[15px] text-white/80 underline-offset-4 hover:text-white hover:underline">
+              WhatsApp {whatsapp.display}
+            </a>
+          </div>
         </div>
       </div>
     </section>

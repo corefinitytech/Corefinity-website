@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Cormorant_Garamond, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -16,9 +16,11 @@ import { openGraphDefaults, site, siteUrl, verification } from "@/lib/site";
 
 import "./globals.css";
 
-const archivo = Archivo({
+const serif = Cormorant_Garamond({
   subsets: ["latin"],
-  variable: "--font-archivo",
+  weight: ["600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 });
 const plex = IBM_Plex_Sans({
@@ -91,7 +93,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07111d",
+  themeColor: "#0d2b4e",
   colorScheme: "light",
 };
 
@@ -99,7 +101,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${plex.variable} ${plexMono.variable}`}>
+    <html lang="en" className={`${serif.variable} ${plex.variable} ${plexMono.variable}`}>
       {/* Browser extensions (ColorZilla, Grammarly, password managers) inject
           attributes onto <body> before React hydrates. suppressHydrationWarning
           applies to this element only, so real mismatches inside the tree still

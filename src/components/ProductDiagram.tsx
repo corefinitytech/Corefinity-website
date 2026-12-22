@@ -28,7 +28,7 @@ export default function ProductDiagram({ product }: { product: Product }) {
 
   return (
     <Reveal>
-      <figure className="rounded-3xl border border-rule bg-paper p-5 sm:p-8">
+      <figure className="rounded-[28px] bg-mist p-5 sm:p-8">
         <div className="hidden sm:block">
           <svg
             viewBox={`0 0 800 ${height}`}
@@ -48,7 +48,7 @@ export default function ProductDiagram({ product }: { product: Product }) {
                 key={`i-${input.items[i]}`}
                 d={`M${BOX_W} ${y + BOX_H / 2} C ${BOX_W + 40} ${y + BOX_H / 2}, 290 ${mid}, 320 ${mid}`}
                 fill="none"
-                stroke="#a8561f"
+                stroke="#1e4f8a"
                 strokeWidth="1.4"
                 className="flow-line"
               />
@@ -58,7 +58,7 @@ export default function ProductDiagram({ product }: { product: Product }) {
                 key={`o-${output.items[i]}`}
                 d={`M480 ${mid} C 510 ${mid}, ${560 - 40} ${y + BOX_H / 2}, 560 ${y + BOX_H / 2}`}
                 fill="none"
-                stroke="#a8561f"
+                stroke="#1e4f8a"
                 strokeWidth="1.4"
                 className="flow-line"
               />
@@ -74,22 +74,22 @@ export default function ProductDiagram({ product }: { product: Product }) {
             ))}
 
             <g>
-              <rect x="320" y={mid - 56} width="160" height="112" rx="16" className="fill-night" />
-              <rect x="326" y={mid - 50} width="148" height="100" rx="12" fill="none" stroke="#e58a47" strokeOpacity="0.5" />
+              <rect x="320" y={mid - 56} width="160" height="112" rx="16" className="fill-navy" />
+              <rect x="326" y={mid - 50} width="148" height="100" rx="12" fill="none" stroke="#8ec1ee" strokeOpacity="0.5" />
               <text x="400" y={mid - 8} textAnchor="middle" fontSize="13" fontWeight="600" className="fill-white">
                 CoreFinity
               </text>
               <text x="400" y={mid + 12} textAnchor="middle" fontSize="11" className="fill-sky font-mono">
                 build and check
               </text>
-              <text x="400" y={mid + 32} textAnchor="middle" fontSize="11" className="fill-copper font-mono">
+              <text x="400" y={mid + 32} textAnchor="middle" fontSize="11" className="fill-white font-mono">
                 engineer approves
               </text>
             </g>
 
             {outs.map((y, i) => (
               <g key={`ob-${output.items[i]}`}>
-                <rect x="560" y={y} width={BOX_W} height={BOX_H} rx="10" className="fill-white stroke-copper-ink/40" />
+                <rect x="560" y={y} width={BOX_W} height={BOX_H} rx="10" className="fill-white stroke-royal-ink/40" />
                 <text x="574" y={y + BOX_H / 2 + 4} fontSize="12.5" className="fill-ink">
                   {output.items[i]}
                 </text>
@@ -100,10 +100,10 @@ export default function ProductDiagram({ product }: { product: Product }) {
 
         <div className="grid gap-5 sm:hidden">
           <DiagramList label="Input" items={input.items} />
-          <div className="rounded-2xl bg-night px-4 py-3 text-center">
+          <div className="rounded-2xl bg-navy px-4 py-3 text-center">
             <p className="text-[13px] font-semibold text-white">CoreFinity</p>
             <p className="mt-0.5 font-mono text-[11px] text-sky">build and check</p>
-            <p className="font-mono text-[11px] text-copper">engineer approves</p>
+            <p className="font-mono text-[11px] text-royal">engineer approves</p>
           </div>
           <DiagramList label="Output" items={output.items} accent />
         </div>
@@ -130,7 +130,7 @@ function DiagramList({
           <li
             key={it}
             className={`rounded-xl border bg-white px-3.5 py-2.5 text-[14px] text-ink ${
-              accent ? "border-copper-ink/40" : "border-rule"
+              accent ? "border-royal-ink/40" : "border-rule"
             }`}
           >
             {it}

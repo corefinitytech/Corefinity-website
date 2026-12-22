@@ -37,13 +37,13 @@ export default function ContactPage() {
         lead="Tell us about your team and the work that repeats. We reply within one business day with how an assessment, and then a scoped pilot, would run."
       />
 
-      <section className="bg-mist px-5 py-16 sm:px-8 sm:py-24">
+      <section className="px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto grid max-w-[1200px] gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14">
           <QuoteForm />
 
           <aside className="grid content-start gap-4">
-            <div className="rounded-3xl border border-white/70 bg-white/75 p-6 backdrop-blur-xl">
-              <h2 className="font-display text-[1.2rem] font-medium text-ink">Reach us directly</h2>
+            <div className="rounded-[28px] bg-mist p-6">
+              <h2 className="font-display text-[1.2rem] font-semibold text-ink">Reach us directly</h2>
               <dl className="mt-4 grid gap-4 text-[15px]">
                 <div>
                   <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-graphite">Email</dt>
@@ -73,8 +73,8 @@ export default function ContactPage() {
                 </div>
               </dl>
             </div>
-            <div className="rounded-3xl bg-night p-6 text-white">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-copper">What to expect</p>
+            <div className="rounded-3xl bg-navy p-6 text-white">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-royal">What to expect</p>
               <ul className="mt-4 grid gap-3 text-[14.5px] leading-relaxed text-white/80">
                 <li>{compatibility.revit}.</li>
                 <li>{compatibility.support}.</li>

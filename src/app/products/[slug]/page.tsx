@@ -7,9 +7,8 @@ import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import ProductTile from "@/components/ProductTile";
 import ProductDiagram from "@/components/ProductDiagram";
-import StatusChip from "@/components/StatusChip";
 import Reveal from "@/components/Reveal";
-import { getProduct, products, statusNote } from "@/lib/products";
+import { getProduct, products } from "@/lib/products";
 import { breadcrumbSchema, faqSchema, graph } from "@/lib/schema";
 import { pageMetadata } from "@/lib/meta";
 import { siteUrl } from "@/lib/site";
@@ -96,17 +95,12 @@ export default async function ProductPage({
         title={product.name}
         lead={product.lead}
       >
-        <p className="mt-6 flex flex-wrap items-center gap-3 text-[14px] text-graphite">
-          <StatusChip status={product.status} />
-          <span>{statusNote[product.status]}</span>
-          <span aria-hidden className="hidden sm:inline">&middot;</span>
-          <span>{product.revitVersions}</span>
-        </p>
+        <p className="mt-6 text-[14px] text-white/65">{product.revitVersions}</p>
       </PageHero>
 
       <section className="px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-[1200px]">
-          <h2 className="font-display text-[clamp(1.6rem,3vw,2.4rem)] font-light tracking-[-0.02em] text-ink">
+          <h2 className="font-display text-[clamp(2rem,3.6vw,2.9rem)] font-semibold tracking-[-0.02em] text-ink">
             What goes in, what comes out
           </h2>
           <div className="mt-8">
@@ -115,20 +109,20 @@ export default async function ProductPage({
         </div>
       </section>
 
-      <section className="bg-mist px-5 py-16 sm:px-8 sm:py-24">
+      <section className="px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-[1200px]">
-          <h2 className="font-display text-[clamp(1.6rem,3vw,2.4rem)] font-light tracking-[-0.02em] text-ink">
+          <h2 className="font-display text-[clamp(2rem,3.6vw,2.9rem)] font-semibold tracking-[-0.02em] text-ink">
             How it works
           </h2>
           <Reveal as="ul" className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {product.steps.map((s, i) => (
               <li
                 key={s.title}
-                className="reveal-item rounded-3xl border border-white/70 bg-white/75 p-6 backdrop-blur-xl"
+                className="reveal-item rounded-[28px] bg-mist p-6"
                 style={{ "--i": i } as React.CSSProperties}
               >
-                <p className="font-mono text-[12px] text-copper-ink">0{i + 1}</p>
-                <h3 className="mt-5 font-display text-[1.2rem] font-medium text-ink">{s.title}</h3>
+                <p className="font-mono text-[12px] text-royal-ink">0{i + 1}</p>
+                <h3 className="mt-5 font-display text-[1.2rem] font-semibold text-ink">{s.title}</h3>
                 <p className="mt-2 text-[14.5px] leading-relaxed text-graphite">{s.body}</p>
               </li>
             ))}
@@ -139,7 +133,7 @@ export default async function ProductPage({
       <section className="px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto grid max-w-[1200px] gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
-            <h2 className="font-display text-[clamp(1.6rem,3vw,2.4rem)] font-light tracking-[-0.02em] text-ink">
+            <h2 className="font-display text-[clamp(2rem,3.6vw,2.9rem)] font-semibold tracking-[-0.02em] text-ink">
               Limits
             </h2>
             <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-graphite">
@@ -152,7 +146,7 @@ export default async function ProductPage({
                 key={l}
                 className="flex gap-4 border-t border-rule pt-4 text-[15.5px] leading-relaxed text-ink first:border-t-0 first:pt-0 lg:first:border-t lg:first:pt-4"
               >
-                <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-copper" />
+                <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-royal" />
                 {l}
               </li>
             ))}
@@ -161,10 +155,10 @@ export default async function ProductPage({
       </section>
 
       {roadmap.length > 0 && (
-        <section className="bg-mist px-5 py-16 sm:px-8 sm:py-24">
+        <section className="px-5 py-16 sm:px-8 sm:py-24">
           <div className="mx-auto grid max-w-[1200px] gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
-              <h2 className="font-display text-[clamp(1.6rem,3vw,2.4rem)] font-light tracking-[-0.02em] text-ink">
+              <h2 className="font-display text-[clamp(2rem,3.6vw,2.9rem)] font-semibold tracking-[-0.02em] text-ink">
                 On the roadmap
               </h2>
               <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-graphite">
@@ -174,13 +168,10 @@ export default async function ProductPage({
             </div>
             <ul className="grid gap-3 sm:grid-cols-2">
               {roadmap.map((c) => (
-                  <li
-                    key={c.label}
-                    className="rounded-2xl border border-white/70 bg-white/75 p-4 text-[15px] leading-relaxed text-ink"
-                  >
-                    {c.label}
-                  </li>
-                ))}
+                <li key={c.label} className="rounded-[24px] bg-mist p-5 text-[15px] leading-relaxed text-ink">
+                  {c.label}
+                </li>
+              ))}
             </ul>
           </div>
         </section>
@@ -190,7 +181,7 @@ export default async function ProductPage({
 
       <section className="px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-[1200px]">
-          <h2 className="font-display text-[clamp(1.6rem,3vw,2.4rem)] font-light tracking-[-0.02em] text-ink">
+          <h2 className="font-display text-[clamp(2rem,3.6vw,2.9rem)] font-semibold tracking-[-0.02em] text-ink">
             Related solutions
           </h2>
           <Reveal className="mt-8 grid gap-6 sm:grid-cols-2">

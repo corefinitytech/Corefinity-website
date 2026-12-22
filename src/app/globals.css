@@ -2,26 +2,25 @@
 
 @theme {
   --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-serif), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
-  --color-ink: #0f1722;
-  /* Cool grey blue section ground. */
-  --color-mist: #eceff3;
-  --color-paper: #f7f8fa;
-  --color-rule: #d5dbe3;
-  --color-graphite: #4a5565;
-  /* Night: the hero and the closing band. */
-  --color-night: #07111d;
-  --color-night-2: #0d1b2c;
-  /* Copper: the outline colour of the model. On light grounds use copper-ink. */
-  --color-copper: #e58a47;
-  --color-copper-ink: #a8561f;
-  /* Brand blue sampled from the CoreFinity mark. */
-  --color-accent: #2f7fd1;
-  --color-accent-ink: #1f63a8;
-  --color-deep: #174f8a;
-  --color-sky: #86c5ea;
+  --color-ink: #12161c;
+  --color-graphite: #5a6472;
+  /* Soft blue grey, for panels on the white page. */
+  --color-mist: #f2f5f9;
+  --color-paper: #ffffff;
+  --color-rule: #e1e6ed;
+  /* Navy: the hero card, feature cards and the closing card. */
+  --color-navy: #0d2b4e;
+  --color-navy-2: #14406f;
+  /* Royal blue: the italic accent words and small highlights. */
+  --color-royal: #2f6db5;
+  --color-royal-ink: #1e4f8a;
+  --color-accent: #2f6db5;
+  --color-accent-ink: #1e4f8a;
+  --color-deep: #0d2b4e;
+  --color-sky: #8ec1ee;
   --color-coral: #c93a26;
 }
 
@@ -165,10 +164,10 @@ section[id] {
   animation-play-state: running;
 }
 
-/* Hero progress segments: the stage being built is copper and shimmers. */
+/* Hero progress segments: the stage being built is royal and shimmers. */
 .hero-seg { transition: background-color 0.4s ease; }
 .hero-seg[data-active="true"] {
-  background-image: linear-gradient(90deg, #e58a47, #f3b07f, #e58a47);
+  background-image: linear-gradient(90deg, #8ec1ee, #ffffff, #8ec1ee);
   background-size: 200% 100%;
   animation: seg-shimmer 1s linear infinite;
 }

@@ -4,7 +4,6 @@ import Link from "next/link";
 import CtaBand from "@/components/CtaBand";
 import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
-import StatusChip from "@/components/StatusChip";
 import { demos, evidenceLabel } from "@/lib/demos";
 import { pageMetadata } from "@/lib/meta";
 import { products } from "@/lib/products";
@@ -38,11 +37,11 @@ export default function DemonstrationsPage() {
         lead="Each demonstration states what it covers, what went in, what came out and where it stops, and whether it is an internal test, a project pilot or an approved case study."
       />
 
-      <section className="bg-mist px-5 py-16 sm:px-8 sm:py-24">
+      <section className="px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-[1200px]">
           {demos.length === 0 ? (
-            <div className="rounded-3xl border border-white/70 bg-white/75 p-7 backdrop-blur-xl sm:p-9">
-              <h2 className="font-display text-[clamp(1.5rem,2.6vw,2.1rem)] font-light tracking-[-0.02em] text-ink">
+            <div className="rounded-[28px] bg-mist p-7 sm:p-9">
+              <h2 className="font-display text-[clamp(1.7rem,2.8vw,2.3rem)] font-semibold tracking-[-0.01em] text-ink">
                 Recordings are being prepared.
               </h2>
               <p className="mt-4 max-w-2xl text-[15.5px] leading-relaxed text-graphite">
@@ -55,11 +54,10 @@ export default function DemonstrationsPage() {
                 {products.map((p) => (
                   <li
                     key={p.slug}
-                    className="flex flex-col justify-between gap-4 rounded-2xl border border-rule bg-white p-5"
+                    className="flex flex-col justify-between gap-4 rounded-[24px] bg-white p-5"
                   >
                     <div>
-                      <StatusChip status={p.status} />
-                      <p className="mt-3 font-display text-[1.1rem] font-medium text-ink">
+                      <p className="font-display text-[1.3rem] font-semibold text-ink">
                         {p.name}
                       </p>
                     </div>
@@ -72,7 +70,7 @@ export default function DemonstrationsPage() {
                       </Link>
                       <Link
                         href={`/contact?solution=${p.slug}`}
-                        className="font-medium text-copper-ink underline-offset-4 hover:underline"
+                        className="font-medium text-royal-ink underline-offset-4 hover:underline"
                       >
                         Ask for a walkthrough
                       </Link>
@@ -84,11 +82,11 @@ export default function DemonstrationsPage() {
           ) : (
             <ul className="grid gap-6 md:grid-cols-2">
               {demos.map((d) => (
-                <li key={d.id} className="rounded-3xl border border-white/70 bg-white/75 p-6">
+                <li key={d.id} className="rounded-[28px] bg-mist p-6">
                   <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-graphite">
                     {evidenceLabel[d.evidence]}
                   </p>
-                  <h2 className="mt-2 font-display text-[1.3rem] font-medium text-ink">{d.title}</h2>
+                  <h2 className="mt-2 font-display text-[1.4rem] font-semibold text-ink">{d.title}</h2>
                   <p className="mt-2 text-[15px] leading-relaxed text-graphite">{d.scope}</p>
                 </li>
               ))}

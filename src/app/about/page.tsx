@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/meta";
 
 import CtaBand from "@/components/CtaBand";
 import JsonLd from "@/components/JsonLd";
-import { Breadcrumbs } from "@/components/PageHeading";
+import PageHero from "@/components/PageHero";
 import PlanDrawing from "@/components/PlanDrawing";
 import Reveal from "@/components/Reveal";
 import { SocialIcon } from "@/components/SocialIcons";
@@ -70,80 +70,80 @@ const expertise = [
 ];
 
 const sectionTitle =
-  "font-display text-[clamp(1.9rem,3.6vw,3rem)] font-light leading-[1.06] tracking-[-0.025em]";
+  "font-display text-[clamp(2rem,3.6vw,2.9rem)] font-semibold leading-[1.06] tracking-[-0.02em]";
 
 export default function AboutPage() {
   return (
     <main id="main">
-      <header className="relative overflow-hidden bg-paper px-5 pb-16 pt-32 text-ink sm:px-8 sm:pb-24 sm:pt-40">
-        <div className="relative mx-auto max-w-[1200px]">
-          <Breadcrumbs
-            trail={[
-              { name: "Home", href: "/" },
-              { name: "About", href: "/about" },
-            ]}
-          />
-          <div className="mt-10 grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
-            <div>
-              <h1 className="font-display text-[clamp(2.4rem,5.2vw,4.3rem)] font-light leading-[1.03] tracking-[-0.03em]">
-                We automate the BIM work your team repeats.
-              </h1>
-              <p className="mt-7 max-w-xl text-[17px] leading-relaxed text-graphite">
-                {site.name} is a small team of engineers building Revit and BIM
-                automation for architecture, engineering and construction
-                firms. We configure it to how each firm already works, then
-                stay to maintain and improve it.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-                <TextLink href="/products">See the solutions</TextLink>
-                <TextLink href="/process">How we work with you</TextLink>
-              </div>
-            </div>
-            <PlanDrawing className="mx-auto max-w-[560px]" />
-          </div>
+      <PageHero
+        trail={[
+          { name: "Home", href: "/" },
+          { name: "About", href: "/about" },
+        ]}
+        eyebrow="About"
+        title="We automate the BIM work your team repeats."
+        lead={
+          <>
+            {site.name} is a small team of engineers building Revit and BIM
+            automation for architecture, engineering and construction firms.
+            We configure it to how each firm already works, then stay to
+            maintain and improve it.
+          </>
+        }
+      >
+        <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 [&_a]:!text-white">
+          <TextLink href="/products">See the solutions</TextLink>
+          <TextLink href="/process">How we work with you</TextLink>
         </div>
-      </header>
+      </PageHero>
 
-      {/* Why the company exists, in one statement and its explanation. */}
-      <section className="border-t border-rule px-5 py-20 sm:px-8 sm:py-28">
-        <div className="mx-auto grid max-w-[1200px] gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-          <p className="font-display text-[clamp(1.6rem,3vw,2.4rem)] font-light leading-[1.18] tracking-[-0.02em] text-ink">
-            Most of the hours in a BIM project go into work that has been done
-            before.
-          </p>
-          <div className="grid gap-5 text-[16px] leading-relaxed text-graphite">
-            <p>
-              Redrawing plans that already exist as CAD. Placing the same rooms
-              with the same fixtures. Checking the same things before every
-              issue. It is skilled work, and it keeps skilled people from the
-              decisions only they can make.
+      {/* Why the company exists, beside a plan that drafts itself. */}
+      <section className="px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto grid max-w-[1200px] items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+          <div>
+            <p className="font-display text-[clamp(1.7rem,3vw,2.5rem)] font-semibold leading-[1.15] tracking-[-0.01em] text-ink">
+              Most of the hours in a BIM project go into work that has been
+              done before.
             </p>
-            <p>
-              We started {site.name} in {site.founded} to automate that work.
-              We stay with each firm after rollout, because its standards and
-              projects keep changing, and the automation has to change with
-              them.
-            </p>
+            <div className="mt-6 grid gap-5 text-[16px] leading-relaxed text-graphite">
+              <p>
+                Redrawing plans that already exist as CAD. Placing the same
+                rooms with the same fixtures. Checking the same things before
+                every issue. It is skilled work, and it keeps skilled people
+                from the decisions only they can make.
+              </p>
+              <p>
+                We started {site.name} in {site.founded} to automate that
+                work. We stay with each firm after rollout, because its
+                standards and projects keep changing, and the automation has
+                to change with them.
+              </p>
+            </div>
+          </div>
+          <div className="rounded-[28px] bg-mist p-6 sm:p-8">
+            <PlanDrawing className="mx-auto max-w-[520px]" />
           </div>
         </div>
       </section>
 
-      {/* Principles, as an editorial list. Each rule draws in as it arrives. */}
-      <section className="bg-night px-5 py-20 text-white sm:px-8 sm:py-28">
-        <div className="mx-auto max-w-[1200px]">
-          <h2 className={`${sectionTitle} max-w-2xl`}>How we build it.</h2>
-          <Reveal as="ul" className="mt-14">
+      {/* Principles, on a navy card like the rest of the site. */}
+      <section className="px-3 py-6 sm:px-6">
+        <div className="mx-auto max-w-[1240px] rounded-[32px] bg-[linear-gradient(120deg,#0a2140_0%,#0d2b4e_50%,#1d5b99_100%)] px-6 py-14 text-white sm:rounded-[44px] sm:px-14 sm:py-16">
+          <h2 className={`${sectionTitle} max-w-2xl`}>
+            How we <em className="text-sky">build it.</em>
+          </h2>
+          <Reveal as="ul" className="mt-10">
             {principles.map((p, i) => (
               <li
                 key={p.title}
-                className="relative grid gap-3 py-8 md:grid-cols-[0.9fr_1.1fr] md:gap-12"
+                className="relative grid gap-3 py-7 md:grid-cols-[0.9fr_1.1fr] md:gap-12"
                 style={{ "--i": i } as React.CSSProperties}
               >
                 <span aria-hidden className="reveal-rule absolute inset-x-0 top-0 h-px bg-white/20" />
-                <h3 className="reveal-item font-display text-[1.4rem] font-medium leading-snug">
+                <h3 className="reveal-item font-display text-[1.5rem] font-semibold leading-snug">
                   {p.title}
                 </h3>
-                <p className="reveal-item max-w-xl text-[15.5px] leading-relaxed text-white/80">
+                <p className="reveal-item max-w-xl text-[15.5px] leading-relaxed text-white/75">
                   {p.body}
                 </p>
               </li>
@@ -153,28 +153,26 @@ export default function AboutPage() {
       </section>
 
       {/* What the work is made of. */}
-      <section className="px-5 py-20 sm:px-8 sm:py-28">
+      <section className="px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-[1200px]">
           <h2 className={`${sectionTitle} max-w-2xl text-ink`}>
-            Revit is where we live.
+            Revit is where we <em className="text-royal-ink">live.</em>
           </h2>
           <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-graphite">
             The platform, the inputs and the disciplines behind our products
             and our custom work.
           </p>
-          <Reveal className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+          <Reveal className="mt-10 grid gap-4 md:grid-cols-3">
             {expertise.map((g, i) => (
               <div
                 key={g.title}
-                className="reveal-item"
+                className="reveal-item rounded-[28px] bg-mist p-7"
                 style={{ "--i": i } as React.CSSProperties}
               >
-                <h3 className="border-b border-ink pb-3 font-display text-[1.15rem] font-medium text-ink">
-                  {g.title}
-                </h3>
-                <ul className="divide-y divide-rule">
+                <h3 className="font-display text-[1.4rem] font-semibold text-ink">{g.title}</h3>
+                <ul className="mt-4 divide-y divide-rule">
                   {g.items.map((item) => (
-                    <li key={item} className="py-3 text-[15.5px] text-graphite">
+                    <li key={item} className="py-2.5 text-[15px] text-graphite">
                       {item}
                     </li>
                   ))}
@@ -186,11 +184,11 @@ export default function AboutPage() {
       </section>
 
       {/* Where we are. */}
-      <section className="bg-mist px-5 py-20 sm:px-8 sm:py-28">
+      <section className="px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto grid max-w-[1200px] gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           <div>
             <h2 className={`${sectionTitle} text-ink`}>
-              Islamabad office, international clients.
+              Islamabad office, <em className="text-royal-ink">international clients.</em>
             </h2>
             <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-graphite">
               Assessments, pilots and onboarding all run remotely, so a firm in
@@ -205,7 +203,7 @@ export default function AboutPage() {
             )}
           </div>
 
-          <div className="grid content-start gap-8 text-[15.5px]">
+          <div className="grid content-start gap-7 rounded-[28px] bg-mist p-7 text-[15.5px]">
             <address className="not-italic leading-relaxed text-ink">
               {site.name}
               <br />
@@ -215,13 +213,13 @@ export default function AboutPage() {
             </address>
             <div className="grid gap-1.5">
               <a
-                className="w-fit font-medium text-ink underline decoration-rule underline-offset-4 transition-colors hover:decoration-copper-ink"
+                className="w-fit font-medium text-ink underline decoration-rule underline-offset-4 transition-colors hover:decoration-royal"
                 href={`mailto:${site.email}`}
               >
                 {site.email}
               </a>
               <a
-                className="w-fit font-medium text-ink underline decoration-rule underline-offset-4 transition-colors hover:decoration-copper-ink"
+                className="w-fit font-medium text-ink underline decoration-rule underline-offset-4 transition-colors hover:decoration-royal"
                 href={whatsapp.href}
               >
                 WhatsApp {whatsapp.display}

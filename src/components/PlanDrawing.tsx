@@ -10,8 +10,8 @@
  */
 
 const GRID = "#86c5ea";
-const WALL = "#0f1722";
-const DOOR = "#a8561f";
+const WALL = "#0d2b4e";
+const DOOR = "#c93a26";
 const DIM = "#4a5565";
 
 function Stage({
@@ -40,7 +40,7 @@ export default function PlanDrawing({ className = "" }: { className?: string }) 
     >
       {/* Rooms, last: the plan turning into a model. */}
       <g className="plan-fade" style={{ "--d": "3s" } as React.CSSProperties}>
-        <rect x="68" y="78" width="179" height="264" fill="#f6e3d3" fillOpacity="0.55" />
+        <rect x="68" y="78" width="179" height="264" fill="#dde9f6" fillOpacity="0.55" />
         <rect x="253" y="78" width="199" height="139" fill="#e3eef8" fillOpacity="0.7" />
         <rect x="253" y="223" width="199" height="119" fill="#eceff3" />
         <g fill={DIM} fontSize="11" letterSpacing="0.04em" className="font-mono">

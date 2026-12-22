@@ -5,8 +5,8 @@ import type { JSX } from "react";
  * with the input on the left and the Revit result on the right. They are
  * illustrations of the process, not screenshots of real projects.
  */
-const C = "#a8561f";
-const B = "#1f63a8";
+const C = "#1e4f8a";
+const B = "#2f6db5";
 const INK = "#0f1722";
 
 type Pt = [number, number];
@@ -28,9 +28,9 @@ function rnd(i: number) {
 type Tone = { t: string; l: string; r: string };
 const TONE = {
   wall: { t: "#ffffff", l: "#edf0f4", r: "#d9dfe7" },
-  slab: { t: "#f6e3d3", l: "#e6c8ae", r: "#d6b393" },
-  column: { t: "#f1cfb1", l: "#dcab80", r: "#c4905f" },
-  duct: { t: "#b4d2f1", l: "#7fb0e3", r: "#5b92cb" },
+  slab: { t: "#e9f0f9", l: "#d0def0", r: "#bcd0e8" },
+  column: { t: "#cfdef0", l: "#a4bfdf", r: "#84a6cf" },
+  duct: { t: "#f6dcb8", l: "#e8bb8a", r: "#d6a06c" },
   white: { t: "#ffffff", l: "#f1f3f6", r: "#e0e5ec" },
   wood: { t: "#ecd0aa", l: "#d3aa78", r: "#bd9462" },
   paper: { t: "#ffffff", l: "#eef1f5", r: "#e2e7ee" },
@@ -158,7 +158,7 @@ function Sketch() {
       <g strokeLinecap="round">
         <line x1="128" y1="168" x2="160" y2="186" stroke="#f2b84b" strokeWidth="5" />
         <line x1="160" y1="186" x2="167" y2="190" stroke={INK} strokeWidth="5" />
-        <line x1="128" y1="168" x2="124" y2="166" stroke="#e58a47" strokeWidth="5" />
+        <line x1="128" y1="168" x2="124" y2="166" stroke="#e8b27a" strokeWidth="5" />
       </g>
       <Arrow x={152} y={150} />
     </>
@@ -212,12 +212,12 @@ function Dwg() {
 function Hvac({ label = "ASHRAE 62.1 · RTS" }: { label?: string | null } = {}) {
   const p = iso(130, 124, 15);
   const shell = room(6, 4, 2.7, 0).slice(0, 3);
-  const duct = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number): BoxSpec => ({ x0, y0, z0, x1, y1, z1, c: TONE.duct, stroke: B, sw: 0.8 });
+  const duct = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number): BoxSpec => ({ x0, y0, z0, x1, y1, z1, c: TONE.duct, stroke: "#a8622a", sw: 0.8 });
   const diffuser = (cx: number, cy: number): BoxSpec => ({ x0: cx - 0.32, y0: cy - 0.32, z0: 1.55, x1: cx + 0.32, y1: cy + 0.32, z1: 1.68, c: TONE.white, stroke: B, sw: 0.8 });
   const list: BoxSpec[] = [
     ...shell,
     // AHU outside the room, on the right.
-    { x0: 6.2, y0: 0.5, z0: 0, x1: 7.5, y1: 2.1, z1: 2.5, c: { t: "#6fa4dc", l: "#3f7ab9", r: "#2f6aa8" }, stroke: B, sw: 0.9 },
+    { x0: 6.2, y0: 0.5, z0: 0, x1: 7.5, y1: 2.1, z1: 2.5, c: { t: "#4a7db6", l: "#2c5b94", r: "#1f4678" }, stroke: "#173a66", sw: 0.9 },
     duct(0.4, 1.0, 1.7, 6.2, 1.5, 2.2),
     duct(1.4, 1.5, 1.8, 1.8, 3.3, 2.15),
     duct(3.0, 1.5, 1.8, 3.4, 3.3, 2.15),
@@ -441,8 +441,11 @@ const art: Record<string, () => JSX.Element> = {
 export default function ProductArt({
   slug,
   tall = false,
+  cover = false,
 }: {
   slug: string;
+  /** Fill a roughly square card: the finished model is enlarged and the left edge cropped. */
+  cover?: boolean;
   /** Portrait framing for the tall fan cards: the drawing is enlarged and sits in the upper part. */
   tall?: boolean;
 }) {
@@ -450,15 +453,15 @@ export default function ProductArt({
   const h = tall ? 400 : 240;
   return (
     <svg
-      viewBox={tall ? `0 0 300 ${h}` : "0 58 300 182"}
+      viewBox={tall ? `0 0 300 ${h}` : cover ? "112 84 168 140" : "0 58 300 182"}
       aria-hidden
       className="absolute inset-0 size-full"
-      preserveAspectRatio={tall ? "xMidYMid slice" : "xMidYMax meet"}
+      preserveAspectRatio={tall || cover ? "xMidYMid slice" : "xMidYMax meet"}
     >
       <defs>
         <linearGradient id={`art-bg-${h}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffffff" />
-          <stop offset="1" stopColor="#e3e9f0" />
+          <stop offset="1" stopColor="#e8eef6" />
         </linearGradient>
         <pattern id="art-grid" width="30" height="30" patternUnits="userSpaceOnUse">
           <path d="M30 0H0V30" fill="none" stroke={INK} strokeOpacity="0.06" />

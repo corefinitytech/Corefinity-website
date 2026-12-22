@@ -33,7 +33,7 @@ export default function ProductsPage() {
         lead="Subscribe to the modules your firm needs. Each one is configured to your families and standards, and each page shows its status, what goes in, what comes out, the steps and the limits."
       />
 
-      <section className="bg-mist px-5 py-16 sm:px-8 sm:py-24">
+      <section className="px-5 py-16 sm:px-8 sm:py-24">
         <Reveal className="mx-auto grid max-w-[1200px] gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {byPriority.map((p, i) => (
             <ProductTile key={p.slug} product={p} index={i} />
