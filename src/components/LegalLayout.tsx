@@ -51,7 +51,7 @@ export default function LegalLayout({
             <h1 className="max-w-3xl text-[clamp(2.25rem,5.6vw,4.25rem)] font-medium leading-[1.02] tracking-[-0.035em] text-ink">
               <H1Eyebrow>{eyebrow}</H1Eyebrow>
               {title}{" "}
-              <span className="text-copper-ink">
+              <span className="text-royal-ink">
                 {accent}
               </span>
             </h1>

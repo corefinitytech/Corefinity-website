@@ -58,11 +58,11 @@ export default function AboutPage() {
         lead="CoreFinity Tech is a small engineering team that automates the repetitive part of building a Revit model, and leaves the judgement to the engineer."
       />
 
-      <section className="bg-mist px-5 py-16 sm:px-8 sm:py-24">
+      <section className="px-5 py-16 sm:px-8 sm:py-24">
         <ul className="mx-auto grid max-w-[1200px] gap-4 md:grid-cols-2">
           {beliefs.map((b) => (
-            <li key={b.title} className="rounded-3xl border border-white/70 bg-white/75 p-7 backdrop-blur-xl">
-              <h2 className="font-display text-[1.4rem] font-medium text-ink">{b.title}</h2>
+            <li key={b.title} className="rounded-[28px] bg-mist p-7">
+              <h2 className="font-display text-[1.4rem] font-semibold text-ink">{b.title}</h2>
               <p className="mt-3 text-[15.5px] leading-relaxed text-graphite">{b.body}</p>
             </li>
           ))}
@@ -71,7 +71,7 @@ export default function AboutPage() {
 
       <section className="px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto grid max-w-[1200px] gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <h2 className="font-display text-[clamp(1.6rem,3vw,2.4rem)] font-light tracking-[-0.02em] text-ink">
+          <h2 className="font-display text-[clamp(2rem,3.6vw,2.9rem)] font-semibold tracking-[-0.02em] text-ink">
             Where to find us
           </h2>
           <div>
@@ -89,7 +89,7 @@ export default function AboutPage() {
                     href={l.href}
                     target="_blank"
                     rel="me noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-[14.5px] font-medium text-ink/75 hover:text-copper-ink"
+                    className="inline-flex items-center gap-2 text-[14.5px] font-medium text-ink/75 hover:text-royal-ink"
                   >
                     <SocialIcon network={l.label} className="size-4" />
                     {l.label}

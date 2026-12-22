@@ -35,37 +35,37 @@ export default function ServicesPage() {
         lead="Some tasks are particular to one office. We write the tool, the script or the check for it, or we model the building ourselves."
       />
 
-      <section className="bg-mist px-5 py-16 sm:px-8 sm:py-24">
+      <section className="px-5 py-16 sm:px-8 sm:py-24">
         <Reveal as="ul" className="mx-auto grid max-w-[1200px] gap-4 md:grid-cols-2">
           {services.map((s, i) => (
             <li
               key={s.slug}
               id={s.slug}
-              className="reveal-item scroll-mt-28 rounded-3xl border border-white/70 bg-white/75 p-7 backdrop-blur-xl"
+              className="reveal-item scroll-mt-28 rounded-[28px] bg-mist p-7"
               style={{ "--i": i } as React.CSSProperties}
             >
-              <p className="font-mono text-[12px] text-copper-ink">0{i + 1}</p>
-              <h2 className="mt-5 font-display text-[1.5rem] font-medium text-ink">{s.name}</h2>
+              <p className="font-mono text-[12px] text-royal-ink">0{i + 1}</p>
+              <h2 className="mt-5 font-display text-[1.5rem] font-semibold text-ink">{s.name}</h2>
               <p className="mt-2 text-[15.5px] font-medium text-ink">{s.summary}</p>
               <p className="mt-3 text-[15px] leading-relaxed text-graphite">{s.body}</p>
               <ul className="mt-5 grid gap-2 border-t border-rule pt-4 text-[14.5px] text-ink">
                 {s.examples.map((e) => (
                   <li key={e} className="flex gap-3">
-                    <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-copper" />
+                    <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-royal" />
                     {e}
                   </li>
                 ))}
               </ul>
             </li>
           ))}
-          <li className="reveal-item flex flex-col justify-between rounded-3xl bg-night p-7 text-white" style={{ "--i": 5 } as React.CSSProperties}>
+          <li className="reveal-item flex flex-col justify-between rounded-3xl bg-navy p-7 text-white" style={{ "--i": 5 } as React.CSSProperties}>
             <p className="text-[16px] leading-relaxed text-white/80">
               {compatibility.revit}. {compatibility.support} after delivery.
               Tell us the task and we will say whether it is a product, a
               custom tool or not something we can do.
             </p>
             <div className="mt-8">
-              <Button href="/contact">Describe the task</Button>
+              <Button href="/contact" variant="light">Describe the task</Button>
             </div>
           </li>
         </Reveal>

@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Reveal from "@/components/Reveal";
+import { Button } from "@/components/ui";
 import { compatibility } from "@/lib/site";
 
 const pillars = [
@@ -16,59 +18,67 @@ const pillars = [
   },
 ];
 
-const glass =
-  "reveal-item rounded-3xl border border-white/70 bg-white/75 p-6 shadow-[0_20px_50px_-24px_rgba(7,17,29,0.35)] backdrop-blur-xl";
+function Star() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className="mx-auto size-7 text-royal-ink">
+      <path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0Z" />
+    </svg>
+  );
+}
 
 /**
- * The bento that overlaps the bottom of the hero. It states the claim and the
- * three things that make it believable, without any number we cannot back.
+ * The statement section: centred copy, a star, and two rounded cards at the
+ * edges that bleed off the page, with the three promises underneath.
  */
 export default function WhatWeDo() {
   return (
-    <section
-      id="what-we-do"
-      className="relative z-10 -mt-32 px-4 pb-20 sm:-mt-36 sm:px-8 [background-image:linear-gradient(to_bottom,transparent_8rem,var(--color-mist)_8rem)]"
-    >
-      <Reveal className="mx-auto grid max-w-[1200px] gap-4 lg:grid-cols-4 lg:grid-rows-2">
-        <div className={`${glass} flex flex-col justify-between lg:col-span-2 lg:row-span-2 lg:p-9`}>
-          <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-copper-ink">
-            What we do
+    <section id="what-we-do" className="relative px-3 pb-8 pt-16 sm:px-6 sm:pt-20">
+      {/* Same width as the hero card above, so the two photo cards sit on its
+          left and right edges. The right one is taller and sits lower. */}
+      <div className="relative mx-auto grid max-w-[1240px] items-start gap-10 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)_minmax(0,300px)] lg:gap-12">
+        <div className="relative hidden h-[360px] overflow-hidden rounded-[36px] lg:block">
+          <Image
+            src="/images/bim-workspace.jpg"
+            alt="A Revit model on screen beside printed floor plans and a scale ruler"
+            fill
+            sizes="300px"
+            className="object-cover"
+          />
+        </div>
+
+        <div className="mx-auto max-w-[520px] pt-4 text-center lg:pt-10">
+          <Star />
+          <h2 className="mt-6 font-display text-[clamp(2.2rem,4.4vw,3.4rem)] font-semibold leading-[1.06]">
+            If you can draw it, we can <em className="text-royal-ink">model it.</em>
+          </h2>
+          <p className="mx-auto mt-6 max-w-md text-[15.5px] leading-relaxed text-graphite">
+            Sketches, DWG plans, point clouds and design data become native
+            walls, doors, rooms, families and systems in Revit, using your
+            families, wall types and standards. {compatibility.revit}.
           </p>
-          <div>
-            <h2 className="mt-10 font-display text-[clamp(1.7rem,3vw,2.6rem)] font-light leading-[1.1] tracking-[-0.02em] text-ink">
-              Drawings in. A Revit model out, built the way your office builds.
-            </h2>
-            <p className="mt-5 max-w-md text-[16px] leading-relaxed text-graphite">
-              Sketches, DWG plans, point clouds and design data become native
-              walls, doors, rooms, families and systems, using your families,
-              wall types and standards.
-            </p>
+          <div className="mt-8">
+            <Button href="/contact">{compatibility.cta}</Button>
           </div>
         </div>
 
+        <div className="relative hidden h-[460px] overflow-hidden rounded-[36px] lg:mt-24 lg:block">
+          <Image
+            src="/images/building-site.jpg"
+            alt="A concrete frame building under construction at golden hour"
+            fill
+            sizes="300px"
+            className="object-cover"
+          />
+        </div>
+      </div>
+
+      <Reveal as="ul" className="relative mx-auto mt-20 grid max-w-[1100px] gap-8 border-t border-rule pt-10 md:grid-cols-3">
         {pillars.map((p, i) => (
-          <div
-            key={p.title}
-            className={`${glass} ${i === 2 ? "" : ""}`}
-            style={{ "--i": i + 1 } as React.CSSProperties}
-          >
-            <h3 className="font-display text-[1.2rem] font-medium text-ink">{p.title}</h3>
-            <p className="mt-2 text-[14.5px] leading-relaxed text-graphite">{p.body}</p>
-          </div>
+          <li key={p.title} className="reveal-item" style={{ "--i": i } as React.CSSProperties}>
+            <h3 className="font-display text-[1.7rem] font-semibold leading-tight text-ink">{p.title}</h3>
+            <p className="mt-2 text-[15px] leading-relaxed text-graphite">{p.body}</p>
+          </li>
         ))}
-
-        <div
-          className={`${glass} !bg-night/90 !text-white`}
-          style={{ "--i": 4 } as React.CSSProperties}
-        >
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-copper">
-            Compatibility
-          </p>
-          <p className="mt-3 font-display text-[1.35rem] font-medium leading-snug">
-            {compatibility.revit}
-          </p>
-          <p className="mt-1 text-[14.5px] text-white/70">{compatibility.support} after delivery.</p>
-        </div>
       </Reveal>
     </section>
   );

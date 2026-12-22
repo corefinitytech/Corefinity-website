@@ -3,27 +3,28 @@ import Link from "next/link";
 import { ArrowRight } from "./icons";
 
 /**
- * Actions. "copper" is the one call to action per view; "dark" and "quiet" are
- * for light grounds, "glass" for the night hero.
+ * Actions. "primary" is the black button, one per view. "light" is the white
+ * button for navy cards; "glass" and "quiet" are the secondary actions.
  */
 export function Button({
   href,
   children,
-  variant = "copper",
+  variant = "primary",
   className = "",
 }: {
   href: string;
   children: React.ReactNode;
-  variant?: "copper" | "dark" | "quiet" | "glass";
+  variant?: "primary" | "dark" | "light" | "quiet" | "glass";
   className?: string;
 }) {
   const base =
-    "group inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[14px] font-semibold transition-colors";
+    "group inline-flex h-11 items-center justify-center gap-2 rounded-lg px-5 text-[14px] font-medium transition-colors";
   const styles = {
-    copper: "bg-copper text-night hover:bg-[#f09a5a]",
-    dark: "bg-ink text-white hover:bg-night",
+    primary: "bg-ink text-white hover:bg-navy",
+    dark: "bg-ink text-white hover:bg-navy",
+    light: "bg-white text-ink hover:bg-mist",
     quiet: "border border-ink/20 text-ink hover:border-ink",
-    glass: "border border-white/25 bg-white/5 text-white hover:bg-white/10",
+    glass: "border border-white/30 bg-white/5 text-white hover:bg-white/10",
   }[variant];
   return (
     <Link href={href} className={`${base} ${styles} ${className}`}>
@@ -44,7 +45,7 @@ export function TextLink({
   return (
     <Link
       href={href}
-      className="group inline-flex items-center gap-2 text-[14px] font-medium text-copper-ink underline-offset-4 hover:underline"
+      className="group inline-flex items-center gap-2 text-[14px] font-medium text-royal-ink underline-offset-4 hover:underline"
     >
       {children}
       <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />

@@ -32,17 +32,17 @@ export default function ProcessPage() {
         lead="You never buy on a promise. We run the product on one of your drawings, you measure it yourself, and a rollout happens only if it earned one."
       />
 
-      <section className="bg-mist px-5 py-16 sm:px-8 sm:py-24">
+      <section className="px-5 py-16 sm:px-8 sm:py-24">
         <Reveal as="ul" className="mx-auto grid max-w-[1200px] gap-5">
           {processSteps.map((s, i) => (
             <li
               key={s.name}
-              className="reveal-item grid gap-8 rounded-3xl border border-white/70 bg-white/75 p-7 backdrop-blur-xl md:grid-cols-[0.5fr_1fr_1fr] md:p-9"
+              className="reveal-item grid gap-8 rounded-[28px] bg-mist p-7 md:grid-cols-[0.5fr_1fr_1fr] md:p-9"
               style={{ "--i": i } as React.CSSProperties}
             >
               <div>
-                <p className="font-mono text-[12px] text-copper-ink">0{i + 1}</p>
-                <h2 className="mt-4 font-display text-[2rem] font-light text-ink">{s.name}</h2>
+                <p className="font-mono text-[12px] text-royal-ink">0{i + 1}</p>
+                <h2 className="mt-4 font-display text-[2rem] font-semibold text-ink">{s.name}</h2>
               </div>
               <div>
                 <p className="text-[17px] font-medium text-ink">{s.lead}</p>

@@ -1,8 +1,8 @@
 import { Breadcrumbs } from "./PageHeading";
 
 /**
- * Header for inner pages: night ground that matches the home hero, so the
- * floating nav pill reads the same everywhere.
+ * Inner page header: a rounded navy card inset in the white page, the same
+ * card the home hero uses, so every page opens the same way.
  */
 export default function PageHero({
   trail,
@@ -18,27 +18,27 @@ export default function PageHero({
   children?: React.ReactNode;
 }) {
   return (
-    <header className="relative overflow-hidden bg-paper px-5 pb-16 pt-32 text-ink sm:px-8 sm:pb-24 sm:pt-40">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_85%_100%,rgba(229,138,71,0.18),transparent_70%)]"
-      />
-      <div className="relative mx-auto max-w-[1200px]">
-        <div className="">
-          <Breadcrumbs trail={trail} />
-        </div>
-        <p className="mt-8 font-mono text-[12px] uppercase tracking-[0.16em] text-copper-ink">
-          {eyebrow}
-        </p>
-        <h1 className="mt-4 max-w-4xl font-display text-[clamp(2.2rem,5.4vw,4.4rem)] font-light leading-[1.04] tracking-[-0.025em]">
-          {title}
-        </h1>
-        {lead && (
-          <div className="mt-6 max-w-2xl text-[17px] leading-relaxed text-graphite">
-            {lead}
+    <header className="px-3 pb-4 pt-[84px] sm:px-6">
+      <div className="relative mx-auto max-w-[1240px] overflow-hidden rounded-[32px] bg-[linear-gradient(120deg,#0a2140_0%,#0d2b4e_45%,#1d5b99_100%)] px-6 py-12 text-white sm:rounded-[40px] sm:px-14 sm:py-16">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-24 -top-24 size-[420px] rounded-full bg-[radial-gradient(circle,rgba(142,193,238,0.35),transparent_70%)]"
+        />
+        <div className="relative">
+          <div className="[&_*]:!text-white/60 [&_[aria-current]]:!text-white">
+            <Breadcrumbs trail={trail} />
           </div>
-        )}
-        {children}
+          <p className="mt-8 text-[15px] text-white/75">{eyebrow}:</p>
+          <h1 className="mt-2 max-w-3xl font-display text-[clamp(2.4rem,5.2vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.01em]">
+            {title}
+          </h1>
+          {lead && (
+            <div className="mt-6 max-w-2xl text-[16px] leading-relaxed text-white/75">
+              {lead}
+            </div>
+          )}
+          {children}
+        </div>
       </div>
     </header>
   );

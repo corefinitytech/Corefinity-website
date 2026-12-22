@@ -21,7 +21,7 @@ export default function OpengraphImage() {
         justifyContent: "space-between",
         padding: 80,
         background:
-          "#07111d",
+          "#0d2b4e",
         color: "white",
         fontFamily: "sans-serif",
       }}
@@ -32,7 +32,7 @@ export default function OpengraphImage() {
             width: 44,
             height: 44,
             borderRadius: 12,
-            background: "#e58a47",
+            background: "#8ec1ee",
             display: "flex",
           }}
         />

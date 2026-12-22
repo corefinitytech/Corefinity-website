@@ -11,15 +11,13 @@ export default function Faq({
   return (
     <section
       id="faq"
-      className={`px-5 py-20 sm:px-8 sm:py-28 ${tone === "mist" ? "bg-mist" : ""}`}
+      className={`px-5 py-20 sm:px-8 sm:py-24 ${tone === "mist" ? "bg-mist" : ""}`}
     >
-      <div className="mx-auto grid max-w-[1200px] gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <div className="lg:sticky lg:top-32 lg:self-start">
-          <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-copper-ink">
-            Questions
-          </p>
-          <h2 className="mt-3 font-display text-[clamp(1.9rem,3.6vw,3rem)] font-light leading-[1.06] tracking-[-0.025em] text-ink">
-            Questions we get asked most
+      <div className="mx-auto grid max-w-[1240px] gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <p className="text-[15px] text-graphite">Questions:</p>
+          <h2 className="mt-2 font-display text-[clamp(2.2rem,4vw,3.3rem)] font-semibold leading-[1.06]">
+            Questions we get <em className="text-royal-ink">asked most</em>
           </h2>
         </div>
         <FaqAccordion items={items} />

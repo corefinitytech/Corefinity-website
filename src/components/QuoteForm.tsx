@@ -21,7 +21,7 @@ const projectTypes = [
 const MAX_SPEC_BYTES = 4 * 1024 * 1024;
 
 const fieldClass =
-  "w-full rounded-2xl border border-black/10 bg-white px-4 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink/60 focus:border-copper-ink focus:ring-2 focus:ring-copper/25";
+  "w-full rounded-2xl border border-black/10 bg-white px-4 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink/60 focus:border-royal-ink focus:ring-2 focus:ring-royal/25";
 
 const labelClass =
   "mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-ink/60";
@@ -80,9 +80,9 @@ export default function QuoteForm() {
 
   if (status === "sent") {
     return (
-      <div className="grid place-items-center rounded-3xl border border-white/70 bg-white/80 backdrop-blur-xl p-10 text-center">
+      <div className="grid place-items-center rounded-[28px] bg-mist p-10 text-center">
         <div>
-          <span className="mx-auto grid size-11 place-items-center rounded-full bg-copper text-night">
+          <span className="mx-auto grid size-11 place-items-center rounded-full bg-royal text-navy">
             <Check className="size-5" />
           </span>
           <p className="mt-5 text-lg font-medium text-ink">Message received.</p>
@@ -100,7 +100,7 @@ export default function QuoteForm() {
       /* content-start stops the grid stretching its rows when the column
          beside it runs taller, which is what opened the gaps between fields. */
       noValidate={false}
-      className="relative grid content-start gap-4 rounded-3xl border border-white/70 bg-white/80 backdrop-blur-xl p-6 sm:p-7"
+      className="relative grid content-start gap-4 rounded-[28px] bg-mist p-6 sm:p-7"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
@@ -229,7 +229,7 @@ export default function QuoteForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="group mt-1 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-copper px-7 text-[14px] font-semibold text-night transition hover:bg-[#f09a5a] disabled:opacity-60 sm:w-auto sm:justify-self-start"
+        className="group mt-1 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-royal px-7 text-[14px] font-semibold text-navy transition hover:bg-[#f09a5a] disabled:opacity-60 sm:w-auto sm:justify-self-start"
       >
         {status === "sending" ? "Sending…" : "Send, and book a pilot"}
         <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
