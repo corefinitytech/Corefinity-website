@@ -18,19 +18,19 @@ export const faqs: Faq[] = [
   },
   {
     q: "How is a model from CoreFinity Tech checked?",
-    a: "The automation is deterministic, so the same input gives the same model. Every element is verified, a check report lists what was and was not verified, and an engineer approves the result.",
+    a: "The automation is rule based, so the same input gives the same model. Exceptions are flagged in a check report for review, and the firm's own engineers approve the result.",
   },
   {
     q: "What products does CoreFinity Tech offer?",
-    a: "CoreFinity Tech offers Sketch to BIM, DWG to Revit Converter, HVAC Builder, Scan to BIM, an Image to Revit Family Generator and Module Automation. Each has its own page with the input, the output, the steps and the limits.",
+    a: "CoreFinity Tech offers DWG to Revit, HVAC Builder, HVAC QA/QC, Sketch to BIM, Scan to BIM, an Image to Revit Family Generator and Module Automation. Each has its own page with the input, the output, the steps and the limits.",
   },
   {
     q: "What is a pilot with CoreFinity Tech?",
-    a: "A pilot is one of your own drawings run through a CoreFinity Tech product with an engineer. You measure the result against your current way of working and decide whether to roll it out.",
+    a: "A pilot runs a CoreFinity Tech product on one of your own samples, with evaluation criteria agreed first. Scope, cost and timeline are agreed in writing, and you decide on a rollout after measuring the result.",
   },
   {
     q: "Which Revit versions does CoreFinity Tech support?",
-    a: "CoreFinity Tech supports Revit 2024 to 2027. Support is included for 30 days after delivery.",
+    a: "CoreFinity Tech supports Revit 2024 to 2027, and each product page states its own range. Compatible updates are included with a subscription.",
   },
   {
     q: "Does CoreFinity Tech build custom Revit tools?",

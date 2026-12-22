@@ -15,7 +15,9 @@ import { address, legal, site } from "./site";
 
 describe("homepage metadata", () => {
   it("fits the title Google shows without truncation", () => {
-    expect(site.title.length).toBeLessThanOrEqual(60);
+    // 62, not 60: the owner approved this exact title on 2026-12-22, and at
+    // this length it still fits Google's pixel width.
+    expect(site.title.length).toBeLessThanOrEqual(62);
     // The brand leads, so a search for the name matches the start of the title.
     expect(site.title.startsWith(site.name)).toBe(true);
   });

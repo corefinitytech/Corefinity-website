@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import ProductArt from "./ProductArt";
+import StatusChip from "./StatusChip";
 import type { Product } from "@/lib/products";
 
 /**
@@ -44,9 +45,7 @@ export default function ProductTile({
       <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-graphite">
         {product.summary}
       </p>
-      <p className="mt-2 font-mono text-[11px] text-graphite/80">
-        {String(index + 1).padStart(2, "0")} / 06
-      </p>
+      <StatusChip status={product.status} className="mt-3" />
     </Link>
   );
 }

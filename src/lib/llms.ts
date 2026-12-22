@@ -13,8 +13,8 @@ export function buildLlmsTxt(base = "https://corefinity.tech") {
   L.push(`# ${site.name}`, "");
   L.push(
     `> ${site.name} (domain corefinity.tech, sometimes written Corefinity Tech) is a Revit and BIM automation company in Islamabad, Pakistan.`,
-    "> It turns a firm's drawings, sketches, scans and design data into native Revit models built to the firm's own families and standards. The automation is deterministic and checked: every element is verified, and an engineer approves the result.",
-    "> It supports Revit 2024 to 2027 and includes 30 days of support after delivery.",
+    "> It is a dedicated BIM automation partner for architecture, engineering and construction firms worldwide. Firms subscribe to automation modules for repetitive modelling, documentation and quality checks, built around their own families and standards, and CoreFinity Tech maintains and improves them. Custom automation is scoped and priced separately.",
+    "> It supports Revit 2024 to 2027. Each product page states its own readiness and Revit range.",
     "",
   );
   L.push(
@@ -38,11 +38,12 @@ export function buildLlmsTxt(base = "https://corefinity.tech") {
   for (const f of faqs) L.push(`### ${f.q}`, "", f.a, "");
   L.push("## Other pages", "");
   L.push(
-    `* [Products](${base}/products): all six products.`,
+    `* [Solutions](${base}/products): every automation solution, with its status.`,
     `* [Services](${base}/services): custom add-ins, Dynamo and pyRevit, documentation automation, model checking, LOD 300 modelling.`,
-    `* [Process](${base}/process): pilot, measure, rollout.`,
+    `* [How it works](${base}/process): assessment, scoped pilot, validation, deployment.`,
     `* [About](${base}/about): who CoreFinity Tech is.`,
-    `* [Contact](${base}/contact): book a pilot on one of your drawings.`,
+    `* [Demonstrations](${base}/demonstrations): recorded demonstrations, as they are published.`,
+    `* [Contact](${base}/contact): book a free automation assessment.`,
     `* [Full text of this site](${base}/llms-full.txt): every product, service and question in one plain text file.`,
     `* [Privacy policy](${base}/privacy), [Terms of service](${base}/terms), [Cookie policy](${base}/cookies).`,
     "",

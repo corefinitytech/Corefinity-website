@@ -14,7 +14,7 @@ export default function ClosingCta() {
         </h2>
         <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/70">
           A pilot runs on a real drawing of yours, in your template, with an
-          engineer. You measure it, then decide. {compatibility.revit},{" "}
+          engineer. You measure it, then decide. {compatibility.revit}.{" "}
           {compatibility.support}.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-4">
