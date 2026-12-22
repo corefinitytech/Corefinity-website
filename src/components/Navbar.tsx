@@ -6,11 +6,11 @@ import { usePathname } from "next/navigation";
 
 import Brand from "./Brand";
 
+/** The logo is the way home, so there is no Home link. */
 const links = [
-  { label: "Home", href: "/" },
-  { label: "Products", href: "/products" },
-  { label: "Services", href: "/services" },
-  { label: "Process", href: "/process" },
+  { label: "Solutions", href: "/products" },
+  { label: "Demonstrations", href: "/demonstrations" },
+  { label: "How It Works", href: "/process" },
   { label: "About", href: "/about" },
 ];
 
@@ -55,7 +55,7 @@ export default function Navbar() {
               href="/contact"
               className="hidden h-10 items-center rounded-full bg-copper px-5 text-[13px] font-semibold text-night transition-colors hover:bg-[#f09a5a] sm:inline-flex"
             >
-              Book a pilot
+              Book an Assessment
             </Link>
             <button
               type="button"
@@ -87,7 +87,7 @@ export default function Navbar() {
             aria-label="Mobile"
             className="mt-2 grid gap-1 rounded-3xl border border-white/60 bg-white/95 p-3 shadow-[0_8px_30px_rgba(7,17,29,0.18)] backdrop-blur-xl lg:hidden"
           >
-            {[...links, { label: "Contact", href: "/contact" }].map((l) => (
+            {[...links, { label: "Book an Assessment", href: "/contact" }].map((l) => (
               <Link
                 key={l.href}
                 href={l.href}

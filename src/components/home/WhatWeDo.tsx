@@ -12,7 +12,7 @@ const pillars = [
   },
   {
     title: "The engineer approves",
-    body: "Nothing leaves our hands until an engineer has reviewed it. The tool does the repetition, the person decides.",
+    body: "Every output is reviewable and exceptions are flagged. The tool does the repetition, and your engineers keep the approval.",
   },
 ];
 
@@ -67,7 +67,7 @@ export default function WhatWeDo() {
           <p className="mt-3 font-display text-[1.35rem] font-medium leading-snug">
             {compatibility.revit}
           </p>
-          <p className="mt-1 text-[14.5px] text-white/70">{compatibility.support} after delivery.</p>
+          <p className="mt-1 text-[14.5px] text-white/80">{compatibility.support}.</p>
         </div>
       </Reveal>
     </section>
