@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import Brand from "./Brand";
 import ConsentReset from "./ConsentReset";
+import Reveal from "./Reveal";
 import { SocialIcon } from "./SocialIcons";
 import { productsByPriority } from "@/lib/products";
 import { address, compatibility, site, socialLinks, whatsapp } from "@/lib/site";
@@ -30,8 +31,8 @@ export default function Footer() {
   return (
     <footer className="border-t border-rule bg-paper px-4 py-12 sm:px-6">
       <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
-          <div className="max-w-sm">
+        <Reveal className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
+          <div data-reveal="up" className="max-w-sm">
             <Brand className="h-6 w-auto" />
             <p className="mt-4 text-sm leading-relaxed text-ink/65">
               {site.shortDescription}
@@ -68,7 +69,7 @@ export default function Footer() {
           </div>
 
           <nav aria-label="Footer" className="flex flex-wrap gap-x-12 gap-y-8">
-            <div>
+            <div data-reveal="up">
               <p className="text-[11px] uppercase tracking-[0.18em] text-ink/60">
                 Explore
               </p>
@@ -86,7 +87,7 @@ export default function Footer() {
               </ul>
             </div>
 
-            <div>
+            <div data-reveal="up">
               <p className="text-[11px] uppercase tracking-[0.18em] text-ink/60">
                 Solutions
               </p>
@@ -104,7 +105,7 @@ export default function Footer() {
               </ul>
             </div>
 
-            <div>
+            <div data-reveal="up">
               <p className="text-[11px] uppercase tracking-[0.18em] text-ink/60">
                 Start
               </p>
@@ -136,7 +137,7 @@ export default function Footer() {
               </ul>
             </div>
 
-            <div>
+            <div data-reveal="up">
               <p className="text-[11px] uppercase tracking-[0.18em] text-ink/60">
                 Legal
               </p>
@@ -160,7 +161,7 @@ export default function Footer() {
               </ul>
             </div>
           </nav>
-        </div>
+        </Reveal>
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-black/5 pt-6">
           <p className="text-xs text-ink/60">

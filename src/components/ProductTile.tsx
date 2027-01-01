@@ -6,21 +6,19 @@ import type { Product } from "@/lib/products";
 /** A product as a rounded image card with its name beneath. */
 export default function ProductTile({
   product,
-  index,
   className = "",
 }: {
   product: Product;
-  index: number;
   className?: string;
 }) {
   return (
     <Link
       href={`/products/${product.slug}`}
-      className={`reveal-item group block ${className}`}
-      style={{ "--i": index } as React.CSSProperties}
+      className={`group block ${className}`}
+      data-reveal="up"
     >
       <div className="relative aspect-[300/182] overflow-hidden rounded-[28px] bg-mist transition-transform duration-500 group-hover:-translate-y-1 group-hover:shadow-[0_24px_46px_-26px_rgba(13,43,78,0.45)]">
-        <ProductArt slug={product.slug} />
+        <ProductArt product={product} />
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           <span className="rounded-full bg-white/90 px-2.5 py-1 text-[10.5px] font-medium uppercase tracking-[0.06em] text-ink/70">
             {product.input.items[0]}

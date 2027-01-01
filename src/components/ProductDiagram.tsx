@@ -1,4 +1,3 @@
-import Reveal from "./Reveal";
 import type { Product } from "@/lib/products";
 
 const BOX_W = 240;
@@ -14,7 +13,7 @@ function column(count: number, height: number) {
 /**
  * Input to output, drawn from the product's own data. Dashes travel along the
  * connectors once the diagram is scrolled into view, showing the direction of
- * the work. Small screens get the same content as a stacked list, since the
+ * the work. It must sit inside a Reveal. Small screens get the same content as a stacked list, since the
  * drawing would shrink its labels below readable size.
  */
 export default function ProductDiagram({ product }: { product: Product }) {
@@ -27,8 +26,7 @@ export default function ProductDiagram({ product }: { product: Product }) {
   const summary = `${input.items.join(", ")} go into ${product.name}, which produces ${output.items.join(", ")}.`;
 
   return (
-    <Reveal>
-      <figure className="rounded-[28px] bg-mist p-5 sm:p-8">
+      <figure data-reveal="up" className="rounded-[28px] bg-mist p-5 sm:p-8">
         <div className="hidden sm:block">
           <svg
             viewBox={`0 0 800 ${height}`}
@@ -51,6 +49,7 @@ export default function ProductDiagram({ product }: { product: Product }) {
                 stroke="#1e4f8a"
                 strokeWidth="1.4"
                 className="flow-line"
+                style={{ "--d": `${0.5}s` } as React.CSSProperties}
               />
             ))}
             {outs.map((y, i) => (
@@ -61,11 +60,12 @@ export default function ProductDiagram({ product }: { product: Product }) {
                 stroke="#1e4f8a"
                 strokeWidth="1.4"
                 className="flow-line"
+                style={{ "--d": `${0.95}s` } as React.CSSProperties}
               />
             ))}
 
             {ins.map((y, i) => (
-              <g key={`ib-${input.items[i]}`}>
+              <g key={`ib-${input.items[i]}`} className="dg-in" style={{ "--d": `${0.2 + i * 0.08}s` } as React.CSSProperties}>
                 <rect x="0" y={y} width={BOX_W} height={BOX_H} rx="10" className="fill-white stroke-rule" />
                 <text x="14" y={y + BOX_H / 2 + 4} fontSize="12.5" className="fill-ink">
                   {input.items[i]}
@@ -73,7 +73,7 @@ export default function ProductDiagram({ product }: { product: Product }) {
               </g>
             ))}
 
-            <g>
+            <g className="dg-core">
               <rect x="320" y={mid - 56} width="160" height="112" rx="16" className="fill-navy" />
               <rect x="326" y={mid - 50} width="148" height="100" rx="12" fill="none" stroke="#8ec1ee" strokeOpacity="0.5" />
               <text x="400" y={mid - 8} textAnchor="middle" fontSize="13" fontWeight="600" className="fill-white">
@@ -88,7 +88,7 @@ export default function ProductDiagram({ product }: { product: Product }) {
             </g>
 
             {outs.map((y, i) => (
-              <g key={`ob-${output.items[i]}`}>
+              <g key={`ob-${output.items[i]}`} className="dg-out" style={{ "--d": `${1.1 + i * 0.08}s` } as React.CSSProperties}>
                 <rect x="560" y={y} width={BOX_W} height={BOX_H} rx="10" className="fill-white stroke-royal-ink/40" />
                 <text x="574" y={y + BOX_H / 2 + 4} fontSize="12.5" className="fill-ink">
                   {output.items[i]}
@@ -109,7 +109,6 @@ export default function ProductDiagram({ product }: { product: Product }) {
         </div>
         <figcaption className="sr-only">{summary}</figcaption>
       </figure>
-    </Reveal>
   );
 }
 

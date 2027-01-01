@@ -29,7 +29,7 @@ export default function FaqAccordion({
         const isOpen = open === i;
         const panelId = `${id}-panel-${i}`;
         return (
-          <div key={f.q}>
+          <div key={f.q} data-reveal="up">
             <h3>
               <button
                 onClick={() => setOpen(isOpen ? null : i)}

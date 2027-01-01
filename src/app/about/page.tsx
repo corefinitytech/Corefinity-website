@@ -98,14 +98,14 @@ export default function AboutPage() {
       </PageHero>
 
       {/* Why the company exists, beside a plan that drafts itself. */}
-      <section className="px-5 py-16 sm:px-8 sm:py-24">
+      <Reveal as="section" className="px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto grid max-w-[1200px] items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div>
-            <p className="font-display text-[clamp(1.7rem,3vw,2.5rem)] font-semibold leading-[1.15] tracking-[-0.01em] text-ink">
+            <p data-reveal="title" className="font-display text-[clamp(1.7rem,3vw,2.5rem)] font-semibold leading-[1.15] tracking-[-0.01em] text-ink">
               Most of the hours in a BIM project go into work that has been
               done before.
             </p>
-            <div className="mt-6 grid gap-5 text-[16px] leading-relaxed text-graphite">
+            <div data-reveal="up" className="mt-6 grid gap-5 text-[16px] leading-relaxed text-graphite">
               <p>
                 Redrawing plans that already exist as CAD. Placing the same
                 rooms with the same fixtures. Checking the same things before
@@ -120,57 +120,56 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-          <div className="rounded-[28px] bg-mist p-6 sm:p-8">
+          <div data-reveal="up" className="rounded-[28px] bg-mist p-6 sm:p-8">
             <PlanDrawing className="mx-auto max-w-[520px]" />
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Principles, on a navy card like the rest of the site. */}
-      <section className="px-3 py-6 sm:px-6">
+      <Reveal as="section" className="px-3 py-6 sm:px-6">
         <div className="mx-auto max-w-[1240px] rounded-[32px] bg-[linear-gradient(120deg,#0a2140_0%,#0d2b4e_50%,#1d5b99_100%)] px-6 py-14 text-white sm:rounded-[44px] sm:px-14 sm:py-16">
-          <h2 className={`${sectionTitle} max-w-2xl`}>
+          <h2 data-reveal="title" className={`${sectionTitle} max-w-2xl`}>
             How we <em className="text-sky">build it.</em>
           </h2>
-          <Reveal as="ul" className="mt-10">
-            {principles.map((p, i) => (
+          <ul className="mt-10">
+            {principles.map((p) => (
               <li
                 key={p.title}
                 className="relative grid gap-3 py-7 md:grid-cols-[0.9fr_1.1fr] md:gap-12"
-                style={{ "--i": i } as React.CSSProperties}
               >
-                <span aria-hidden className="reveal-rule absolute inset-x-0 top-0 h-px bg-white/20" />
-                <h3 className="reveal-item font-display text-[1.5rem] font-semibold leading-snug">
+                <span data-reveal="rule" aria-hidden className="absolute inset-x-0 top-0 h-px bg-white/20" />
+                <h3 data-reveal="up" className="font-display text-[1.5rem] font-semibold leading-snug">
                   {p.title}
                 </h3>
-                <p className="reveal-item max-w-xl text-[15.5px] leading-relaxed text-white/75">
+                <p data-reveal="up" className="max-w-xl text-[15.5px] leading-relaxed text-white/75">
                   {p.body}
                 </p>
               </li>
             ))}
-          </Reveal>
+          </ul>
         </div>
-      </section>
+      </Reveal>
 
       {/* What the work is made of. */}
-      <section className="px-5 py-16 sm:px-8 sm:py-24">
+      <Reveal as="section" className="px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-[1200px]">
-          <h2 className={`${sectionTitle} max-w-2xl text-ink`}>
+          <h2 data-reveal="title" className={`${sectionTitle} max-w-2xl text-ink`}>
             Revit is where we <em className="text-royal-ink">live.</em>
           </h2>
-          <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-graphite">
+          <p data-reveal="up" className="mt-5 max-w-xl text-[16px] leading-relaxed text-graphite">
             The platform, the inputs and the disciplines behind our products
             and our custom work.
           </p>
-          <Reveal className="mt-10 grid gap-4 md:grid-cols-3">
-            {expertise.map((g, i) => (
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {expertise.map((g) => (
               <div
                 key={g.title}
-                className="reveal-item rounded-[28px] bg-mist p-7"
-                style={{ "--i": i } as React.CSSProperties}
+                data-reveal="up"
+                className="rounded-[28px] bg-mist p-7"
               >
                 <h3 className="font-display text-[1.4rem] font-semibold text-ink">{g.title}</h3>
-                <ul className="mt-4 divide-y divide-rule">
+                <ul className="cascade mt-4 divide-y divide-rule">
                   {g.items.map((item) => (
                     <li key={item} className="py-2.5 text-[15px] text-graphite">
                       {item}
@@ -179,18 +178,18 @@ export default function AboutPage() {
                 </ul>
               </div>
             ))}
-          </Reveal>
+          </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Where we are. */}
-      <section className="px-5 py-16 sm:px-8 sm:py-24">
+      <Reveal as="section" className="px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto grid max-w-[1200px] gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           <div>
-            <h2 className={`${sectionTitle} text-ink`}>
+            <h2 data-reveal="title" className={`${sectionTitle} text-ink`}>
               Islamabad office, <em className="text-royal-ink">international clients.</em>
             </h2>
-            <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-graphite">
+            <p data-reveal="up" className="mt-6 max-w-xl text-[16px] leading-relaxed text-graphite">
               Assessments, pilots and onboarding all run remotely, so a firm in
               Riyadh, London or Sydney works with us exactly as one in
               Islamabad does. Sample files are exchanged securely, under an NDA
@@ -203,7 +202,7 @@ export default function AboutPage() {
             )}
           </div>
 
-          <div className="grid content-start gap-7 rounded-[28px] bg-mist p-7 text-[15.5px]">
+          <div data-reveal="up" className="grid content-start gap-7 rounded-[28px] bg-mist p-7 text-[15.5px]">
             <address className="not-italic leading-relaxed text-ink">
               {site.name}
               <br />
@@ -244,7 +243,7 @@ export default function AboutPage() {
             </ul>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       <CtaBand />
       <JsonLd

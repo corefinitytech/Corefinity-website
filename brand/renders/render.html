@@ -1,0 +1,587 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Site renders</title>
+<!-- Source of the 3D images in public/images/{hero,process,solutions}. Each is
+     modelled here and lit by a few hundred passes of sun and sky. Open in a
+     browser and press a name to render it, then save as <name>.webp. -->
+<div id="list"></div>
+<div id="out" style="background:#0d2b4e"></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+
+const W = 1280, H = 1000;
+let CUT = 1.5; // height of the section cut
+let seed = 7;
+const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+/* ---------- textures ---------- */
+function canvasTex(w, h, draw, rx = 1, ry = 1) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  draw(c.getContext("2d"), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry);
+  return t;
+}
+const wood = (base, v, planks) => (g, w, h) => {
+  const ph = h / planks;
+  for (let i = 0; i < planks; i++) {
+    let x = -rand() * w * 0.5;
+    while (x < w) {
+      const len = w * (0.35 + rand() * 0.3), k = (rand() - 0.5) * v;
+      g.fillStyle = `rgb(${base.map((b) => Math.round(b + k)).join()})`;
+      g.fillRect(x, i * ph, len, ph);
+      for (let j = 0; j < 14; j++) { g.fillStyle = `rgba(70,40,15,${rand() * 0.09})`; g.fillRect(x, i * ph + rand() * ph, len, 1 + rand() * 2); }
+      g.fillStyle = "rgba(50,30,15,.45)"; g.fillRect(x, i * ph, 2, ph);
+      x += len;
+    }
+    g.fillStyle = "rgba(50,30,15,.4)"; g.fillRect(0, i * ph, w, 2);
+  }
+};
+const tile = (g, w, h) => {
+  const n = 4;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const k = 198 + rand() * 14; g.fillStyle = `rgb(${k - 6},${k + 2},${k + 8})`;
+    g.fillRect((i * w) / n + 2, (j * h) / n + 2, w / n - 4, h / n - 4);
+  }
+};
+const weave = (r, gr, b) => (g, w, h) => {
+  g.fillStyle = `rgb(${r},${gr},${b})`; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${rand() > 0.5 ? "255,255,255" : "0,0,0"},${rand() * 0.09})`; g.fillRect(rand() * w, rand() * h, 3, 2); }
+};
+const mat = (color, rough = 0.85, map) => new THREE.MeshStandardMaterial({ color: map ? 0xffffff : color, map: map ?? null, roughness: rough, side: THREE.DoubleSide });
+const M = {
+  wall: mat(0xf1efea), cut: mat(0x2b3a4f, 1), slab: mat(0xb9bdc2, 1),
+  floor: mat(0, 0.6, canvasTex(1024, 1024, wood([188, 142, 98], 34, 14), 0.5, 0.5)),
+  tile: mat(0, 0.4, canvasTex(512, 512, (g, w, h) => { g.fillStyle = "#8d979f"; g.fillRect(0, 0, w, h); tile(g, w, h); }, 0.8, 0.8)),
+  carpet: mat(0, 1, canvasTex(512, 512, weave(92, 112, 138))),
+  rug: mat(0, 1, canvasTex(512, 512, weave(206, 198, 184))),
+  oak: mat(0, 0.6, canvasTex(512, 512, wood([158, 108, 66], 14, 3))),
+  dark: mat(0x3b2f28, 0.6), linen: mat(0xfbfaf7, 1), throw: mat(0x2f6db5, 1), fabric: mat(0x7e8b9b, 1),
+  ceramic: mat(0xffffff, 0.25), metal: mat(0x8b949d, 0.4), frame: mat(0x39424d, 0.5), screen: mat(0x10151c, 0.25), stone: mat(0x55606b, 0.4),
+  glass: new THREE.MeshStandardMaterial({ color: 0x8fc8ee, transparent: true, opacity: 0.42, roughness: 0.1, depthWrite: false, side: THREE.DoubleSide }),
+};
+const lineMat = new THREE.LineBasicMaterial({ color: 0x1b2430, transparent: true, opacity: 0.6 });
+
+/* ---------- primitives: box from min corner to max corner, y is up ---------- */
+function box(g, m, x0, y0, z0, x1, y1, z1, { r = 0, edge = !r, cast = true } = {}) {
+  const sx = x1 - x0, sy = y1 - y0, sz = z1 - z0;
+  const geo = r ? new RoundedBoxGeometry(sx, sy, sz, 4, r) : new THREE.BoxGeometry(sx, sy, sz);
+  if (m.map && !r) { // world-sized texture coordinates
+    const p = geo.attributes.position, n = geo.attributes.normal, uv = geo.attributes.uv;
+    for (let i = 0; i < p.count; i++) {
+      const X = p.getX(i) + x0, Y = p.getY(i) + y0, Z = p.getZ(i) + z0;
+      if (Math.abs(n.getY(i)) > 0.5) uv.setXY(i, X, Z); else uv.setXY(i, X + Z, Y);
+    }
+  }
+  const o = new THREE.Mesh(geo, m);
+  o.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  o.castShadow = cast; o.receiveShadow = true; g.add(o);
+  if (edge) { const l = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), lineMat); l.position.copy(o.position); g.add(l); }
+  return o;
+}
+function cyl(g, m, x, y0, z, r, h, r2 = r, sx = 1) {
+  const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r2, h, 40), m);
+  o.position.set(x, y0 + h / 2, z); o.scale.x = sx; o.castShadow = o.receiveShadow = true; g.add(o); return o;
+}
+
+/** A straight wall cut at the section plane, with doors and windows let in. */
+function wall(g, axis, at, from, to, th, open = []) {
+  const B = (m, a, b, y0, y1, t = th, opt) =>
+    axis === "x" ? box(g, m, a, y0, at - t / 2, b, y1, at + t / 2, opt) : box(g, m, at - t / 2, y0, a, at + t / 2, y1, b, opt);
+  const solid = (a, b, top = CUT) => {
+    if (b - a < 0.01) return;
+    B(M.wall, a, b, 0, top, th, { edge: false });
+    if (top === CUT) B(M.cut, a, b, CUT, CUT + 0.015, th, { edge: false });
+    else B(M.wall, a, b, top - 0.03, top, th + 0.06);
+  };
+  let c = from;
+  for (const o of [...open].sort((p, q) => p.a - q.a)) {
+    solid(c, o.a);
+    if (o.kind === "window") {
+      solid(o.a, o.b, 0.45);
+      B(M.glass, o.a, o.b, 0.45, CUT, 0.03, { edge: false, cast: false });
+      const n = o.b - o.a > 1.2 ? 3 : 1;
+      for (let i = 0; i <= n; i++) { const p = o.a + ((o.b - o.a - 0.06) * i) / n; B(M.frame, p, p + 0.06, 0.45, CUT + 0.015, 0.09, { edge: false }); }
+      B(M.frame, o.a, o.b, 0.45, 0.51, 0.09, { edge: false });
+    } else {
+      for (const p of [o.a, o.b - 0.05]) B(M.oak, p, p + 0.05, 0, CUT + 0.015, th + 0.04);
+      // Leaf standing open.
+      const leaf = new THREE.Group(), len = o.b - o.a - 0.1;
+      box(leaf, M.oak, 0, 0.02, -0.022, len, CUT, 0.022);
+      box(leaf, M.metal, len - 0.14, 0.98, -0.07, len - 0.04, 1.01, 0.07, { edge: false });
+      const hinge = o.flip ? o.b - 0.05 : o.a + 0.05;
+      leaf.position.set(axis === "x" ? hinge : at, 0, axis === "x" ? at : hinge);
+      leaf.rotation.y = o.rot; g.add(leaf);
+    }
+    c = o.b;
+  }
+  solid(c, to);
+}
+
+/* ---------- one hotel room: u across, v from the corridor to the window ---------- */
+function room(parent, { x, z, mu, mv, party }) {
+  const g = new THREE.Group();
+  g.position.set(mu ? x + 4 : x, 0, mv ? z + 5 : z);
+  g.scale.set(mu ? -1 : 1, 1, mv ? -1 : 1);
+  parent.add(g);
+  box(g, M.floor, 0, 0, 0, 4, 0.03, 5, { edge: false });
+  box(g, M.tile, 0, 0, 0, 1.7, 0.04, 2, { edge: false });
+  // Envelope
+  wall(g, "x", 5.12, -0.075, 4.24, 0.24, [{ kind: "window", a: 0.7, b: 3.3 }]);
+  wall(g, "z", 4.12, -0.075, 5, 0.24);
+  if (party) wall(g, "z", 0, 0.075, 5, 0.15);
+  wall(g, "x", 0, -0.075, 4, 0.15, [{ kind: "door", a: 2.05, b: 2.98, rot: -1.25 }]);
+  // Bathroom
+  wall(g, "z", 1.75, 0.075, 2.1, 0.1, [{ kind: "door", a: 1.05, b: 1.85, rot: -Math.PI / 2 + 1.9 }]);
+  wall(g, "x", 2.05, 0.075, 1.7, 0.1);
+  box(g, M.ceramic, 0.09, 0.04, 0.1, 0.95, 0.1, 1.0, { r: 0.02 });
+  box(g, M.glass, 0.95, 0.1, 0.1, 0.97, CUT, 0.95, { edge: true, cast: false });
+  cyl(g, M.metal, 0.5, 0.1, 0.55, 0.05, 0.01);
+  box(g, M.ceramic, 0.09, 0.42, 1.32, 0.28, 0.86, 1.72, { r: 0.04 });
+  cyl(g, M.ceramic, 0.5, 0.04, 1.52, 0.17, 0.38, 0.12, 1.25);
+  cyl(g, M.ceramic, 0.5, 0.42, 1.52, 0.2, 0.05, 0.2, 1.25);
+  box(g, M.oak, 1.05, 0.35, 0.09, 1.68, 0.8, 0.52);
+  box(g, M.stone, 1.03, 0.8, 0.085, 1.69, 0.84, 0.54);
+  cyl(g, M.ceramic, 1.36, 0.84, 0.31, 0.19, 0.09, 0.15);
+  // Bed
+  box(g, M.rug, 0.6, 0.03, 2.35, 2.75, 0.045, 4.75, { edge: false });
+  box(g, M.oak, 0.08, 0.03, 2.35, 0.16, 1.15, 4.85);
+  box(g, M.dark, 0.16, 0.1, 2.75, 2.2, 0.3, 4.45);
+  box(g, M.linen, 0.17, 0.3, 2.76, 2.19, 0.55, 4.44, { r: 0.07 });
+  box(g, M.linen, 0.75, 0.5, 2.7, 2.24, 0.62, 4.5, { r: 0.055 });
+  box(g, M.throw, 1.5, 0.52, 2.68, 2.05, 0.64, 4.52, { r: 0.05 });
+  for (const v of [2.85, 3.65]) {
+    box(g, M.linen, 0.2, 0.54, v, 0.62, 0.72, v + 0.7, { r: 0.08 });
+    box(g, M.fabric, 0.52, 0.56, v + 0.12, 0.74, 0.76, v + 0.58, { r: 0.08 });
+  }
+  for (const v of [2.3, 4.5]) {
+    box(g, M.oak, 0.17, 0.12, v, 0.56, 0.5, v + 0.38);
+    cyl(g, M.metal, 0.36, 0.5, v + 0.19, 0.02, 0.2);
+    cyl(g, M.linen, 0.36, 0.68, v + 0.19, 0.11, 0.2, 0.14);
+  }
+  // Wardrobe, desk, screen, chair
+  for (const v of [0.12, 0.84]) box(g, M.oak, 3.38, 0.03, v, 3.98, CUT, v + 0.7);
+  box(g, M.cut, 3.38, CUT, 0.12, 3.98, CUT + 0.015, 1.54, { edge: false });
+  box(g, M.oak, 3.45, 0.72, 2.1, 3.98, 0.77, 4.3);
+  box(g, M.oak, 3.45, 0.03, 2.1, 3.98, 0.72, 2.75);
+  for (const v of [4.24]) box(g, M.dark, 3.45, 0.03, v, 3.98, 0.72, v + 0.05);
+  box(g, M.screen, 3.9, 0.9, 2.5, 3.95, 1.45, 3.5);
+  box(g, M.fabric, 2.85, 0.4, 3.3, 3.35, 0.5, 3.8, { r: 0.04 });
+  box(g, M.fabric, 2.82, 0.48, 3.3, 2.9, 0.92, 3.8, { r: 0.035 });
+  for (const [a, b] of [[2.9, 3.35], [3.3, 3.35], [2.9, 3.75], [3.3, 3.75]]) cyl(g, M.dark, a, 0.03, b, 0.018, 0.38);
+  return g;
+}
+const ROOMS = [
+  { x: 4, z: 6.5, party: true },
+  { x: 0, z: 6.5, mu: true },
+  { x: 4, z: 0, mv: true, party: true },
+  { x: 0, z: 0, mu: true, mv: true },
+];
+
+/* ---------- the drawing sheet ---------- */
+const PX = 190, SX0 = -1.6, SZ0 = -1.5, SX1 = 9.95, SZ1 = 13.25;
+function sheetTex(step) {
+  return canvasTex((SX1 - SX0) * PX, (SZ1 - SZ0) * PX, (c, w, h) => {
+    c.fillStyle = "#fbfcfd"; c.fillRect(0, 0, w, h);
+    c.setTransform(PX, 0, 0, PX, -SX0 * PX, -SZ0 * PX);
+    const ink = "#1d2733", blue = "#1f6fd0";
+    const path = (pts, lw = 0.03, s = ink, close) => { c.strokeStyle = s; c.lineWidth = lw * 1.7; c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p))); if (close) c.closePath(); c.stroke(); };
+    const text = (t, x, y, s = ink, size = 0.3, rot = 0) => { c.save(); c.translate(x, y); c.rotate(rot); c.scale(0.01, 0.01); c.fillStyle = s; c.font = `500 ${size * 100}px Arial`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(t, 0, 0); c.restore(); };
+    path([[SX0 + 0.2, SZ0 + 0.2], [SX1 - 0.2, SZ0 + 0.2], [SX1 - 0.2, SZ1 - 0.2], [SX0 + 0.2, SZ1 - 0.2]], 0.035, "#8a96a5", true);
+    // Grids
+    c.setLineDash([0.35, 0.1, 0.07, 0.1]);
+    [[0, "A"], [4, "B"], [8, "C"]].forEach(([x]) => path([[x, -0.75], [x, 12.3]], 0.018, "#7f93a8"));
+    [0, 5, 6.5, 11.5].forEach((y) => path([[-0.8, y], [9, y]], 0.018, "#7f93a8"));
+    c.setLineDash([]);
+    const bubble = (x, y, t) => { c.beginPath(); c.arc(x, y, 0.27, 0, 7); c.fillStyle = "#fff"; c.fill(); c.strokeStyle = ink; c.lineWidth = 0.025; c.stroke(); text(t, x, y, ink, 0.28); };
+    [[0, "A"], [4, "B"], [8, "C"]].forEach(([x, t]) => bubble(x, -1.02, t));
+    [[0, "1"], [5, "2"], [6.5, "3"], [11.5, "4"]].forEach(([y, t]) => bubble(-1.1, y, t));
+    // Rooms
+    for (const r of ROOMS) {
+      c.save();
+      c.translate(r.mu ? r.x + 4 : r.x, r.mv ? r.z + 5 : r.z); c.scale(r.mu ? -1 : 1, r.mv ? -1 : 1);
+      if (step === 1) { c.fillStyle = "rgba(40,120,230,.42)"; c.fillRect(0.07, 0.07, 1.63, 1.93); c.fillRect(0.1, 2.3, 2.15, 2.55); }
+      const R = (a, b, p, q, lw = 0.025, s = ink) => path([[a, b], [p, b], [p, q], [a, q]], lw, s, true);
+      const hi = step === 1 ? blue : ink, hw = step === 1 ? 0.04 : 0.025;
+      // Walls as solid poche
+      c.fillStyle = ink;
+      const F = (a, b, p, q) => c.fillRect(a, b, p - a, q - b);
+      F(-0.07, 5, 0.7, 5.24); F(3.3, 5, 4.24, 5.24); F(4, -0.07, 4.24, 5.1);
+      F(-0.075, -0.07, 2.05, 0.075); F(2.98, -0.07, 4, 0.075); F(-0.075, 0, 0.075, 5);
+      F(1.7, 0, 1.8, 1.05); F(1.7, 1.85, 1.8, 2.1); F(0, 2, 1.8, 2.1);
+      R(0.7, 5, 3.3, 5.24); path([[0.7, 5.12], [3.3, 5.12]], 0.02);
+      const arc = (x, y, rad, a, b) => { c.beginPath(); c.arc(x, y, rad, a, b); c.strokeStyle = ink; c.lineWidth = 0.034; c.stroke(); };
+      path([[2.05, 0.07], [2.05, 0.98]], 0.04); arc(2.05, 0.05, 0.93, 0, Math.PI / 2);
+      path([[1.75, 1.05], [2.5, 1.05]], 0.035); arc(1.75, 1.05, 0.78, 0, Math.PI / 2);
+      // Fixtures and furniture
+      R(0.09, 0.1, 0.95, 1, hw, hi); path([[0.09, 0.1], [0.95, 1]], 0.015, hi); path([[0.95, 0.1], [0.09, 1]], 0.015, hi);
+      R(0.09, 1.32, 0.28, 1.72, hw, hi); c.beginPath(); c.ellipse(0.5, 1.52, 0.24, 0.18, 0, 0, 7); c.strokeStyle = hi; c.lineWidth = hw; c.stroke();
+      R(1.03, 0.09, 1.69, 0.54, hw, hi); c.beginPath(); c.arc(1.36, 0.31, 0.16, 0, 7); c.stroke();
+      R(0.16, 2.75, 2.2, 4.45, hw, hi); R(0.22, 2.85, 0.62, 3.55, hw, hi); R(0.22, 3.65, 0.62, 4.35, hw, hi); path([[0.85, 2.75], [0.85, 4.45]], hw, hi);
+      R(0.17, 2.3, 0.56, 2.68, hw, hi); R(0.17, 4.5, 0.56, 4.88, hw, hi);
+      R(3.38, 0.12, 3.98, 1.54); path([[3.38, 0.12], [3.98, 1.54]], 0.015); R(3.45, 2.1, 3.98, 4.3); R(2.85, 3.3, 3.35, 3.8);
+      c.restore();
+    }
+    F2(c, ink);
+    // Dimension strings: blue, like a selected element, once the pilot is measured.
+    const d = step === 3 ? blue : "#56657a", lw = step === 3 ? 0.055 : 0.022, fs = step === 3 ? 0.46 : 0.3;
+    const tick = (x, y) => path([[x - 0.12, y + 0.12], [x + 0.12, y - 0.12]], lw * 1.6, d);
+    path([[4, 12.35], [8, 12.35]], lw, d); [4, 8].forEach((x) => { tick(x, 12.35); path([[x, 11.95], [x, 12.55]], lw * 0.7, d); }); text("4000", 6, 12.78, d, fs);
+    path([[9.05, 6.5], [9.05, 11.5]], lw, d); [6.5, 11.5].forEach((y) => { tick(9.05, y); path([[8.6, y], [9.25, y]], lw * 0.7, d); }); text("5000", 9.48, 9, d, fs, -Math.PI / 2);
+    if (step !== 3) { path([[0, 12.35], [4, 12.35]], lw, d); tick(0, 12.35); text("4000", 2, 12.72, d, fs); path([[9.05, 0], [9.05, 5]], lw, d); [0, 5].forEach((y) => tick(9.05, y)); text("5000", 9.42, 2.5, d, fs, -Math.PI / 2); }
+  });
+}
+function F2(c, ink) { c.fillStyle = ink; c.fillRect(-0.24, 5, 0.24, 0.3); c.fillRect(-0.24, 6.2, 0.24, 0.3); c.fillRect(8, 5, 0.24, 0.3); c.fillRect(8, 6.2, 0.24, 0.3); }
+
+/* ---------- furniture shared by the product scenes ---------- */
+Object.assign(M, {
+  steel: mat(0xc3cbd3, 0.45), flange: mat(0x8e98a3, 0.5), ret: mat(0x8fb0d6, 0.5), ahu: mat(0xe6e9ec, 0.5), ahuBlue: mat(0x2f6db5, 0.5),
+  bad: mat(0xe0402b, 0.6), brick: mat(0, 0.9, canvasTex(512, 512, (g, w, h) => {
+    g.fillStyle = "#b9aea3"; g.fillRect(0, 0, w, h);
+    for (let r = 0; r < 14; r++) for (let i = -1; i < 5; i++) { const k = rand() * 26; g.fillStyle = `rgb(${142 + k},${86 + k * 0.8},${66 + k * 0.7})`; g.fillRect((i + (r % 2) / 2) * (w / 4) + 3, (r * h) / 14 + 3, w / 4 - 6, h / 14 - 6); }
+  })), paper: mat(0xffffff, 1), pencil: mat(0xe9a92c, 0.5), graphite: mat(0x22262b, 0.5), laminate: mat(0x34597f, 0.5), mirror: mat(0xcfe0ec, 0.1),
+});
+const TINT = new Map([[M.floor, 0xbc8e62], [M.tile, 0xc8d0d6], [M.carpet, 0x5c708a], [M.rug, 0xcec6b8], [M.oak, 0x9e6c42]]);
+function chair(g, x, z, rot, m = M.fabric) {
+  const c = new THREE.Group(); c.position.set(x, 0.03, z); c.rotation.y = rot; g.add(c);
+  box(c, m, -0.23, 0.42, -0.23, 0.23, 0.5, 0.23, { r: 0.03 }); box(c, m, -0.23, 0.5, -0.25, 0.23, 0.88, -0.19, { r: 0.028 });
+  for (const a of [-0.19, 0.19]) for (const b of [-0.19, 0.19]) cyl(c, M.dark, a, 0, b, 0.016, 0.42);
+}
+function table(g, x0, z0, x1, z1, m = M.oak) {
+  box(g, m, x0, 0.71, z0, x1, 0.76, z1);
+  for (const a of [x0 + 0.06, x1 - 0.1]) for (const b of [z0 + 0.06, z1 - 0.1]) box(g, M.dark, a, 0.03, b, a + 0.05, 0.71, b + 0.05, { edge: false });
+}
+function sofa(g, x0, z0, x1, z1, m = M.fabric) { // back against x0
+  box(g, m, x0, 0.1, z0, x1, 0.4, z1, { r: 0.05 }); box(g, m, x0, 0.3, z0, x0 + 0.25, 0.82, z1, { r: 0.07 });
+  for (const b of [z0, z1 - 0.2]) box(g, m, x0, 0.25, b, x1, 0.6, b + 0.2, { r: 0.06 });
+  const h = (z1 - z0 - 0.4) / 2; for (const i of [0, 1]) box(g, m, x0 + 0.2, 0.36, z0 + 0.2 + i * h, x1 + 0.02, 0.52, z0 + 0.2 + (i + 1) * h - 0.01, { r: 0.05 });
+  box(g, M.throw, x0 + 0.24, 0.5, z0 + 0.25, x0 + 0.38, 0.82, z0 + 0.62, { r: 0.05 });
+}
+function wc(g, x, z) { box(g, M.ceramic, x - 0.2, 0.42, z, x + 0.2, 0.84, z + 0.18, { r: 0.04 }); cyl(g, M.ceramic, x, 0.04, z + 0.4, 0.17, 0.38, 0.12); cyl(g, M.ceramic, x, 0.42, z + 0.4, 0.21, 0.05, 0.21); }
+
+/* ---------- plans: one definition drives both the drawing and the model ---------- */
+const FLAT = {
+  w: 6, d: 5,
+  walls: [
+    ["x", 0, -0.1, 6.1, 0.2, [{ kind: "window", a: 1, b: 2.6 }, { kind: "window", a: 4.2, b: 5.4 }]],
+    ["x", 5, -0.1, 6.1, 0.2, [{ kind: "window", a: 0.8, b: 2.6 }, { kind: "door", a: 3.1, b: 4.05, rot: 1.25 }]],
+    ["z", 0, 0.1, 4.9, 0.2, []], ["z", 6, 0.1, 4.9, 0.2, [{ kind: "window", a: 3.1, b: 4.5 }]],
+    ["z", 3.6, 0.1, 2.65, 0.1, [{ kind: "door", a: 1.55, b: 2.4, rot: -Math.PI / 2 + 1.25 }]], ["x", 2.6, 3.65, 5.9, 0.1, []],
+  ],
+  items: [[0.15, 1.2, 1, 3.2], [1.5, 1.7, 2.1, 2.7], [4.1, 0.15, 5.6, 2.15], [3.75, 2.68, 5.85, 3.25], [4.55, 3.75, 5.55, 4.45]],
+  fill(g) {
+    box(g, M.rug, 0.5, 0.03, 1, 2.6, 0.045, 3.4, { edge: false }); sofa(g, 0.15, 1.2, 1, 3.2);
+    box(g, M.oak, 1.5, 0.3, 1.7, 2.1, 0.36, 2.7); box(g, M.dark, 1.6, 0.03, 1.8, 2, 0.3, 2.6, { edge: false });
+    box(g, M.oak, 3.2, 0.03, 0.3, 3.54, 0.45, 1.4); box(g, M.screen, 3.48, 0.6, 0.35, 3.53, 1.2, 1.35);
+    box(g, M.oak, 4.05, 0.03, 0.12, 5.65, 1.05, 0.18); box(g, M.dark, 4.15, 0.1, 0.18, 5.55, 0.3, 2.12);
+    box(g, M.linen, 4.14, 0.3, 0.19, 5.56, 0.55, 2.13, { r: 0.07 }); box(g, M.throw, 4.1, 0.5, 1.2, 5.6, 0.63, 1.85, { r: 0.05 });
+    for (const x of [4.2, 4.9]) box(g, M.linen, x, 0.54, 0.24, x + 0.62, 0.7, 0.62, { r: 0.07 });
+    box(g, M.oak, 3.75, 0.03, 2.68, 5.85, 0.84, 3.25); box(g, M.stone, 3.72, 0.84, 2.66, 5.88, 0.88, 3.28);
+    box(g, M.metal, 4.1, 0.875, 2.78, 4.6, 0.89, 3.14); box(g, M.screen, 5.05, 0.875, 2.76, 5.6, 0.89, 3.16);
+    table(g, 4.55, 3.75, 5.55, 4.45); chair(g, 4.8, 4.72, Math.PI); chair(g, 5.3, 4.72, Math.PI); chair(g, 4.3, 4.1, Math.PI / 2);
+  },
+};
+const OFFICE = {
+  w: 7, d: 5, columns: [[0, 0], [3.5, 0], [7, 0], [0, 5], [3.5, 5], [7, 5]],
+  walls: [
+    ["x", 0, 0.2, 3.3, 0.2, [{ kind: "window", a: 0.9, b: 2.7 }]], ["x", 0, 3.7, 6.8, 0.2, [{ kind: "window", a: 4.3, b: 6.2 }]],
+    ["x", 5, 0.2, 3.3, 0.2, [{ kind: "window", a: 0.7, b: 2.9 }]], ["x", 5, 3.7, 6.8, 0.2, [{ kind: "window", a: 4.1, b: 6.3 }]],
+    ["z", 0, 0.2, 4.8, 0.2, []], ["z", 7, 0.2, 4.8, 0.2, [{ kind: "door", a: 0.8, b: 1.75, rot: -Math.PI / 2 - 1.25 }, { kind: "window", a: 2.5, b: 4.3 }]],
+    ["z", 3.5, 0.2, 4.8, 0.12, [{ kind: "door", a: 0.8, b: 1.7, rot: -Math.PI / 2 + 1.25 }]],
+  ],
+  items: [[0.9, 1.5, 2.1, 3.9], [4, 2.1, 4.7, 3.5], [4, 3.5, 4.7, 4.8], [5.9, 2.4, 6.6, 3.9]],
+  fill(g) {
+    table(g, 0.95, 1.4, 2.05, 3.9); for (const z of [1.8, 2.65, 3.5]) { chair(g, 0.65, z, Math.PI / 2); chair(g, 2.4, z, -Math.PI / 2); }
+    for (const [x, z] of [[3.95, 2.2], [3.95, 3.55]]) { table(g, x, z, x + 0.7, z + 1.25, M.linen); box(g, M.screen, x + 0.15, 0.85, z + 0.35, x + 0.19, 1.2, z + 0.95); box(g, M.metal, x + 0.13, 0.76, z + 0.55, x + 0.22, 0.86, z + 0.75, { edge: false }); chair(g, x + 1.0, z + 0.62, -Math.PI / 2, M.throw); }
+    box(g, M.oak, 4.3, 0.03, 0.12, 6.2, 0.75, 0.5);
+  },
+};
+function model(parent, def, x, z) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
+  box(g, M.slab, -0.25, -0.2, -0.25, def.w + 0.25, 0, def.d + 0.25); box(g, M.floor, 0, 0, 0, def.w, 0.03, def.d, { edge: false });
+  def.walls.forEach((w) => wall(g, ...w));
+  (def.columns ?? []).forEach(([a, b]) => { box(g, M.slab, a - 0.2, 0, b - 0.2, a + 0.2, CUT, b + 0.2, { edge: false }); box(g, M.cut, a - 0.2, CUT, b - 0.2, a + 0.2, CUT + 0.02, b + 0.2, { edge: false }); });
+  def.fill(g); return g;
+}
+/** Every stroke of a plan, as straight pieces tagged with a layer. */
+function strokes(def, line) {
+  const rect = (a, b, c, d, l) => { line(a, b, c, b, l); line(c, b, c, d, l); line(c, d, a, d, l); line(a, d, a, b, l); };
+  for (const [ax, at, from, to, th, open] of def.walls) {
+    const R = (a, b, t, l) => (ax === "x" ? rect(a, at - t / 2, b, at + t / 2, l) : rect(at - t / 2, a, at + t / 2, b, l));
+    let c = from;
+    for (const o of [...open].sort((p, q) => p.a - q.a)) {
+      R(c, o.a, th, "wall");
+      if (o.kind === "window") { R(o.a, o.b, th, "window"); R(o.a, o.b, 0.02, "window"); }
+      else {
+        const len = o.b - o.a, hx = ax === "x" ? o.a : at, hz = ax === "x" ? at : o.a, t0 = ax === "x" ? 0 : -Math.PI / 2, t1 = t0 + Math.sign(o.rot - t0) * Math.PI / 2;
+        const P = (t) => [hx + Math.cos(t) * len, hz - Math.sin(t) * len];
+        line(hx, hz, ...P(t1), "door"); for (let i = 0; i < 12; i++) line(...P(t0 + ((t1 - t0) * i) / 12), ...P(t0 + ((t1 - t0) * (i + 1)) / 12), "door");
+      }
+      c = o.b;
+    }
+    R(c, to, th, "wall");
+  }
+  (def.columns ?? []).forEach(([a, b]) => rect(a - 0.2, b - 0.2, a + 0.2, b + 0.2, "column"));
+  def.items.forEach((i) => rect(...i, "item"));
+}
+function sheet(parent, x, z, w, d, m, draw) { // plan space origin sits `m` in from the sheet's corner
+  const P = 170, t = canvasTex((w + 2 * m) * P, (d + 2 * m) * P, (c, cw, ch) => { c.setTransform(P, 0, 0, P, m * P, m * P); c.lineCap = "round"; draw(c); });
+  const s = new THREE.Mesh(new THREE.BoxGeometry(w + 2 * m, 0.05, d + 2 * m), [M.paper, M.paper, mat(0, 1, t), M.paper, M.paper, M.paper]);
+  s.position.set(x + w / 2, -0.17, z + d / 2); s.castShadow = s.receiveShadow = true; parent.add(s);
+}
+const write = (c, t, x, y, col, size, font = "Arial") => { c.save(); c.translate(x, y); c.scale(0.01, 0.01); c.fillStyle = col; c.font = `${size * 100}px ${font}`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(t, 0, 0); c.restore(); };
+function handSheet(s, def, x, z) {
+  sheet(s, x, z, def.w, def.d, 0.9, (c) => {
+    c.fillStyle = "#fffdf6"; c.fillRect(-1, -1, 20, 20);
+    c.strokeStyle = "rgba(90,140,190,.22)"; c.lineWidth = 0.012; for (let i = -1; i < 9; i += 0.35) { c.beginPath(); c.moveTo(i, -1); c.lineTo(i, 9); c.moveTo(-1, i); c.lineTo(9, i); c.stroke(); }
+    const j = () => (rand() - 0.5) * 0.07;
+    strokes(def, (a, b, p, q, l) => { for (let k = 0; k < (l === "wall" ? 3 : 2); k++) { c.strokeStyle = `rgba(38,42,52,${l === "wall" ? 0.85 : 0.6})`; c.lineWidth = l === "wall" ? 0.055 : 0.032; c.beginPath(); c.moveTo(a + j(), b + j()); c.quadraticCurveTo((a + p) / 2 + j(), (b + q) / 2 + j(), p + j(), q + j()); c.stroke(); } });
+    write(c, "living", 2.1, 4.05, "#2a3f66", 0.5, "'Segoe Print','Comic Sans MS',cursive"); write(c, "bed", 4.85, 1.2, "#2a3f66", 0.42, "'Segoe Print','Comic Sans MS',cursive"); write(c, "6 m", 3, 5.5, "#b8392a", 0.5, "'Segoe Print','Comic Sans MS',cursive");
+  });
+  const p = new THREE.Group(); const r = 0.09, body = cyl(p, M.pencil, 0, 0, 0, r, 2.6); body.geometry = new THREE.CylinderGeometry(r, r, 2.6, 6);
+  cyl(p, M.linen, 0, 2.6, 0, 0.02, 0.35, r); cyl(p, M.graphite, 0, 2.86, 0, 0.004, 0.1, 0.026); cyl(p, M.metal, 0, -0.2, 0, r, 0.2); cyl(p, M.bad, 0, -0.42, 0, r, 0.22);
+  p.rotation.set(Math.PI / 2, 0, 0.75); p.position.set(x + 4.4, -0.04, z + 4.2); s.add(p);
+}
+function cadSheet(s, def, x, z) {
+  const col = { wall: "#f4f6f8", window: "#37d4e8", door: "#f2d64b", column: "#ff5a4a", item: "#8b98a8" };
+  sheet(s, x, z, def.w, def.d, 1.25, (c) => {
+    c.fillStyle = "#1c232d"; c.fillRect(-2, -2, 20, 20);
+    c.strokeStyle = "rgba(255,255,255,.05)"; c.lineWidth = 0.012; for (let i = -2; i < 10; i += 0.5) { c.beginPath(); c.moveTo(i, -2); c.lineTo(i, 10); c.moveTo(-2, i); c.lineTo(10, i); c.stroke(); }
+    c.strokeStyle = "#4fae6a"; c.lineWidth = 0.025; c.setLineDash([0.3, 0.12, 0.06, 0.12]);
+    [0, 3.5, 7].forEach((a) => { c.beginPath(); c.moveTo(a, -0.5); c.lineTo(a, 5.9); c.stroke(); }); [0, 5].forEach((b) => { c.beginPath(); c.moveTo(-0.5, b); c.lineTo(7.9, b); c.stroke(); }); c.setLineDash([]);
+    const bub = (a, b, t) => { c.beginPath(); c.arc(a, b, 0.27, 0, 7); c.stroke(); write(c, t, a, b, "#7fe09a", 0.3); };
+    bub(0, -0.8, "A"); bub(3.5, -0.8, "B"); bub(7, -0.8, "C"); bub(-0.8, 0, "1"); bub(-0.8, 5, "2");
+    strokes(def, (a, b, p, q, l) => { c.strokeStyle = col[l]; c.lineWidth = l === "wall" || l === "column" ? 0.05 : 0.032; c.beginPath(); c.moveTo(a, b); c.lineTo(p, q); c.stroke(); });
+    c.strokeStyle = "#e36bd0"; c.lineWidth = 0.028; c.beginPath(); c.moveTo(0, 5.75); c.lineTo(7, 5.75); c.stroke(); write(c, "7000", 1.75, 5.98, "#e36bd0", 0.3);
+  });
+}
+/** Samples the model's own surfaces, as a laser scanner would. */
+function cloud(s, def, x, z) {
+  const src = new THREE.Group(); model(src, def, x, z); src.updateMatrixWorld(true);
+  const pos = [], col = [], A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), n = new THREE.Vector3(), e = new THREE.Vector3(), k = new THREE.Color();
+  src.traverse((o) => {
+    if (!o.isMesh || o.material === M.glass || o.material === M.slab) return;
+    const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry, p = g.attributes.position;
+    for (let i = 0; i < p.count; i += 3) {
+      A.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); B.fromBufferAttribute(p, i + 1).applyMatrix4(o.matrixWorld); C.fromBufferAttribute(p, i + 2).applyMatrix4(o.matrixWorld);
+      n.crossVectors(e.subVectors(B, A).clone(), C.clone().sub(A)); const area = n.length() / 2; n.normalize();
+      let m = area * 620; m = Math.floor(m) + (rand() < m % 1 ? 1 : 0);
+      for (let q = 0; q < m; q++) {
+        let u = rand(), v = rand(); if (u + v > 1) { u = 1 - u; v = 1 - v; }
+        const P = A.clone().addScaledVector(B.clone().sub(A), u).addScaledVector(C.clone().sub(A), v);
+        pos.push(P.x + (rand() - 0.5) * 0.025, P.y + (rand() - 0.5) * 0.025, P.z + (rand() - 0.5) * 0.025);
+        const mt = o.material === M.cut ? M.wall : o.material; k.set(TINT.get(mt) ?? mt.color); k.lerp(new THREE.Color(0x2f78c8), 0.28); k.multiplyScalar(0.55 + 0.3 * Math.abs(n.y) + 0.12 * Math.abs(n.x) + rand() * 0.15); col.push(k.r, k.g, k.b);
+      }
+    }
+  });
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  s.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 2.1, sizeAttenuation: false, vertexColors: true })));
+}
+
+/* ---------- HVAC ---------- */
+function hvacRoom(s, ducts, issues) {
+  const g = new THREE.Group(); s.add(g); const Hh = 2.9;
+  box(g, M.slab, -0.25, -0.2, -0.25, 7.2, 0, 5.2); box(g, M.carpet, 0, 0, 0, 7.2, 0.03, 5.2, { edge: false });
+  const W1 = (m, a, b, y0, y1, t = 0.1) => box(g, m, a, y0, -0.1 - t, b, y1, -0.1 + t, { edge: false });
+  W1(M.wall, -0.2, 1.2, 0, Hh); W1(M.wall, 3, 4.2, 0, Hh); W1(M.wall, 6, 7.2, 0, Hh);
+  for (const [a, b] of [[1.2, 3], [4.2, 6]]) { W1(M.wall, a, b, 0, 0.8); W1(M.wall, a, b, 2.2, Hh); W1(M.glass, a, b, 0.8, 2.2, 0.015); for (const x of [a, (a + b) / 2, b - 0.05]) W1(M.frame, x, x + 0.05, 0.8, 2.2, 0.05); W1(M.frame, a, b, 0.8, 0.86, 0.06); W1(M.frame, a, b, 2.15, 2.2, 0.05); }
+  box(g, M.wall, -0.2, 0, 0, 0, Hh, 5.2, { edge: false }); box(g, M.cut, -0.2, Hh, -0.2, 7.2, Hh + 0.02, 0, { edge: false }); box(g, M.cut, -0.2, Hh, 0, 0, Hh + 0.02, 5.2, { edge: false });
+  table(g, 2, 2.2, 5.2, 3.5); for (const x of [2.5, 3.6, 4.7]) { chair(g, x, 1.85, 0, M.throw); chair(g, x, 3.85, Math.PI, M.throw); }
+  if (!ducts) return;
+  const bad = (i) => (issues && issues.includes(i) ? M.bad : M.steel), y = 2.25;
+  const run = (m, ax, at, a, b, w, h, yc) => {
+    const B = (mm, p, q, k) => (ax === "x" ? box(g, mm, p, yc - h / 2 - k, at - w / 2 - k, q, yc + h / 2 + k, at + w / 2 + k) : box(g, mm, at - w / 2 - k, yc - h / 2 - k, p, at + w / 2 + k, yc + h / 2 + k, q));
+    B(m, a, b, 0); const n = Math.max(1, Math.round((b - a) / 1.1)); for (let i = 0; i <= n; i++) { const p = a + ((b - a - 0.04) * i) / n; B(m === M.bad ? M.bad : M.flange, p, p + 0.04, 0.025); }
+  };
+  const diff = (m, x, z) => { box(g, m, x - 0.11, y - 0.32, z - 0.11, x + 0.11, y - 0.1, z + 0.11, { edge: false }); for (let i = 0; i < 4; i++) box(g, m === M.bad ? M.bad : i % 2 ? M.metal : M.linen, x - 0.32 + i * 0.07, y - 0.4 + i * 0.01, z - 0.32 + i * 0.07, x + 0.32 - i * 0.07, y - 0.36 + i * 0.012, z + 0.32 - i * 0.07, { edge: i === 0 }); };
+  run(M.steel, "x", 2.7, 0.8, 7.9, 0.6, 0.38, y);
+  [1.5, 3.7, 5.9].forEach((x, i) => { run(bad(i), "z", x, 3.0, 4.5, 0.32, 0.24, y); run(M.steel, "z", x, 1.3, 2.4, 0.32, 0.24, y); diff(issues?.includes(10 + i) ? M.bad : M.steel, x, 4.4); diff(M.steel, x, 1.45); });
+  run(issues?.includes(20) ? M.bad : M.ret, "x", 0.65, 2.6, 7.9, 0.42, 0.32, y);
+  box(g, M.slab, 7.8, -0.2, 0.1, 9.7, 0, 3.4); box(g, M.ahu, 7.9, 0.1, 0.25, 9.5, 2.7, 3.2); box(g, M.ahuBlue, 7.88, 0, 0.23, 9.52, 0.12, 3.22);
+  for (const z of [0.4, 1.35, 2.3]) { box(g, M.ahu, 9.5, 0.25, z, 9.53, 2.55, z + 0.8); box(g, M.metal, 9.53, 1.3, z + 0.68, 9.56, 1.5, z + 0.72, { edge: false }); }
+  for (let i = 0; i < 9; i++) box(g, M.flange, 8.15, 0.5 + i * 0.13, 3.2, 9.25, 0.57 + i * 0.13, 3.23, { edge: false });
+}
+
+/* ---------- the family: one lounge chair ---------- */
+function lounge(parent, k) {
+  const g = new THREE.Group(); g.scale.setScalar(k); parent.add(g);
+  for (const x of [-0.33, 0.29]) {
+    box(g, M.oak, x, 0, 0.24, x + 0.04, 0.58, 0.29); box(g, M.oak, x, 0, -0.34, x + 0.04, 0.6, -0.29);
+    box(g, M.oak, x - 0.015, 0.58, -0.36, x + 0.055, 0.62, 0.33, { r: 0.015 }); box(g, M.oak, x, 0.24, -0.3, x + 0.04, 0.29, 0.25);
+  }
+  box(g, M.oak, -0.3, 0.24, 0.2, 0.3, 0.29, 0.24); box(g, M.oak, -0.3, 0.24, -0.3, 0.3, 0.29, -0.26);
+  box(g, M.fabric, -0.28, 0.28, -0.26, 0.28, 0.43, 0.32, { r: 0.05 });
+  const b = new THREE.Group(); b.position.set(0, 0.36, -0.24); b.rotation.x = -0.26; g.add(b); box(b, M.fabric, -0.28, 0, -0.07, 0.28, 0.58, 0.07, { r: 0.055 }); box(b, M.throw, -0.17, 0.1, 0.06, 0.17, 0.38, 0.16, { r: 0.045 });
+  return g;
+}
+
+/* ---------- the module: a standard toilet room ---------- */
+const WCROOM = { w: 5, d: 3.4, walls: [["x", 0, -0.1, 5.1, 0.2, []], ["z", 0, 0.1, 3.3, 0.2, []], ["x", 3.4, -0.1, 5.1, 0.2, []], ["z", 5, 0.1, 3.3, 0.2, [{ kind: "door", a: 2.1, b: 3.05, rot: -Math.PI / 2 - 1.2 }]]], items: [] };
+function wcModule(s, x, z) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); s.add(g);
+  box(g, M.slab, -0.25, -0.2, -0.25, 5.25, 0, 3.65); box(g, M.tile, 0, 0, 0, 5, 0.03, 3.4, { edge: false });
+  CUT = 1.9; WCROOM.walls.slice(0, 2).forEach((w) => wall(g, ...w)); CUT = 0.7; wall(g, ...WCROOM.walls[2]); wall(g, "z", 5, 0.1, 3.3, 0.2); CUT = 1.5;
+  for (let i = 0; i < 3; i++) {
+    const a = 0.1 + i * 1.0; wc(g, a + 0.5, 0.14); box(g, M.laminate, a + 0.98, 0.15, 0.1, a + 1.01, 1.15, 1.5);
+    box(g, M.laminate, a, 0.15, 1.48, a + 0.14, 1.15, 1.51); box(g, M.laminate, a + 0.84, 0.15, 1.48, a + 0.98, 1.15, 1.51);
+    const d = new THREE.Group(); d.position.set(a + 0.14, 0, 1.49); d.rotation.y = 0.95; box(d, M.laminate, 0, 0.15, -0.015, 0.68, 1.15, 0.015); g.add(d);
+  }
+  box(g, M.oak, 3.35, 0.4, 0.1, 4.85, 0.8, 0.6); box(g, M.stone, 3.32, 0.8, 0.1, 4.88, 0.85, 0.63);
+  for (const a of [3.72, 4.48]) { cyl(g, M.ceramic, a, 0.85, 0.36, 0.2, 0.1, 0.16); cyl(g, M.metal, a, 0.85, 0.15, 0.015, 0.22); box(g, M.mirror, a - 0.3, 1.1, 0.1, a + 0.3, 1.8, 0.12); }
+}
+function wcSheet(s, x, z, full) {
+  sheet(s, x, z, 5, 3.4, 0.9, (c) => {
+    c.fillStyle = "#fbfcfd"; c.fillRect(-2, -2, 20, 20); c.strokeStyle = "#8a96a5"; c.lineWidth = 0.03; c.strokeRect(-0.72, -0.72, 6.44, 4.84);
+    strokes(WCROOM, (a, b, p, q) => { c.strokeStyle = "#1d2733"; c.lineWidth = 0.055; c.beginPath(); c.moveTo(a, b); c.lineTo(p, q); c.stroke(); });
+    c.setLineDash([0.16, 0.1]); c.strokeStyle = "#1f6fd0"; c.lineWidth = 0.05; c.strokeRect(0.25, 0.25, 4.5, 2.9); c.setLineDash([]);
+    write(c, "WC  5.0 × 3.4", 2.5, 1.7, "#1f6fd0", 0.46);
+  });
+}
+
+/* ---------- the hero building ---------- */
+function heroBuilding(m, stage) {
+  const F = 3.3, g = new THREE.Group(); m.add(g);
+  if (stage > 1) {
+    box(g, M.slab, -0.4, 0, -0.4, 8.4, 0.15, 11.9); box(g, M.floor, 0, 0.15, 0, 8, 0.17, 11.5, { edge: false });
+    for (const x of [0.2, 4, 7.7]) for (const z of [0.2, 3.9, 7.6, 11.2]) box(g, M.ahu, x - 0.17, 0.15, z - 0.17, x + 0.17, F, z + 0.17);
+    box(g, M.ahu, -0.34, F, -0.34, 8.34, F + 0.3, 11.84);
+  }
+  if (stage > 2) {
+    box(g, M.wall, -0.2, 0.15, -0.2, 0, F, 11.7, { edge: false }); box(g, M.wall, 0, 0.15, -0.2, 8.2, F, 0, { edge: false });
+    // Lobby, seen through the glass
+    box(g, M.oak, 2.2, 0.17, 6.6, 5, 1.2, 7.2); box(g, M.stone, 2.1, 1.2, 6.5, 5.1, 1.26, 7.3); box(g, M.rug, 1, 0.17, 8.6, 3.8, 0.19, 10.9, { edge: false });
+    const l = new THREE.Group(); l.position.y = 0.15; g.add(l); sofa(l, 1, 8.8, 1.9, 10.8, M.throw); table(l, 6, 5, 7.2, 6.4); chair(l, 6.6, 6.75, Math.PI); chair(l, 6.6, 4.65, 0);
+    box(g, M.steel, 0.8, 2.6, 9.4, 7.5, 2.95, 9.95); box(g, M.steel, 6.2, 2.6, 4.6, 6.7, 2.95, 9.4);
+    // Brick end, then a curtain wall round the corner
+    box(g, M.brick, 8, 0.15, -0.2, 8.25, F, 4, { edge: false });
+    for (const z of [0.7, 2.3]) { box(g, M.frame, 8.22, 1, z, 8.28, 2.5, z + 1.1); box(g, M.mirror, 8.27, 1.07, z + 0.07, 8.29, 2.43, z + 1.03, { edge: false }); }
+    const post = (x, z) => box(g, M.frame, x - 0.04, 0.15, z - 0.04, x + 0.04, F, z + 0.04, { edge: false });
+    box(g, M.glass, 8.1, 0.15, 4, 8.12, F, 11.6, { edge: false, cast: false }); box(g, M.glass, 0, 0.15, 11.6, 8.1, F, 11.62, { edge: false, cast: false });
+    for (let i = 0; i <= 6; i++) post(8.11, 4.04 + (i * 7.56) / 6); for (let i = 0; i <= 6; i++) post(0.04 + (i * 8.03) / 6, 11.61);
+    for (const y of [0.15, 2.45, F - 0.08]) { box(g, M.frame, 8.07, y, 4, 8.15, y + 0.08, 11.65, { edge: false }); box(g, M.frame, 0, y, 11.57, 8.15, y + 0.08, 11.65, { edge: false }); }
+    box(g, M.oak, 2.7, 2.5, 11.6, 5.4, 2.62, 12.7); for (const x of [2.8, 5.24]) box(g, M.frame, x, 0, 12.52, x + 0.06, 2.5, 12.58, { edge: false }); box(g, M.slab, 2.7, 0, 11.9, 5.4, 0.1, 12.7);
+  }
+  if (stage > 3) {
+    const u = new THREE.Group(); u.position.y = F + 0.3; g.add(u); ROOMS.forEach((r) => room(u, r));
+    box(u, M.carpet, 0, 0, 5.075, 8, 0.03, 6.425, { edge: false }); for (const x of [-0.12, 8.12]) wall(u, "z", x, 5, 6.5, 0.24, [{ kind: "window", a: 5.3, b: 6.2 }]);
+  }
+}
+
+/* ---------- the list of renders ---------- */
+const planCorners = [SX0, SX1].flatMap((x) => [SZ0, SZ1].map((z) => [x, 0, z]));
+const planMesh = (s, step) => {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(SX1 - SX0, 0.06, SZ1 - SZ0), [M.linen, M.linen, mat(0, 1, sheetTex(step)), M.linen, M.linen, M.linen]);
+  m.position.set((SX0 + SX1) / 2, -0.03, (SZ0 + SZ1) / 2); m.castShadow = m.receiveShadow = true; s.add(m);
+  const g = new THREE.Group(); g.position.y = 0.01; s.add(g); return g;
+};
+const corners = (x, z, w, d, m, h) => [x - m, x + w + m].flatMap((a) => [z - m, z + d + m].flatMap((b) => [[a, -0.2, b], [a, h, b]]));
+const CARD = { w: 1200, h: 728, fit: 1.96, shade: 0.5, floor: -0.2 };
+/** Two things side by side on screen: the input on the left, the output on the right. */
+const pair = (L, R) => ({ L, R });
+const AT = { sketch: pair([-4.3, 3.3], [3.3, -2.2]), dwg: pair([-5.2, 3.9], [3.5, -2.4]), scan: pair([-3.9, 3.2], [3, -2.3]), module: pair([-3.6, 2.9], [2.7, -1.6]) };
+const SCENES = {};
+for (const n of [1, 2, 3, 4]) SCENES[`process/step-${n}`] = {
+  w: W, h: H, ground: n === 1, floor: -0.5, shade: 0.75, frame: [...planCorners, [-0.24, CUT + 0.1, -0.24]],
+  build(s) { const m = planMesh(s, n); if (n > 1) (n === 4 ? ROOMS : ROOMS.slice(0, 1)).forEach((r) => room(m, r)); if (n === 4) { box(m, M.carpet, 0, 0, 5.075, 8, 0.03, 6.425, { edge: false }); for (const x of [-0.12, 8.12]) wall(m, "z", x, 5, 6.5, 0.24, [{ kind: "window", a: 5.3, b: 6.2 }]); } },
+  pins: n === 3 ? [[4.6, 1.5, 6.5], [8.12, 1.5, 8.2], [5.2, 1.5, 11.62]].map((p) => ({ p })) : [],
+};
+for (const n of [1, 2, 3, 4]) SCENES[`hero/stage-${n}`] = {
+  w: 1320, h: 1160, el: 38, ground: n === 1, floor: -0.5, shade: 0.75, frame: [...planCorners, [-0.34, 5.2, -0.34], [8.3, 5.2, -0.34]],
+  build(s) { heroBuilding(planMesh(s, 2), n); },
+};
+const card = (slug, frame, a, b, extra = {}) => { SCENES[`solutions/${slug}-in`] = { ...CARD, ground: true, frame, ...extra, pins: [], dims: [], build: a }; SCENES[`solutions/${slug}-out`] = { ...CARD, ground: true, frame, ...extra, build: b }; };
+{
+  const { sketch: k, dwg: d, scan: c, module: m } = AT;
+  card("sketch-to-bim", [...corners(...k.L, 6, 5, 0.9, -0.1), ...corners(...k.R, 6, 5, 0.25, 1.5)], (s) => handSheet(s, FLAT, ...k.L), (s) => model(s, FLAT, ...k.R));
+  card("dwg-to-revit", [...corners(...d.L, 7, 5, 1.25, -0.1), ...corners(...d.R, 7, 5, 0.25, 1.5)], (s) => cadSheet(s, OFFICE, ...d.L), (s) => model(s, OFFICE, ...d.R));
+  card("scan-to-bim", [...corners(...c.L, 6, 5, 0.1, 1.5), ...corners(...c.R, 6, 5, 0.25, 1.5)], (s) => cloud(s, FLAT, ...c.L), (s) => model(s, FLAT, ...c.R));
+  card("module-automation", [...corners(...m.L, 5, 3.4, 0.9, -0.1), ...corners(...m.R, 5, 3.4, 0.25, 1.9)], (s) => wcSheet(s, ...m.L), (s) => wcModule(s, ...m.R));
+  const hv = [...corners(0, 0, 9.5, 5.2, 0.2, 0), [-0.2, 2.95, -0.2], [9.6, 2.8, 0], [-0.2, 2.95, 5.2]];
+  // Here the output contains the input, so it covers it and brings no second shadow.
+  card("hvac-builder", hv, (s) => hvacRoom(s, false), (s) => hvacRoom(s, true), { el: 36, fit: 1.74, shift: [70, 36] });
+  card("hvac-qa-qc", hv, (s) => hvacRoom(s, true), (s) => hvacRoom(s, true, [0, 12, 20]), { el: 36, fit: 1.74, shift: [70, 36], pins: [[1.5, 2.4, 3.9], [5.9, 1.95, 4.4], [5, 2.45, 0.65]].map((p, i) => ({ p, label: String(i + 1) })) });
+  for (const x of ["hvac-builder", "hvac-qa-qc"]) SCENES[`solutions/${x}-out`].ground = false;
+  SCENES["solutions/family-generator-in"] = { ...CARD, ground: false, el: 24, frame: FAM(), build() {}, photo: true };
+  SCENES["solutions/family-generator-out"] = { ...CARD, ground: true, floor: 0, el: 24, frame: FAM(), build(s) { const g = lounge(s, 1); g.position.set(0.42, 0, -0.42); g.rotation.y = 0.15; }, dims: [{ a: [0.02, 0, -0.02], b: [0.72, 0, -0.12], off: [0, 34], t: "700" }, { a: [0.84, 0, -0.5], b: [0.84, 0.88, -0.5], off: [26, 0], t: "880" }] };
+}
+function FAM() { return [[-0.9, 0, 0.9], [0.95, 0, -0.95], [0.42, 1.0, -0.42], [0.3, 0, 0.1]]; }
+
+/* ---------- light and render ---------- */
+const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true });
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+
+async function shoot(def, passes) {
+  const { w, h } = def; seed = 7;
+  renderer.setSize(w, h, false);
+  const target = new THREE.WebGLRenderTarget(w, h, { type: THREE.FloatType });
+  const s = new THREE.Scene(), pts = def.frame.map((p) => new THREE.Vector3(...p));
+  const bb = new THREE.Box3().setFromPoints(pts), C = bb.getCenter(new THREE.Vector3()), R = bb.getSize(new THREE.Vector3()).length() / 2 + 0.3;
+  if (def.ground) { const g = new THREE.Mesh(new THREE.PlaneGeometry(R * 8, R * 8), new THREE.ShadowMaterial({ opacity: def.shade, color: 0x020a18 })); g.rotation.x = -Math.PI / 2; g.position.y = def.floor; g.receiveShadow = true; s.add(g); }
+  def.build(s);
+  const cam = new THREE.PerspectiveCamera(20, w / h, 0.1, 400), el = ((def.el ?? 47) * Math.PI) / 180, az = (43 * Math.PI) / 180;
+  cam.position.set(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az)).multiplyScalar(R * 5.2).add(C);
+  cam.lookAt(C); cam.updateMatrixWorld();
+  // Fill the frame with the subject, whatever its size, and centre it.
+  const v = pts.map((p) => p.clone().project(cam)), xs = v.map((p) => p.x), ys = v.map((p) => p.y);
+  const mid = (a) => (Math.max(...a) + Math.min(...a)) / 2, span = (a) => Math.max(...a) - Math.min(...a);
+  cam.zoom = Math.min((def.fit ?? 1.92) / span(xs), ((def.fit ?? 1.92) - 0.04) / span(ys));
+  const offX = (mid(xs) * cam.zoom * w) / 2 - (def.shift?.[0] ?? 0), offY = (-mid(ys) * cam.zoom * h) / 2 + 4 - (def.shift?.[1] ?? 0);
+  const light = new THREE.DirectionalLight(0xffffff, 1);
+  light.castShadow = true; light.shadow.mapSize.set(2048, 2048); light.shadow.bias = -0.0004; light.shadow.normalBias = 0.0012 * R;
+  Object.assign(light.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 0.1, far: R * 5 });
+  light.target.position.copy(C); s.add(light, light.target, new THREE.HemisphereLight(0xffffff, 0xe8d8c4, 0.75));
+  const sun = new THREE.Vector3(-0.55, 1.15, 0.62).normalize(), sum = new Float32Array(w * h * 4), buf = new Float32Array(w * h * 4);
+  for (let i = 0; i < passes; i++) {
+    const dir = new THREE.Vector3();
+    if (i % 5 < 2) { dir.copy(sun).add(new THREE.Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5).multiplyScalar(0.1)).normalize(); light.color.set(0xfff0dc); light.intensity = 4.3; }
+    else { const y = 0.12 + 0.88 * rand(), a = rand() * Math.PI * 2, r = Math.sqrt(1 - y * y); dir.set(r * Math.cos(a), y, r * Math.sin(a)); light.color.set(0xe3eeff); light.intensity = 3.6; }
+    light.position.copy(C).addScaledVector(dir, R * 2.5);
+    cam.setViewOffset(w, h, offX + rand() - 0.5, offY + rand() - 0.5, w, h);
+    renderer.setRenderTarget(target); renderer.setClearColor(0, 0); renderer.clear(); renderer.render(s, cam);
+    renderer.readRenderTargetPixels(target, 0, 0, w, h, buf);
+    for (let k = 0; k < sum.length; k++) sum[k] += buf[k];
+  }
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const g = c.getContext("2d"), img = g.createImageData(w, h);
+  const tone = (x) => { x = Math.max(0, x) * 1.13; x = x < 0.6 ? x : 0.6 + 0.4 * (1 - Math.exp(-(x - 0.6) / 0.4)); return 255 * (x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055); };
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const a = ((h - 1 - y) * w + x) * 4, b = (y * w + x) * 4, al = Math.min(1, sum[a + 3] / passes);
+    for (let k = 0; k < 3; k++) img.data[b + k] = al > 0.002 ? tone(sum[a + k] / passes / al) : 0;
+    // The ground shadow alone fades out before it meets the frame.
+    const lit = img.data[b] + img.data[b + 1] + img.data[b + 2] > 90 || al > 0.97;
+    img.data[b + 3] = 255 * (lit ? al : Math.max(0, al - 0.02) * Math.min(1, Math.min(x, y, w - 1 - x, h - 1 - y) / 70));
+  }
+  g.putImageData(img, 0, 0);
+  cam.setViewOffset(w, h, offX, offY, w, h); cam.updateMatrixWorld();
+  const px = (p) => { const q = new THREE.Vector3(...p).project(cam); return [((q.x + 1) / 2) * w, ((1 - q.y) / 2) * h]; };
+  g.lineCap = g.lineJoin = "round";
+  for (const { p, label } of def.pins ?? []) {
+    const [x, y] = px(p), Y = y - (label ? 74 : 92), col = label ? "#d6351f" : "#1f6fd0";
+    g.lineWidth = 5; g.strokeStyle = label ? col : "#fff"; g.beginPath(); g.moveTo(x, y); g.lineTo(x, Y); g.stroke();
+    g.fillStyle = g.strokeStyle; g.beginPath(); g.arc(x, y, 8, 0, 7); g.fill();
+    g.fillStyle = "#fff"; g.shadowColor = "rgba(5,18,40,.45)"; g.shadowBlur = 16; g.shadowOffsetY = 5; g.beginPath(); g.arc(x, Y, 40, 0, 7); g.fill(); g.shadowColor = "transparent";
+    g.fillStyle = col; g.beginPath(); g.arc(x, Y, 33, 0, 7); g.fill();
+    if (label) { g.fillStyle = "#fff"; g.font = "700 40px Arial"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(label, x, Y + 2); }
+    else { g.strokeStyle = "#fff"; g.lineWidth = 8; g.beginPath(); g.moveTo(x - 14, Y + 1); g.lineTo(x - 4, Y + 11); g.lineTo(x + 15, Y - 11); g.stroke(); }
+  }
+  for (const d of def.dims ?? []) {
+    const [A, B] = [px(d.a), px(d.b)].map(([x, y]) => [x + d.off[0], y + d.off[1]]);
+    g.strokeStyle = g.fillStyle = "#1f6fd0"; g.lineWidth = 4; g.beginPath(); g.moveTo(...A); g.lineTo(...B); g.stroke();
+    for (const [x, y] of [A, B]) { g.beginPath(); g.moveTo(x - 9, y + 9); g.lineTo(x + 9, y - 9); g.stroke(); }
+    const x = (A[0] + B[0]) / 2, y = (A[1] + B[1]) / 2; g.fillStyle = "#fff"; g.beginPath(); g.roundRect(x - 44, y - 22, 88, 44, 10); g.fill(); g.lineWidth = 3; g.stroke();
+    g.fillStyle = "#1f6fd0"; g.font = "600 30px Arial"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(d.t, x, y + 2);
+  }
+  if (def.photo) { // a print of the same chair, photographed in a room
+    const shot = await shoot({ w: 620, h: 700, el: 12, ground: false, fit: 1.35, frame: [[-0.4, 0, -0.4], [0.4, 0, 0.4], [0.4, 0, -0.4], [-0.4, 0, 0.4], [0, 1, 0]], build(t) { box(t, M.floor, -4, -0.05, -1.3, 4, 0, 4, { edge: false }); box(t, M.wall, -4, 0, -1.4, 4, 5, -1.3, { edge: false }); box(t, M.wall, -1.9, 0, -1.3, -1.8, 5, 4, { edge: false }); box(t, M.rug, -0.9, 0, -0.9, 0.9, 0.012, 0.9, { edge: false }); box(t, M.oak, -1.5, 0, -1.1, -0.95, 0.5, -0.6); cyl(t, M.ceramic, -1.22, 0.5, -0.85, 0.09, 0.26, 0.06); lounge(t, 1); } }, passes);
+    g.save(); g.translate(w * 0.27, h * 0.54); g.rotate(-0.07); g.shadowColor = "rgba(5,18,40,.35)"; g.shadowBlur = 40; g.shadowOffsetY = 18; g.fillStyle = "#fff"; g.fillRect(-205, -250, 410, 500); g.shadowColor = "transparent"; g.drawImage(shot, -185, -230, 370, 418); g.restore();
+  }
+  target.dispose(); return c;
+}
+window.names = Object.keys(SCENES);
+window.render = async (n, passes = 220) => (await shoot(SCENES[n], passes)).toDataURL("image/webp", 0.9);
+for (const n of names) { const b = document.createElement("button"); b.textContent = n; b.onclick = async () => { out.innerHTML = `<img src="${await render(n)}">`; }; list.append(b); }
+window.ready = true;
+</script>

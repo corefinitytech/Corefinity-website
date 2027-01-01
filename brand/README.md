@@ -18,3 +18,10 @@ Regenerate the shipped assets from these:
   `mark-master.png` so the mark fills roughly 76 percent of the canvas. The
   raw art has about 65 percent empty margin, which is what made the old
   favicon look tiny.
+
+## 3D renders
+
+`renders/render.html` models and renders every 3D image in
+`public/images/{hero,process,solutions}/`. Open it in a browser (it loads
+three.js from a CDN), press a name, and save the image as `<name>.webp`. The
+images of one set share a camera, so replace a set together.

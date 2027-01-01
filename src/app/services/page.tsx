@@ -34,20 +34,20 @@ export default function ServicesPage() {
         lead="Some tasks are particular to one firm. We write the tool, the script or the check for it, or we model the building ourselves. Each piece of custom work is assessed and priced on its own."
       />
 
-      <section className="px-5 py-16 sm:px-8 sm:py-24">
-        <Reveal as="ul" className="mx-auto grid max-w-[1200px] gap-4 md:grid-cols-2">
+      <Reveal as="section" className="px-5 py-16 sm:px-8 sm:py-24">
+        <ul className="mx-auto grid max-w-[1200px] gap-4 md:grid-cols-2">
           {services.map((s, i) => (
             <li
               key={s.slug}
               id={s.slug}
-              className="reveal-item scroll-mt-28 rounded-[28px] bg-mist p-7"
-              style={{ "--i": i } as React.CSSProperties}
+              data-reveal="up"
+              className="scroll-mt-28 rounded-[28px] bg-mist p-7"
             >
               <p className="font-mono text-[12px] text-royal-ink">0{i + 1}</p>
               <h2 className="mt-5 font-display text-[1.5rem] font-semibold text-ink">{s.name}</h2>
               <p className="mt-2 text-[15.5px] font-medium text-ink">{s.summary}</p>
               <p className="mt-3 text-[15px] leading-relaxed text-graphite">{s.body}</p>
-              <ul className="mt-5 grid gap-2 border-t border-rule pt-4 text-[14.5px] text-ink">
+              <ul className="cascade mt-5 grid gap-2 border-t border-rule pt-4 text-[14.5px] text-ink">
                 {s.examples.map((e) => (
                   <li key={e} className="flex gap-3">
                     <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-royal" />
@@ -57,7 +57,7 @@ export default function ServicesPage() {
               </ul>
             </li>
           ))}
-          <li className="reveal-item flex flex-col justify-between rounded-3xl bg-navy p-7 text-white" style={{ "--i": 5 } as React.CSSProperties}>
+          <li data-reveal="up" className="flex flex-col justify-between rounded-3xl bg-navy p-7 text-white">
             <p className="text-[16px] leading-relaxed text-white/80">
               Custom work is scoped and priced on its own, apart from any
               subscription. Tell us the task and we will say whether a
@@ -68,8 +68,8 @@ export default function ServicesPage() {
               <Button href="/contact" variant="light">Describe the task</Button>
             </div>
           </li>
-        </Reveal>
-      </section>
+        </ul>
+      </Reveal>
 
       <Faq items={servicesFaqs} />
       <JsonLd

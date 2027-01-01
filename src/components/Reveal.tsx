@@ -1,45 +1,56 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+
+/** Latest place in the stagger, so a large group never keeps anyone waiting. */
+const MAX_STAGGER = 7;
 
 /**
- * Adds `is-visible` to its element the first time it scrolls into view. The
- * CSS in globals.css does the rest: children marked `reveal-item` fade up in
- * turn, and looping `gap-anim` animations only run once the section is seen.
+ * Wraps a section and plays the entrance of every `data-reveal` element inside
+ * it, each one as it scrolls into view. Elements that arrive together are
+ * numbered in `--i` and follow one another; one that arrives alone, as on a
+ * phone, does not wait. The kinds of entrance live in globals.css.
+ *
+ * It writes to the DOM rather than to state, so the sections stay server
+ * components and nothing re-renders on scroll. Do not nest one in another.
  */
 export default function Reveal({
   as: Tag = "div",
-  className = "",
   children,
+  ...rest
 }: {
   as?: "div" | "section" | "ul";
+  id?: string;
   className?: string;
   children: React.ReactNode;
 }) {
   const ref = useRef<HTMLElement | null>(null);
-  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    const root = ref.current;
+    if (!root) return;
     const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          io.disconnect();
+      (entries) => {
+        let i = 0;
+        for (const entry of entries) {
+          // Anything already scrolled past counts as seen, so jumping down the
+          // page and back up never meets a blank section.
+          const passed = entry.boundingClientRect.bottom < 0;
+          if (!entry.isIntersecting && !passed) continue;
+          const el = entry.target as HTMLElement;
+          el.style.setProperty("--i", String(passed ? 0 : Math.min(i++, MAX_STAGGER)));
+          el.dataset.seen = "";
+          io.unobserve(el);
         }
       },
-      { threshold: 0.2 },
+      { rootMargin: "0px 0px -10% 0px" },
     );
-    io.observe(el);
+    root.querySelectorAll("[data-reveal]:not([data-seen])").forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
 
   return (
-    <Tag
-      ref={ref as React.Ref<never>}
-      className={`${className} ${visible ? "is-visible" : ""}`}
-    >
+    <Tag ref={ref as React.Ref<never>} {...rest}>
       {children}
     </Tag>
   );

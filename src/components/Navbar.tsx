@@ -34,10 +34,10 @@ export default function Navbar() {
               key={l.href}
               href={l.href}
               aria-current={isActive(l.href) ? "page" : undefined}
-              className={`text-[13.5px] transition-colors ${
+              className={`relative py-1 text-[13.5px] transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-300 after:ease-out ${
                 isActive(l.href)
-                  ? "font-semibold text-ink"
-                  : "text-graphite hover:text-ink"
+                  ? "font-semibold text-ink after:scale-x-100"
+                  : "text-graphite after:scale-x-0 hover:text-ink hover:after:scale-x-100"
               }`}
             >
               {l.label}
@@ -69,7 +69,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <nav id="mobile-menu" aria-label="Mobile" className="grid gap-1 border-t border-rule bg-white p-3 lg:hidden">
+        <nav id="mobile-menu" aria-label="Mobile" className="grid animate-[fade-in_0.25s_ease-out] gap-1 border-t border-rule bg-white p-3 lg:hidden">
           {[...links, { label: "Book an Assessment", href: "/contact" }].map((l) => (
             <Link
               key={l.href}

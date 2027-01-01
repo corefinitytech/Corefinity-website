@@ -16,7 +16,7 @@ export default function Hero() {
         />
         <div className="relative grid items-center gap-8 px-6 py-12 sm:px-14 sm:py-16 lg:grid-cols-[0.95fr_1.05fr] lg:gap-6 lg:py-14">
           <div>
-            <h1 className="font-display text-[clamp(2.6rem,5.6vw,4.9rem)] font-semibold leading-[1.02] tracking-[-0.01em]">
+            <h1 className="load-title font-display text-[clamp(2.6rem,5.6vw,4.9rem)] font-semibold leading-[1.02] tracking-[-0.01em]">
               {/* The keyword line sits inside the H1, so the heading search
                   engines weigh reads "Revit and BIM automation in Islamabad:
                   Turn your drawings into native Revit models." */}
@@ -25,13 +25,13 @@ export default function Hero() {
               </span>
               Turn your drawings into <em className="text-sky">native Revit models.</em>
             </h1>
-            <p className="mt-7 max-w-lg text-[16.5px] leading-relaxed text-white/75">
+            <p className="load-1 mt-7 max-w-lg text-[16.5px] leading-relaxed text-white/75">
               A dedicated BIM automation partner for AEC firms. We turn
               drawings, sketches, scans and design data into Revit models
               built to your own families and standards, then maintain and
               improve the automation as your work changes.
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="load-2 mt-9 flex flex-wrap gap-3">
               <Button href="/contact" variant="light">{compatibility.cta}</Button>
               <Button href="/products" variant="glass">See the solutions</Button>
             </div>

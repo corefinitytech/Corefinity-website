@@ -32,23 +32,23 @@ export default function ProcessPage() {
         lead="An assessment first, then a scoped pilot on your own sample, validated against how your team works today. A rollout happens only if the numbers earn one."
       />
 
-      <section className="px-5 py-16 sm:px-8 sm:py-24">
-        <Reveal as="ul" className="mx-auto grid max-w-[1200px] gap-5">
+      <Reveal as="section" className="px-5 py-16 sm:px-8 sm:py-24">
+        <ul className="mx-auto grid max-w-[1200px] gap-5">
           {processSteps.map((s, i) => (
             <li
               key={s.name}
-              className="reveal-item grid gap-8 rounded-[28px] bg-mist p-7 md:grid-cols-[0.5fr_1fr_1fr] md:p-9"
-              style={{ "--i": i } as React.CSSProperties}
+              data-reveal="up"
+              className="grid gap-8 rounded-[28px] bg-mist p-7 md:grid-cols-[0.5fr_1fr_1fr] md:p-9"
             >
               <div>
                 <p className="font-mono text-[12px] text-royal-ink">0{i + 1}</p>
                 <h2 className="mt-4 font-display text-[2rem] font-semibold text-ink">{s.name}</h2>
               </div>
-              <div>
+              <div className="cascade">
                 <p className="text-[17px] font-medium text-ink">{s.lead}</p>
                 <p className="mt-3 text-[15.5px] leading-relaxed text-graphite">{s.body}</p>
               </div>
-              <dl className="grid gap-4 text-[14.5px]">
+              <dl className="cascade grid gap-4 text-[14.5px]">
                 <div>
                   <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-graphite">You bring</dt>
                   <dd className="mt-1 text-ink">{s.you}</dd>
@@ -60,11 +60,11 @@ export default function ProcessPage() {
               </dl>
             </li>
           ))}
-        </Reveal>
-        <p className="mx-auto mt-8 max-w-[1200px] font-mono text-[12.5px] text-graphite">
+        </ul>
+        <p data-reveal="up" className="mx-auto mt-8 max-w-[1200px] font-mono text-[12.5px] text-graphite">
           {supportTerms.revit} &middot; {supportTerms.support}
         </p>
-      </section>
+      </Reveal>
 
       <CtaBand />
       <JsonLd
