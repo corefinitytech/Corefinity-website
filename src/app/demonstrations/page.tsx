@@ -7,6 +7,7 @@ import PageHero from "@/components/PageHero";
 import { demos, evidenceLabel } from "@/lib/demos";
 import { pageMetadata } from "@/lib/meta";
 import { products } from "@/lib/products";
+import Reveal from "@/components/Reveal";
 import { breadcrumbSchema, graph } from "@/lib/schema";
 
 const description =
@@ -37,14 +38,14 @@ export default function DemonstrationsPage() {
         lead="Each demonstration states what it covers, what went in, what came out and where it stops, and whether it is an internal test, a project pilot or an approved case study."
       />
 
-      <section className="px-5 py-16 sm:px-8 sm:py-24">
+      <Reveal as="section" className="px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-[1200px]">
           {demos.length === 0 ? (
-            <div className="rounded-[28px] bg-mist p-7 sm:p-9">
-              <h2 className="font-display text-[clamp(1.7rem,2.8vw,2.3rem)] font-semibold tracking-[-0.01em] text-ink">
+            <div data-reveal="up" className="rounded-[28px] bg-mist p-7 sm:p-9">
+              <h2 data-reveal="title" className="font-display text-[clamp(1.7rem,2.8vw,2.3rem)] font-semibold tracking-[-0.01em] text-ink">
                 Recordings are being prepared.
               </h2>
-              <p className="mt-4 max-w-2xl text-[15.5px] leading-relaxed text-graphite">
+              <p data-reveal="up" className="mt-4 max-w-2xl text-[15.5px] leading-relaxed text-graphite">
                 We publish a demonstration only once it is a real recording of
                 the software, with its scope and limits written down. Until
                 then, ask for a walkthrough of any solution during your
@@ -54,6 +55,7 @@ export default function DemonstrationsPage() {
                 {products.map((p) => (
                   <li
                     key={p.slug}
+                    data-reveal="up"
                     className="flex flex-col justify-between gap-4 rounded-[24px] bg-white p-5"
                   >
                     <div>
@@ -82,7 +84,7 @@ export default function DemonstrationsPage() {
           ) : (
             <ul className="grid gap-6 md:grid-cols-2">
               {demos.map((d) => (
-                <li key={d.id} className="rounded-[28px] bg-mist p-6">
+                <li key={d.id} data-reveal="up" className="rounded-[28px] bg-mist p-6">
                   <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-graphite">
                     {evidenceLabel[d.evidence]}
                   </p>
@@ -93,7 +95,7 @@ export default function DemonstrationsPage() {
             </ul>
           )}
         </div>
-      </section>
+      </Reveal>
 
       <CtaBand />
       <JsonLd

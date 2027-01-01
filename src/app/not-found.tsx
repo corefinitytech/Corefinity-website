@@ -18,17 +18,17 @@ export default function NotFound() {
         <p className="text-[11px] uppercase tracking-[0.2em] text-ink/60">
           ( 404 )
         </p>
-        <h1 className="mt-5 text-[clamp(2rem,5vw,3.25rem)] font-medium leading-[1.05] tracking-[-0.03em] text-ink">
+        <h1 className="load-title mt-5 text-[clamp(2rem,5vw,3.25rem)] font-medium leading-[1.05] tracking-[-0.03em] text-ink">
           That page{" "}
           <span className="text-royal-ink">
             does not exist.
           </span>
         </h1>
-        <p className="mx-auto mt-5 max-w-sm text-sm leading-relaxed text-ink/60">
+        <p className="load-1 mx-auto mt-5 max-w-sm text-sm leading-relaxed text-ink/60">
           The link may be out of date, or the page may have moved. Everything we
           build is still one click away.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <div className="load-2 mt-8 flex flex-wrap justify-center gap-3">
           <Link
             href="/"
             className="inline-flex h-12 items-center justify-center rounded-full bg-ink px-6 text-[13px] font-medium text-white transition hover:bg-ink/85"

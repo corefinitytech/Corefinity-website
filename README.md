@@ -58,6 +58,10 @@ FAQ content lives in `src/lib/faqs.ts` for the same reason: the page and the
 - **`Fillet` only works over white.** The concave corners are a radial gradient
   hardcoded to `#fff`. Put a notched card on a coloured surface and the cutout
   shows as a white wedge.
+- **Motion is one system.** Put `data-reveal="up"` (or `title`, `rule`, `fade`)
+  on an element inside a `Reveal` and it plays once when scrolled into view.
+  The kinds live in `globals.css`. Use one `Reveal` per section, never nested:
+  a `data-reveal` outside one stays hidden.
 - **Nav link order is load bearing.** The scroll spy pill walks the `links`
   array in `Navbar.tsx`. If it stops matching document order, the pill jumps
   backwards as the page scrolls.

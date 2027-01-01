@@ -28,16 +28,16 @@ export default function PageHero({
           <div className="[&_*]:!text-white/60 [&_[aria-current]]:!text-white">
             <Breadcrumbs trail={trail} />
           </div>
-          <p className="mt-8 text-[15px] text-white/75">{eyebrow}:</p>
-          <h1 className="mt-2 max-w-3xl font-display text-[clamp(2.4rem,5.2vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.01em]">
+          <p className="load-1 mt-8 text-[15px] text-white/75">{eyebrow}:</p>
+          <h1 className="load-title mt-2 max-w-3xl font-display text-[clamp(2.4rem,5.2vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.01em]">
             {title}
           </h1>
           {lead && (
-            <div className="mt-6 max-w-2xl text-[16px] leading-relaxed text-white/75">
+            <div className="load-2 mt-6 max-w-2xl text-[16px] leading-relaxed text-white/75">
               {lead}
             </div>
           )}
-          {children}
+          {children && <div className="load-3">{children}</div>}
         </div>
       </div>
     </header>

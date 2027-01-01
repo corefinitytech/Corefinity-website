@@ -6,6 +6,7 @@ import { legal, site } from "@/lib/site";
 import JsonLd from "./JsonLd";
 import { ArrowLeft } from "./icons";
 import { H1Eyebrow } from "./PageHeading";
+import Reveal from "./Reveal";
 
 export type LegalSection = {
   id: string;
@@ -48,7 +49,7 @@ export default function LegalLayout({
           </Link>
 
           <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <h1 className="max-w-3xl text-[clamp(2.25rem,5.6vw,4.25rem)] font-medium leading-[1.02] tracking-[-0.035em] text-ink">
+            <h1 className="load-title max-w-3xl text-[clamp(2.25rem,5.6vw,4.25rem)] font-medium leading-[1.02] tracking-[-0.035em] text-ink">
               <H1Eyebrow>{eyebrow}</H1Eyebrow>
               {title}{" "}
               <span className="text-royal-ink">
@@ -56,7 +57,7 @@ export default function LegalLayout({
               </span>
             </h1>
 
-            <p className="max-w-sm shrink-0 text-sm leading-relaxed text-ink/60 lg:pb-3">
+            <p className="load-1 max-w-sm shrink-0 text-sm leading-relaxed text-ink/60 lg:pb-3">
               {summary}
             </p>
           </div>
@@ -101,11 +102,12 @@ export default function LegalLayout({
             </nav>
 
             {/* Body */}
-            <div className="min-w-0">
+            <Reveal className="min-w-0">
               {sections.map((s, i) => (
                 <section
                   key={s.id}
                   id={s.id}
+                  data-reveal="fade"
                   className="scroll-mt-28 border-t border-black/[0.07] py-8 first:border-t-0 first:pt-0"
                 >
                   <div className="flex items-baseline gap-3">
@@ -134,7 +136,7 @@ export default function LegalLayout({
                   and a person will answer you.
                 </p>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>

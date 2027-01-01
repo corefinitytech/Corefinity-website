@@ -6,6 +6,7 @@
  *
  * Pure SVG and CSS. Every stroke uses pathLength="1", so one keyframe draws
  * any line regardless of its real length. The stage delay is a CSS variable.
+ * Inside a `data-reveal` element it waits until it is scrolled into view.
  * With reduced motion, or no animation support, the finished plan shows.
  */
 
@@ -18,7 +19,7 @@ function Stage({
   at,
   children,
 }: {
-  /** Seconds after load at which this layer starts drafting. */
+  /** Seconds after the drawing starts at which this layer starts drafting. */
   at: number;
   children: React.ReactNode;
 }) {

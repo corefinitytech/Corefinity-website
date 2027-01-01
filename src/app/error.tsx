@@ -29,13 +29,13 @@ export default function Error({
         <p className="text-[11px] uppercase tracking-[0.2em] text-ink/60">
           ( Something broke )
         </p>
-        <h1 className="mt-5 text-[clamp(2rem,5vw,3.25rem)] font-medium leading-[1.05] tracking-[-0.03em] text-ink">
+        <h1 className="load-title mt-5 text-[clamp(2rem,5vw,3.25rem)] font-medium leading-[1.05] tracking-[-0.03em] text-ink">
           That did not{" "}
           <span className="text-royal-ink">
             go to plan.
           </span>
         </h1>
-        <p className="mx-auto mt-5 max-w-sm text-sm leading-relaxed text-ink/65">
+        <p className="load-1 mx-auto mt-5 max-w-sm text-sm leading-relaxed text-ink/65">
           An error stopped this page loading. Trying again usually sorts it. If
           it keeps happening, tell us and we will fix it.
         </p>
@@ -44,7 +44,7 @@ export default function Error({
             Reference: <span className="font-medium">{error.digest}</span>
           </p>
         )}
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <div className="load-2 mt-8 flex flex-wrap justify-center gap-3">
           <button
             onClick={reset}
             className="inline-flex h-12 items-center justify-center rounded-full bg-ink px-6 text-[13px] font-medium text-white transition hover:bg-ink/85"
